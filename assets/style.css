@@ -358,3 +358,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .prose p,.prose .glossar,.prose .name-def,.prose h2{max-width:86ch}
 .tile .tv{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:2px}.tile .tv .dl{margin-left:0;vertical-align:0}
 .lead.lead-wide{max-width:none}
+
+.neu-ctrl{margin:6px 0 10px}.neu-box [hidden]{display:none}
