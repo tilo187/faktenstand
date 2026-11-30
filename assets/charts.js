@@ -690,9 +690,12 @@
   }
   function viewsAll(d) {
     var v = viewsFor(d);
-    if (d.mon) v = v.slice(0, 1).concat([["monat", d.mon.periode === "quartal" ? "Quartale" : "Monate"]], v.slice(1));
-    if (!d.rang) return v;
-    var i = v.length - 1; return v.slice(0, i).concat([["rangliste", "Rangliste"]], v.slice(i));
+    if (d.mon) {   // Zeitauflösung (Jahre | Quartale/Monate) links, Darstellungsform (Kacheln, Rangliste, Tabelle) rechts, getrennt durch eine Linie
+      v = [[v[0][0], "Jahre"], ["monat", d.mon.periode === "quartal" ? "Quartale" : "Monate"]].concat(v.slice(1));
+      v[2] = [v[2][0], v[2][1], "sep"];
+    }
+    if (d.rang) { var i = v.length - 1; v = v.slice(0, i).concat([["rangliste", "Rangliste"]], v.slice(i)); }
+    return v;
   }
   function monFull(d) {
     if (!d._mf) { var r = {}; for (var k in d.mon) r[k] = d.mon[k]; r.typ = "linien"; r.id = d.id; if (r.referenz == null) r.referenz = d.referenz; d._mf = r; }
@@ -743,7 +746,7 @@
   function seg(name, label, opts, st, c) {
     var w = h("div", "ctl"); w.appendChild(h("span", "ctl-label", label));
     var g = h("div", "seg"); g.setAttribute("role", "group"); g.dataset.ctl = name;
-    opts.forEach(function (o) { var b = h("button", null, (name === "view" && VICON[o[0]] ? VICON[o[0]] : "") + esc(o[1])); b.type = "button"; b.dataset.v = o[0]; b.addEventListener("click", function () { st[name] = o[0]; render(c); }); g.appendChild(b); });
+    opts.forEach(function (o) { var b = h("button", null, (name === "view" && VICON[o[0]] ? VICON[o[0]] : "") + esc(o[1])); b.type = "button"; b.dataset.v = o[0]; if (o[2] === "sep") b.className = "sep"; b.addEventListener("click", function () { st[name] = o[0]; render(c); }); g.appendChild(b); });
     w.appendChild(g); return w;
   }
 
