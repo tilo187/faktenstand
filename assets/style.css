@@ -360,3 +360,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .lead.lead-wide{max-width:none}
 
 .neu-ctrl{margin:6px 0 10px}.neu-box [hidden]{display:none}
+
+/* Startseite, Themenkacheln kompakt (Tilo 30.11.2026): Beschreibung auf zwei Zeilen, Kapitelzeile auf eine, je Kennzahl höchstens zwei Zeilen */
+.topic-grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.topic > p:not(.kaps){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.topic p.kaps{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topic .kv{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
+.topic .kv .kvv{display:grid;grid-template-columns:auto auto;justify-content:end;align-items:baseline;column-gap:4px;row-gap:0}
+.topic .kv .kvv .dl{grid-column:1 / -1;justify-self:end;display:block;min-width:0;white-space:nowrap;text-align:right;font-size:11.5px}
+.topic .kv .kvv .dl small{display:inline;max-width:none;white-space:nowrap;font-size:inherit}
+.topic .kv .kvp{white-space:normal}
+
+/* Startseite: Kennzahlen je Thema in einer Zeile, Bezug der Veränderung im Tooltip */
+.topic .kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.topic .kv .kvl{min-width:0}
+.topic .kv .kvp{white-space:nowrap;margin-left:6px}
+.topic .kv .kvv{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;flex:none}
+.topic .kv .kvv .dl{display:inline;min-width:0;font-size:11.5px;text-align:right}
