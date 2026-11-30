@@ -379,3 +379,4 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .topic .kv .kvv .dl{display:inline;min-width:0;font-size:11.5px;text-align:right}
 
 .seg button.sep{position:relative;margin-left:12px}.seg button.sep::before{content:"";position:absolute;left:-7px;top:6px;bottom:6px;border-left:1px solid var(--text-muted);opacity:.6}
+.vtabs{margin:0 0 14px}.vpane[hidden]{display:none}

@@ -1067,9 +1067,19 @@
     var onScroll = function () { up.classList.toggle("show", window.scrollY > 600); };
     window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
     function foldFlush() { cards.forEach(function (c) { if (c.pending && c.root.getClientRects().length) { c.pending = false; render(c); } }); }
+    function vActivate(box, idx) {   // Reiter-Gruppe: Abschnitt idx zeigen, Überschrift der Faltleiste nachziehen
+      var panes = box.querySelectorAll(":scope > .vpane"), btns = box.querySelectorAll(":scope > .vtabs button"), det = box.closest("details");
+      panes.forEach(function (p, i) { p.hidden = i !== idx; }); btns.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === idx)); });
+      var s = det && det.querySelector("summary"); if (s) { var h2 = s.querySelector("h2"); if (h2) h2.innerHTML = panes[idx].dataset.h; var fv = s.querySelector(".fv"); if (fv) fv.textContent = panes[idx].dataset.fv; }
+      foldFlush();
+    }
+    document.querySelectorAll(".vgroup").forEach(function (box) { box.querySelectorAll(":scope > .vtabs button").forEach(function (b, i) { b.addEventListener("click", function () { vActivate(box, i); }); }); });
     function openFor(id) {
       var t = document.getElementById(id); if (!t) return null;
-      for (var p = t.parentElement; p; p = p.parentElement) if (p.tagName === "DETAILS" && !p.open) p.open = true;
+      for (var p = t.parentElement; p; p = p.parentElement) {
+        if (p.tagName === "DETAILS" && !p.open) p.open = true;
+        if (p.classList && p.classList.contains("vpane") && p.hidden) vActivate(p.parentElement, Array.prototype.indexOf.call(p.parentElement.querySelectorAll(":scope > .vpane"), p));
+      }
       foldFlush(); return t;
     }
     document.addEventListener("toggle", foldFlush, true);
