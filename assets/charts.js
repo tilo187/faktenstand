@@ -32,6 +32,7 @@
   function isQ(p) { if (typeof p !== "number") return false; var f = (p - Math.floor(p)) * 4; return Math.abs(f - Math.round(f) - 0.004) < 1e-6; }
   var MON = ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."];
   function periodLabel(p) { if (typeof p === "number" && p >= 1 && p <= 12 && p % 1 === 0) return MON[p - 1]; if (isQ(p)) return (Math.round((p - Math.floor(p)) * 4) + 1) + ". Qu. " + Math.floor(p); if (typeof p === "number" && p % 1) { var jj = Math.floor(p), mm = Math.round((p - jj) * 12); return ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."][mm] + " " + jj; } var m = /^(\d{4})-S([12])$/.exec(String(p)); return m ? m[2] + ". Hj. " + m[1] : String(p); }
+  function PL(d, p) { return (d && d.periode === "monat" && typeof p === "number" && p >= 1000 && p % 1 === 0) ? "Jan. " + p : periodLabel(p); }   // Januar steht in Monatsreihen als ganze Jahreszahl
   function axisFmt(d, v, step) {
     var dec = step < 1 ? (step < 0.1 ? 2 : 1) : 0;
     var u = d._unit; var a = Math.abs(v);
@@ -205,7 +206,7 @@
     var box = c.stats; if (!box) return;
     box.style.display = items.length ? "" : "none";
     box.innerHTML = items.map(function (it) {
-      return '<div class="stat" style="--sc:' + (it.color || "var(--border-strong)") + '"' + (it.dashed ? ' data-ref="1"' : "") + '><div class="st-l"><span>' + esc(it.label) + '</span>' + (it.per ? '<span class="st-p">' + esc(it.per) + "</span>" : "") + '</div><div class="st-v">' + it.value + "</div>" + (it.sub ? '<div class="st-s">' + esc(it.sub) + "</div>" : "") + "</div>";
+      return '<div class="stat" style="--sc:' + (it.color || "var(--border-strong)") + '"' + (it.dashed ? ' data-ref="1"' : "") + '><div class="st-l"><span>' + esc(it.label) + '</span>' + (it.per ? '<span class="st-p">' + esc(it.per) + "</span>" : "") + '</div><div class="st-v">' + it.value + "</div>" + ('<div class="st-s">' + (it.sub ? esc(it.sub) : "\u00a0") + "</div>") + "</div>";
     }).join("");
     box.dataset.cap = cap || "";
   }
@@ -218,7 +219,7 @@
       var v = j < 0 ? null : arr[j], pj = j - 1; while (pj >= 0 && arr[pj] == null) pj--;
       var pv = pj >= 0 ? arr[pj] : null;
       return { k: k, label: label(d, k), v: v, color: k === ref ? "var(--ref)" : cmap[k], dashed: k === ref,
-        per: j >= 0 ? periodLabel(years[j]) : "", value: fmtU(d, v, dec, u), sub: pv != null && v != null ? deltaTxt(d, v, pv, dec, u) + " ggü. " + periodLabel(years[pj]) : "" };
+        per: j >= 0 ? PL(d, years[j]) : "", value: fmtU(d, v, dec, u), sub: pv != null && v != null ? deltaTxt(d, v, pv, dec, u) + " ggü. " + PL(d, years[pj]) : "" };
     });
     var rk = function (o) { return o.k === "DE" ? 0 : (o.k === ref ? 1 : 2); };
     items.sort(function (a, b) { return (rk(a) - rk(b)) || ((b.v == null ? -1e18 : b.v) - (a.v == null ? -1e18 : a.v)); });
@@ -303,7 +304,7 @@
       hit.style.cursor = near ? "pointer" : "crosshair";
       lineStats(c, d, st, vals, shown, cmap, ref, i);
       if (c.stats && shown.length) {
-        if (isCtx) showTip(ev, '<div class="t-year">' + periodLabel(yr) + '</div><div class="row hl"><span><span class="sw line" style="background:var(--text-secondary)"></span><b>' + esc(label(d, near)) + '</b></span><span class="num"><b>' + fmtU(d, vals[near][i], dec, u) + '</b></span></div><div class="t-hint">Klicken, um diese Linie hervorzuheben</div>');
+        if (isCtx) showTip(ev, '<div class="t-year">' + PL(d, yr) + '</div><div class="row hl"><span><span class="sw line" style="background:var(--text-secondary)"></span><b>' + esc(label(d, near)) + '</b></span><span class="num"><b>' + fmtU(d, vals[near][i], dec, u) + '</b></span></div><div class="t-hint">Klicken, um diese Linie hervorzuheben</div>');
         else if (near) showTip(ev, '<div class="t-hint" style="margin:0">Klicken, um ' + esc(label(d, near)) + " abzuwählen</div>");
         else hideTip();
         return;
@@ -311,7 +312,7 @@
       var rows = shown.map(function (k) { return { k: k, v: vals[k][i] }; }).sort(function (a, b) { return (b.v == null ? -1e18 : b.v) - (a.v == null ? -1e18 : a.v); });
       var top = isCtx ? '<div class="row hl"><span><span class="sw line" style="background:var(--text-secondary)"></span><b>' + esc(label(d, near)) + '</b></span><span class="num"><b>' + fmtU(d, vals[near][i], dec, u) + '</b></span></div><div class="t-hint">Klicken, um diese Linie hervorzuheben</div>' :
         (near ? '<div class="t-hint">Klicken, um ' + esc(label(d, near)) + " abzuwählen</div>" : "");
-      showTip(ev, '<div class="t-year">' + periodLabel(yr) + "</div>" + top + rows.map(function (o) {
+      showTip(ev, '<div class="t-year">' + PL(d, yr) + "</div>" + top + rows.map(function (o) {
         return '<div class="row"><span><span class="sw line" style="background:' + (o.k === ref ? "var(--ref)" : cmap[o.k]) + '"></span>' + esc(label(d, o.k)) + '</span><span class="num">' + fmtU(d, o.v, dec, u) + "</span></div>";
       }).join(""));
     }
@@ -389,7 +390,7 @@
         if (yr == null || v == null) { o.cross.setAttribute("visibility", yr == null ? "hidden" : "visible"); o.dot.setAttribute("visibility", "hidden"); o.vl.textContent = yr == null ? o.dv : periodLabel(yr) + ": –"; if (yr != null) { o.cross.setAttribute("x1", o.x(yr)); o.cross.setAttribute("x2", o.x(yr)); } return; }
         var xx = o.x(yr); o.cross.setAttribute("x1", xx); o.cross.setAttribute("x2", xx); o.cross.setAttribute("visibility", "visible");
         o.dot.setAttribute("cx", xx); o.dot.setAttribute("cy", o.yv(v)); o.dot.setAttribute("visibility", "visible");
-        o.vl.textContent = periodLabel(yr) + ": " + fmtU(d, v, dec, shortU);
+        o.vl.textContent = PL(d, yr) + ": " + fmtU(d, v, dec, shortU);
       });
     }
     c.hint.className = st.achse === "je-feld" ? "hint warn" : "hint";
@@ -698,7 +699,20 @@
     return d._mf;
   }
   function monStart(d) { var Y = monFull(d).years, a0 = 0; while (a0 < Y.length - 1 && Y[a0] < Y[Y.length - 1] - 5) a0++; return a0; }   // Standard: die letzten fünf Jahre
-  function monD(d, st) { var r = monFull(d); return sliceD(r, st.mvon, st.mbis); }
+  function monAnteil(d) {
+    if (!d._ma) {
+      var r = monFull(d), o = {}; for (var k in r) o[k] = r[k];
+      var codes = r.series.map(function (s) { return s.code; }), nv = {}; codes.forEach(function (c) { nv[c] = []; });
+      r.years.forEach(function (y, i) {
+        var tot = 0; codes.forEach(function (c) { tot += r.values.nominal[c][i] || 0; });
+        codes.forEach(function (c) { var v = r.values.nominal[c][i]; nv[c].push(v == null || !tot ? null : v / tot * 100); });
+      });
+      o.values = { nominal: nv }; o.einheit = "%"; o.dezimal = 1; o.veraenderung = "pp"; o.messgroesse = "Anteil am Monatstotal der Neuzulassungen"; o.achse_null = true;
+      d._ma = o;
+    }
+    return d._ma;
+  }
+  function monD(d, st) { var r = st.modus === "anteil" ? monAnteil(d) : monFull(d); return sliceD(r, st.mvon, st.mbis); }
   function rangD(d) {
     if (!d._rd) { var r = {}; for (var k in d.rang) r[k] = d.rang[k]; r.typ = "balken"; r.id = d.id; if (r.referenz == null) r.referenz = d.referenz; d._rd = r; }
     return d._rd;
@@ -742,7 +756,7 @@
     if (/^Index/.test(u)) parts.push(u);
     if (d.values.real) parts.push(mode(d, st) === "real" ? (d.geld && d.geld.basisjahr ? "real (bereinigt um Verbraucherpreise)" : "real, in Preisen von " + d.preisjahr) : "nominal");
     if (d.typ === "balken" || d.typ === "sankey") parts.push(periodLabel(st.jahr));
-    else parts.push(periodLabel(d.years[0]) + "–" + periodLabel(d.years[d.years.length - 1]));
+    else parts.push(PL(d, d.years[0]) + "–" + PL(d, d.years[d.years.length - 1]));
     return parts.join(", ");
   }
 
@@ -776,7 +790,7 @@
     box.style.display = show ? "" : "none"; if (!show) return;
     var a = box.querySelector(".rg-a"), b = box.querySelector(".rg-b");
     a.max = b.max = n - 1; a.value = va; b.value = vb;
-    box.querySelector(".rg-l").textContent = periodLabel(Y[va]); box.querySelector(".rg-r").textContent = periodLabel(Y[vb]);
+    var dm = st.view === "monat" && d.mon ? d.mon : d; box.querySelector(".rg-l").textContent = PL(dm, Y[va]); box.querySelector(".rg-r").textContent = PL(dm, Y[vb]);
     var f = box.querySelector(".rg-fill"); f.style.left = (va / (n - 1) * 100) + "%"; f.style.width = ((vb - va) / (n - 1) * 100) + "%";
   }
 
