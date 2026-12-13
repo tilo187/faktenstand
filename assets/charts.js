@@ -102,6 +102,7 @@
   function changeText(d, arr, unit, from) {
     var a = Math.max(from || 0, firstIdx(arr)), b = lastIdx(arr); if (a < 0 || b <= a) return "";
     if (d.veraenderung === "pp") { var x = arr[b] - arr[a]; return (x >= 0 ? "+" : "−") + nf(1).format(Math.abs(x)) + " Pp."; }
+    if (d.veraenderung === "abs") { var xa = arr[b] - arr[a]; return (xa >= 0 ? "+" : "−") + nf(d.dezimal == null ? 1 : d.dezimal).format(Math.abs(xa)) + (unit ? " " + unit : ""); }
     if (arr[a] === 0) return "";
     var c = (arr[b] / arr[a] - 1) * 100; return (c >= 0 ? "+" : "−") + nf(Math.abs(c) < 10 ? 1 : 0).format(Math.abs(c)) + " %";
   }
@@ -196,6 +197,7 @@
   // ---------------- Kennzahl-Boxen über der Grafik ----------------
   function deltaTxt(d, v, pv, dec, u) {
     if (v == null || pv == null) return "";
+    if (d.veraenderung === "abs") { var xa = v - pv, sa = nf(dec == null ? 1 : dec).format(Math.abs(xa)); if (/^0(,0+)?$/.test(sa)) return "unverändert"; return (xa > 0 ? "+" : "−") + sa + (u ? " " + u : ""); }
     var pp = d.veraenderung === "pp" || /%/.test(u || "");
     var x = pp ? v - pv : (pv ? (v / pv - 1) * 100 : null); if (x == null || !isFinite(x)) return "";
     var s = nf(pp ? Math.max(1, Math.min(2, dec || 1)) : 1).format(Math.abs(x)); if (/^0,0+$/.test(s)) return "unverändert";
