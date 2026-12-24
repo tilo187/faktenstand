@@ -280,7 +280,7 @@
     if (!narrow) {
       var labs = shown.map(function (k) { var i = lastIdx(vals[k]); return i < 0 ? null : { k: k, x: x(years[i]), y: yv(vals[k][i]) }; }).filter(Boolean).sort(function (a, b) { return a.y - b.y; });
       for (var i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 14) labs[i].y = labs[i - 1].y + 14;
-      labs.forEach(function (l) { var t = el("text", { x: l.x + 8, y: l.y + 4, class: "lab" }, svg); t.textContent = trunc(label(d, l.k), 24); });
+      labs.forEach(function (l) { if ((d.ohne_label || []).indexOf(l.k) >= 0) return; var t = el("text", { x: l.x + 8, y: l.y + 4, class: "lab" }, svg); t.textContent = trunc(label(d, l.k), 24); });
     }
     var cross = el("line", { y1: m.t, y2: H - m.b, visibility: "hidden" }, svg, { stroke: "var(--text-muted)" });
     var dots = shown.map(function (k) { return el("circle", { r: 4, visibility: "hidden" }, svg, { fill: k === ref ? "var(--ref)" : cmap[k], stroke: "var(--surface)", strokeWidth: 2 }); });
