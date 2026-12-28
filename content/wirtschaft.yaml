@@ -1,0 +1,746 @@
+slug: wirtschaft
+titel: Wirtschaft und Innovation
+kurztitel: Wirtschaft
+grafiken:
+- id: wi-wachstum-vergleich
+  titel: Wirtschaftswachstum im Ländervergleich
+  typ: facetten
+  messgroesse: Veränderung des preisbereinigten BIP gegenüber dem Vorjahr
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: nama_10_gdp
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: CLV_PCH_PRE
+      na_item: B1GQ
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  start: 1996
+  ereignisse: &id001
+  - 2009
+  - 2020
+  monatlich: wi-bip-quartal
+  nicht_sagt: Das BIP misst die gesamte Wirtschaftsleistung, nicht den Wohlstand der Einzelnen. Wächst die Bevölkerung, kann das BIP steigen, während es je Einwohner sinkt.
+- id: wi-bip-kks
+  titel: Wirtschaftskraft je Einwohner im Ländervergleich
+  typ: facetten
+  messgroesse: BIP je Einwohner in Kaufkraftstandards, EU-27 = 100
+  einheit: EU-27 = 100
+  dezimal: 0
+  quelle:
+    dataset: prc_ppp_ind_1
+    filter:
+      geo: '@vergleichsgruppe'
+      indic_ppp: VI_PPS_EU27_2020_HAB
+      ppp_cat18: GDP
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  referenzlinien:
+  - wert: 100
+    text: EU-27
+  start: 2000
+  nicht_sagt: Das BIP je Einwohner misst die Wirtschaftsleistung, nicht das Einkommen der Haushalte. Länder mit vielen Einpendlern oder großen internationalen Konzernen, etwa Luxemburg und Irland, erscheinen dadurch reicher.
+- id: wi-industrie
+  titel: Industrieproduktion im Ländervergleich
+  nicht_sagt: "Der Index misst Produktionsmengen, nicht Umsatz oder Gewinne. Über Beschäftigung und Verlagerung ins Ausland sagt er nichts."
+  typ: facetten
+  messgroesse: Produktion im Verarbeitenden Gewerbe, kalenderbereinigt
+  einheit: Index 2021 = 100
+  dezimal: 1
+  start: 2005
+  quelle:
+    dataset: sts_inpr_a
+    filter:
+      geo: '@vergleichsgruppe'
+      indic_bt: PRD
+      nace_r2: C
+      s_adj: CA
+      unit: I21
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  monatlich: wi-industrie-monat
+- id: wi-export
+  titel: Exporte im Ländervergleich
+  typ: facetten
+  messgroesse: Exporte von Waren und Dienstleistungen in % des BIP
+  einheit: '% des BIP'
+  dezimal: 1
+  veraenderung: pp
+  start: 2000
+  quelle:
+    dataset: nama_10_gdp
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: PC_GDP
+      na_item: P6
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Die Exportquote der EU-27 enthält auch den Handel zwischen den Mitgliedstaaten. Kleine Länder mit viel Durchgangshandel wie Belgien oder die Niederlande haben deshalb sehr hohe Quoten.
+- id: wi-produktivitaet
+  titel: Arbeitsproduktivität je Stunde
+  typ: facetten
+  messgroesse: Reale Arbeitsproduktivität je geleisteter Arbeitsstunde
+  einheit: Index 2015 = 100
+  rebase: 2015
+  dezimal: 1
+  start: 2000
+  quelle:
+    dataset: nama_10_lp_ulc
+    filter:
+      geo: '@vergleichsgruppe'
+      na_item: RLPR_HW
+      unit: I15
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Der Index zeigt die Entwicklung, nicht das Niveau. Je Stunde gerechnet ist die Produktivität in Deutschland höher als im EU-Durchschnitt, sie wächst aber seit Jahren langsam.
+- id: wi-investitionen
+  titel: Investitionsquote im Ländervergleich
+  nicht_sagt: "Die Quote zählt Bruttoinvestitionen, also auch den Ersatz für Verschleiß. Über Qualität und Rendite sagt sie nichts."
+  typ: facetten
+  messgroesse: Bruttoanlageinvestitionen (Bauten, Ausrüstungen, Software, Forschung) in % des BIP
+  einheit: '% des BIP'
+  dezimal: 1
+  veraenderung: pp
+  start: 2000
+  quelle:
+    dataset: nama_10_gdp
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: PC_GDP
+      na_item: P51G
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: wi-oeff-investitionen
+  titel: Öffentliche Investitionen im Ländervergleich
+  nicht_sagt: "Die Quote fasst Neubau und Erhalt zusammen und zeigt keinen Investitionsstau. Ausgegliederte Gesellschaften zählen je nach Abgrenzung nicht zum Staat."
+  typ: facetten
+  messgroesse: Bruttoanlageinvestitionen des Staates in % des BIP
+  einheit: '% des BIP'
+  dezimal: 1
+  veraenderung: pp
+  start: 2000
+  quelle:
+    dataset: gov_10a_main
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: PC_GDP
+      sector: S13
+      na_item: P51G
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: fo-fue
+  titel: Ausgaben für Forschung und Entwicklung
+  nicht_sagt: "Gezählt werden Ausgaben, keine Ergebnisse. Die Quote sagt nichts über Patente oder wirtschaftlichen Nutzen."
+  typ: facetten
+  messgroesse: Bruttoinlandsausgaben für Forschung und Entwicklung in % des BIP
+  einheit: '% des BIP'
+  dezimal: 2
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: rd_e_gerdtot
+    filter:
+      geo: '@vergleichsgruppe'
+      sectperf: TOTAL
+      unit: PC_GDP
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  referenzlinien:
+  - wert: 3
+    text: 'EU-Ziel: 3 %'
+- id: fo-fue-sektoren
+  titel: Wer in Deutschland forscht
+  nicht_sagt: "Die Grafik zeigt, wer die Forschung durchführt. Wer sie bezahlt, also Staat, Wirtschaft oder Ausland, zeigt sie nicht."
+  typ: flaeche
+  messgroesse: Ausgaben für Forschung und Entwicklung in Deutschland nach durchführendem Sektor, in % des BIP
+  einheit: '% des BIP'
+  dezimal: 2
+  start: 1995
+  quelle:
+    dataset: rd_e_gerdtot
+    filter:
+      geo: DE
+      unit: PC_GDP
+      sectperf:
+      - BES
+      - HES
+      - GOV
+      - PNP
+  reihen:
+    dim: sectperf
+    labels:
+      BES: Unternehmen
+      HES: Hochschulen
+      GOV: Staatliche Einrichtungen
+      PNP: Private Organisationen ohne Erwerbszweck
+- id: fo-patente-zeit
+  titel: Patentanmeldungen beim Europäischen Patentamt
+  nicht_sagt: "Gezählt werden Anmeldungen, keine erteilten Patente. Viele Neuerungen werden nie patentiert, und die Anmeldeneigung unterscheidet sich je nach Branche."
+  typ: facetten
+  messgroesse: Patentanmeldungen beim Europäischen Patentamt je eine Million Einwohner
+  einheit: je 1 Mio.
+  dezimal: 0
+  achse_null: true
+  quelle:
+    dataset: pat_ep_tot
+    filter:
+      geo: '@vergleichsgruppe'
+      coop_ptn: APPL
+      unit: P_MHAB
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  rangliste: fo-patente
+- id: di-ki
+  titel: Unternehmen, die künstliche Intelligenz nutzen
+  nicht_sagt: "Der Anteil zeigt, ob ein Unternehmen mindestens eine KI-Technologie einsetzt. Umfang und Nutzen sagt er nicht. Betriebe unter zehn Beschäftigten fehlen."
+  typ: facetten
+  messgroesse: Anteil der Unternehmen ab 10 Beschäftigten, die mindestens eine KI-Technologie einsetzen
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: isoc_eb_ai
+    filter:
+      geo: '@vergleichsgruppe'
+      size_emp: GE10
+      nace_r2: C10-S951_X_K
+      indic_is: E_AI_TANY
+      unit: PC_ENT
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  hinweise:
+  - Ohne Landwirtschaft und Finanzsektor. Erfasst werden unter anderem Texterkennung und -erzeugung, Spracherkennung, Bilderkennung, maschinelles Lernen und Prozessautomatisierung.
+- id: fo-gruendungen
+  titel: Gründungsrate im Ländervergleich
+  typ: facetten
+  messgroesse: Neu gegründete Unternehmen in % aller aktiven Unternehmen (gewerbliche Wirtschaft ohne Holdings)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: bd_size
+    filter:
+      geo: '@vergleichsgruppe'
+      indic_sbs: ENT_BRTHR_PC
+      sizeclas: TOTAL
+      age: TOTAL
+      nace_r2: B-S_X_O_S94
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Gezählt werden echte Neugründungen mit wirtschaftlicher Tätigkeit. Umfirmierungen, Fusionen und reine Gewerbeanmeldungen ohne Umsatz zählen nicht.
+- id: fo-ueberleben
+  titel: Überlebensrate junger Unternehmen
+  nicht_sagt: "Die Rate sagt nichts über die Gründe fürs Ausscheiden. Auch eine freiwillige Aufgabe zählt als Ausscheiden."
+  typ: balken
+  messgroesse: Anteil der Unternehmen, die drei Jahre nach ihrer Gründung noch aktiv sind
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: bd_size
+    filter:
+      geo: '@vergleichsgruppe'
+      indic_sbs: ENT_SRVLR_BRTH_PC
+      sizeclas: TOTAL
+      age: Y3
+      nace_r2: B-S_X_O_S94
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: fo-patente
+  nicht_sagt: "Gezählt werden Anmeldungen, nicht erteilte oder tatsächlich genutzte Patente. Software und Dienstleistungen melden selten Patente an. Die Zuordnung folgt dem Sitz des Anmelders, Konzerne mit deutschem Sitz bringen auch Erfindungen aus Labors im Ausland ein."
+  titel: Patentanmeldungen beim Europäischen Patentamt
+  typ: balken
+  messgroesse: Patentanmeldungen beim Europäischen Patentamt je eine Million Einwohner, nach Sitz des Anmelders
+  einheit: je 1 Mio.
+  dezimal: 0
+  quelle:
+    dataset: pat_ep_tot
+    filter:
+      geo: '@eu27+EU27_2020'
+      coop_ptn: APPL
+      unit: P_MHAB
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: wi-wachstum
+  nicht_sagt: "Das BIP misst die gesamte Wirtschaftsleistung, nicht den Wohlstand der Einzelnen. Wächst die Bevölkerung, kann das BIP steigen, während es je Einwohner sinkt. Erste Schätzungen werden oft noch um mehrere Zehntelpunkte korrigiert."
+  titel: Wirtschaftswachstum Deutschland und EU
+  typ: linien
+  messgroesse: Veränderung des preisbereinigten Bruttoinlandsprodukts gegenüber dem Vorjahr
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  start: 1996
+  quelle:
+    dataset: nama_10_gdp
+    filter:
+      geo:
+      - DE
+      - EU27_2020
+      unit: CLV_PCH_PRE
+      na_item: B1GQ
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  ereignisse: *id001
+- id: wi-bip-quartal
+  nicht_sagt: "Quartalswerte sind erste Schätzungen und werden häufig korrigiert, manchmal kippt dabei das Vorzeichen. Das BIP misst die gesamte Wirtschaftsleistung, nicht den Wohlstand der Einzelnen."
+  titel: Wirtschaftswachstum je Quartal
+  typ: linien
+  messgroesse: Veränderung des preisbereinigten BIP gegenüber dem Vorquartal, saison- und kalenderbereinigt
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  zeit: quartal
+  quelle:
+    dataset: namq_10_gdp
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: CLV_PCH_PRE
+      s_adj: SCA
+      na_item: B1GQ
+      sinceTimePeriod: 2015-Q1
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: wi-industrie-monat
+  nicht_sagt: "Monatswerte schwanken stark, etwa durch Großaufträge oder Brückentage. Der Index misst Produktionsmengen, nicht Umsatz, Gewinne oder Beschäftigung."
+  titel: Industrieproduktion monatlich
+  typ: linien
+  messgroesse: Produktion im Verarbeitenden Gewerbe, saison- und kalenderbereinigt
+  einheit: Index 2021 = 100
+  dezimal: 1
+  zeit: monat
+  quelle:
+    dataset: sts_inpr_m
+    filter:
+      geo: '@vergleichsgruppe'
+      indic_bt: PRD
+      nace_r2: C
+      s_adj: SCA
+      unit: I21
+      sinceTimePeriod: 2015-01
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: wi-stimmung
+  titel: Wirtschaftsstimmung im Ländervergleich
+  typ: linien
+  messgroesse: Indikator der wirtschaftlichen Einschätzung (ESI) der EU-Kommission aus Umfragen bei Unternehmen und Verbrauchern, saisonbereinigt
+  einheit: Punkte
+  dezimal: 1
+  zeit: monat
+  quelle:
+    dataset: ei_bssi_m_r2
+    filter:
+      geo: '@vergleichsgruppe'
+      indic: BS-ESI-I
+      s_adj: SA
+      sinceTimePeriod: 2015-01
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  referenzlinien:
+  - wert: 100
+    text: langjähriger Durchschnitt
+  nicht_sagt: Der Indikator misst Erwartungen und Einschätzungen, keine Produktion. Er reagiert schneller als die amtlichen Zahlen, kann aber Stimmungen übertreiben.
+- id: wi-insolvenzen
+  titel: Unternehmensinsolvenzen nach Wirtschaftsbereich
+  typ: linien
+  messgroesse: Insolvenzanträge von Unternehmen in Deutschland, saison- und kalenderbereinigt
+  einheit: Index 2021 = 100
+  dezimal: 0
+  zeit: quartal
+  quelle:
+    dataset: sts_rb_q
+    filter:
+      geo: DE
+      indic_bt: BKRT
+      s_adj: SCA
+      unit: I21
+      nace_r2:
+      - B-S_X_O_S94
+      - B-E
+      - F
+      - G
+      - I
+      sinceTimePeriod: 2015-Q1
+  reihen:
+    dim: nace_r2
+    labels:
+      B-S_X_O_S94: Alle Bereiche
+      B-E: Industrie
+      F: Bau
+      G: Handel
+      I: Gastgewerbe
+  auswahl:
+  - B-S_X_O_S94
+  - F
+  - I
+  nicht_sagt: Gezählt werden Insolvenzanträge, nicht geschlossene Betriebe oder verlorene Arbeitsplätze. Viele Unternehmen geben auf, ohne Insolvenz anzumelden.
+- id: wi-g7-wachstum
+  titel: Wirtschaftswachstum in den G7-Staaten
+  typ: linien
+  messgroesse: Veränderung des preisbereinigten Bruttoinlandsprodukts gegenüber dem Vorquartal, saison- und kalenderbereinigt
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  zeit: quartal
+  achse_null: true
+  quelle:
+    oecd:
+      flow: OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,
+      key: Q..G7+USA+JPN+GBR+CAN+DEU+FRA+ITA.S1..B1GQ......G1.
+      start: 2015-Q1
+    titel: Quarterly National Accounts, GDP growth
+    url: https://data-explorer.oecd.org/
+  reihen:
+    dim: geo
+    labels:
+      G7: G7 insgesamt
+      DE: Deutschland
+      US: USA
+      JP: Japan
+      UK: Vereinigtes Königreich
+      FR: Frankreich
+      IT: Italien
+      CA: Kanada
+  referenz: G7
+  auswahl:
+  - DE
+  - US
+  - JP
+  nicht_sagt: Quartalswerte schwanken stark und werden häufig revidiert. Der Einbruch 2020 und die Erholung danach überdecken in der vollen Ansicht die Unterschiede der übrigen Jahre; der Schieberegler grenzt den Zeitraum ein.
+- id: wi-prognosen
+  titel: Prognosen für das Wirtschaftswachstum
+  typ: linien
+  messgroesse: Veränderung des preisbereinigten Bruttoinlandsprodukts gegenüber dem Vorjahr, bis 2025 Ist-Werte, danach Prognosen
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+  - dataset: nama_10_gdp
+    filter:
+      geo: DE
+      unit: CLV_PCH_PRE
+      na_item: B1GQ
+      sinceTimePeriod: '2015'
+    als: IST
+  - csv: wi_prognosen.csv
+    name: Sachverständigenrat, Bundesregierung, Gemeinschaftsdiagnose, IWF, OECD
+    titel: Prognosen Herbst 2026 (Stand 16.11.2026)
+    tabelle: Pressemitteilungen
+    url: https://www.sachverstaendigenrat-wirtschaft.de/
+    stand: 16.11.2026
+  reihen:
+    dim: reihe
+    labels:
+      IST: Ist-Werte (Eurostat)
+      SVR: Sachverständigenrat (11.11.2026)
+      BREG: Bundesregierung (08.10.2026)
+      GD: Gemeinschaftsdiagnose (24.09.2026)
+      IWF: IWF (13.10.2026)
+      OECD: OECD (September 2026)
+  auswahl:
+  - IST
+  - SVR
+  - BREG
+  - GD
+  hinweise:
+  - 'Quellen der Prognosen: Sachverständigenrat, Jahresgutachten 2026/27 vom 11.11.2026 (1,3 % und 1,0 %); Bundesregierung, Herbstprojektion vom 08.10.2026 (1,3 %, 1,1 %, 0,6 %); Gemeinschaftsdiagnose Herbst 2026 vom 24.09.2026 (1,3 %, 1,1 %, 0,4 %); IWF, World Economic Outlook vom 13.10.2026 (1,3 %, 1,1 %); OECD, Zwischenausblick September 2026 (1,1 %, 1,1 %). Die Prognoselinien beginnen beim Ist-Wert 2025.'
+  - Die Prognosen werden von Hand nachgetragen, wenn ein neues Gutachten erscheint (Frühjahr und Herbst).
+  nicht_sagt: 'Prognosen beruhen auf Annahmen, etwa zu Energiepreisen und Zöllen. Im Frühjahr 2026 lagen die Erwartungen für 2026 noch bei 0,5 bis 0,8 %. Die Bundesregierung beziffert den Kalendereffekt: Bereinigt um die Zahl der Arbeitstage wären es 2026 und 2027 jeweils 1,0 %.'
+- id: fo-gewerbe
+  titel: Neugründungen von Gewerben
+  typ: linien
+  messgroesse: Neugründungen von Gewerbebetrieben nach Art der Neugründung, je Kalenderjahr
+  einheit: Tsd.
+  skala: 0.001
+  dezimal: 1
+  achse_null: true
+  quelle:
+    csv: fo_gewerbe_jahr.csv
+    name: Statistisches Bundesamt
+    titel: Gewerbeanzeigenstatistik, Neugründungen von Gewerben nach Art der Neugründung
+    tabelle: GENESIS 52311-0010
+    url: https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Unternehmen/Gewerbemeldungen-Insolvenzen/_inhalt.html
+    stand: Abruf 16.11.2026
+  reihen:
+    dim: reihe
+    labels: &id002
+      BETRIEB: Betriebsgründungen (größere wirtschaftliche Bedeutung)
+      NEBEN: Nebenerwerb
+      KLEIN: Kleingewerbe und übrige
+  monatlich: fo-gewerbe-monat
+  hinweise:
+  - 'Betriebsgründungen: Haupt- und Zweigniederlassungen, die von einer Gesellschaft gegründet werden, im Handelsregister stehen, Beschäftigte haben oder eine Handwerkskarte voraussetzen. Die übrigen Neugründungen sind Nebenerwerb und Kleingewerbe.'
+  nicht_sagt: Gewerbeanzeigen zählen Anmeldungen, nicht tatsächlich aufgenommene Tätigkeiten. Freie Berufe wie Ärzte, Anwälte oder Architekten melden kein Gewerbe an und fehlen.
+- id: fo-gewerbe-monat
+  nicht_sagt: "Gewerbeanzeigen zählen Anmeldungen, nicht tatsächlich aufgenommene Tätigkeiten. Freie Berufe wie Ärzte oder Architekten fehlen. Einzelne Monate schwanken stark, etwa durch Rechtsänderungen zum Jahreswechsel."
+  titel: Neugründungen von Gewerben je Monat
+  typ: linien
+  messgroesse: Neugründungen von Gewerbebetrieben nach Art der Neugründung, je Monat
+  einheit: Tsd.
+  skala: 0.001
+  dezimal: 1
+  zeit: monat
+  achse_null: true
+  quelle:
+    csv: fo_gewerbe_monat.csv
+    name: Statistisches Bundesamt
+    titel: Gewerbeanzeigenstatistik, Neugründungen von Gewerben nach Art der Neugründung
+    tabelle: GENESIS 52311-0010
+    url: https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Unternehmen/Gewerbemeldungen-Insolvenzen/_inhalt.html
+    stand: Abruf 16.11.2026
+  reihen:
+    dim: reihe
+    labels: *id002
+- id: wi-handel
+  titel: Die größten Handelspartner Deutschlands
+  typ: linien
+  messgroesse: Außenhandelsumsatz (Ausfuhr plus Einfuhr von Waren) mit den wichtigsten Partnerländern, je Jahr
+  einheit: Mrd. €
+  dezimal: 1
+  achse_null: true
+  quelle:
+    csv: wi_handel_umsatz.csv
+    name: Statistisches Bundesamt
+    titel: Außenhandel, Aus- und Einfuhr nach Ländern
+    tabelle: GENESIS 51000-0003
+    url: https://www.destatis.de/DE/Themen/Wirtschaft/Aussenhandel/_inhalt.html
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: reihe
+    labels:
+      US: USA
+      CN: China
+      NL: Niederlande
+      FR: Frankreich
+      PL: Polen
+      IT: Italien
+      AT: Österreich
+      CH: Schweiz
+      UK: Vereinigtes Königreich
+      BE: Belgien
+      CZ: Tschechien
+  auswahl:
+  - CN
+  - US
+  - NL
+  - FR
+  - PL
+  hinweise:
+  - Nur Warenhandel, ohne Dienstleistungen. Werte in jeweiligen Preisen, nicht um Inflation bereinigt.
+  - Die Einfuhr zählt nach dem Ursprungsland der Ware, die Ausfuhr nach dem Bestimmungsland. Waren, die über Häfen wie Rotterdam oder Antwerpen kommen, zählen beim Ursprungsland.
+  nicht_sagt: Der Umsatz sagt nichts über Abhängigkeit. Ob ein Land unverzichtbare Vorprodukte liefert oder leicht ersetzbare Waren, zeigt erst der Blick auf einzelne Güter.
+- id: wi-handel-export
+  titel: Die wichtigsten Abnehmer deutscher Waren
+  typ: linien
+  messgroesse: Ausfuhr von Waren in die wichtigsten Partnerländer, je Jahr
+  einheit: Mrd. €
+  dezimal: 1
+  achse_null: true
+  quelle:
+    csv: wi_handel_export.csv
+    name: Statistisches Bundesamt
+    titel: Außenhandel, Aus- und Einfuhr nach Ländern
+    tabelle: GENESIS 51000-0003
+    url: https://www.destatis.de/DE/Themen/Wirtschaft/Aussenhandel/_inhalt.html
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: reihe
+    labels:
+      US: USA
+      CN: China
+      NL: Niederlande
+      FR: Frankreich
+      PL: Polen
+      IT: Italien
+      AT: Österreich
+      CH: Schweiz
+      UK: Vereinigtes Königreich
+      BE: Belgien
+      CZ: Tschechien
+  auswahl:
+  - US
+  - FR
+  - NL
+  - CN
+  - PL
+  hinweise:
+  - Nur Warenhandel, ohne Dienstleistungen. Werte in jeweiligen Preisen, nicht um Inflation bereinigt.
+  nicht_sagt: Die Ausfuhr zeigt, wohin Waren gehen, nicht wie viel Wertschöpfung in Deutschland daran hängt. Viele Exportgüter enthalten eingeführte Vorprodukte.
+kurz: Wachstum, Wirtschaftskraft, Industrie und Exporte, Investitionen, Forschung, Patente, KI in Unternehmen, Gründungen.
+einleitung: Im {j:wi-bip-quartal:DE} wuchs die deutsche Wirtschaft um {w:wi-bip-quartal:DE:L} gegenüber dem Vorquartal. Im Gesamtjahr {j:wi-wachstum:DE} betrug das Wachstum {w:wi-wachstum:DE:L}, im EU-Durchschnitt {w:wi-wachstum:EU27_2020:L}. Die Industrieproduktion lag im {j:wi-industrie-monat:DE} bei einem Index von {z:wi-industrie-monat:DE:L} (2021 = 100), ein Jahr zuvor bei {z:wi-industrie-monat:DE:L-12}. Je Einwohner liegt die Wirtschaftskraft weiter deutlich über dem EU-Durchschnitt. Für Forschung und Entwicklung gab Deutschland {w:fo-fue:DE:L} aus, im EU-Durchschnitt {w:fo-fue:EU27_2020:L}. Bei der Gründungsrate liegt Deutschland unter dem EU-Durchschnitt.
+kacheln:
+- label: Wachstum zum Vorquartal
+  kurz: BIP zum Vorquartal
+  wert: '{w:wi-bip-quartal:DE:L}'
+  zusatz: '{j:wi-bip-quartal:DE}, EU-27: {w:wi-bip-quartal:EU27_2020:L}'
+- label: BIP je Einwohner (KKS)
+  kurz: BIP je Einw. (KKS)
+  wert: '{z:wi-bip-kks:DE:L}'
+  einheit: EU-27 = 100
+  zusatz: EU-27 = 100, {j:wi-bip-kks:DE}
+- label: Industrieproduktion
+  wert: '{z:wi-industrie:DE:L}'
+  zusatz: Index 2021 = 100, {j:wi-industrie:DE}
+  einheit: 2021 = 100
+- label: Forschungsausgaben
+  wert: '{w:fo-fue:DE:L}'
+  zusatz: '{j:fo-fue:DE}, EU-27: {w:fo-fue:EU27_2020:L}'
+abschnitte:
+- kapitel: Wachstum
+  titel: Wachstum
+  grafik: wi-wachstum-vergleich
+  text: '{j:wi-wachstum:DE} veränderte sich die preisbereinigte Wirtschaftsleistung Deutschlands um {w:wi-wachstum:DE:L}, in der EU um {w:wi-wachstum:EU27_2020:L}. Den stärksten Einbruch gab es {j:wi-wachstum:DE:min} mit {w:wi-wachstum:DE:min}.
+
+
+    Von 2020 bis 2025 wuchs die Wirtschaft in Deutschland schwächer als in allen anderen Vergleichsländern. {j:wi-wachstum-vergleich:DE} war das Wachstum {top:wi-wachstum-vergleich:2:in} am höchsten, {bottom:wi-wachstum-vergleich:1:in} am niedrigsten.
+
+
+    Aktuell: Im {j:wi-bip-quartal:DE} veränderte sich die Wirtschaftsleistung gegenüber dem Vorquartal um {w:wi-bip-quartal:DE:L}, in der EU um {w:wi-bip-quartal:EU27_2020:L}. Die Ansicht „Quartale“ zeigt die letzten fünf Jahre.'
+- kapitel: Wachstum
+  titel: Prognosen
+  grafik: wi-prognosen
+  text: 'Nach {j:wi-prognosen:IST} mit {w:wi-prognosen:IST:L} erwarten die großen Prognosen für 2026 ein Wachstum von 1,1 bis 1,3 %. Der Sachverständigenrat rechnet in seinem Jahresgutachten vom 11. November 2026 mit {w:wi-prognosen:SVR:2026} für 2026 und {w:wi-prognosen:SVR:2027} für 2027. Die Bundesregierung erwartet {w:wi-prognosen:BREG:2026} und {w:wi-prognosen:BREG:2027}, für 2028 nur noch {w:wi-prognosen:BREG:2028}.
+
+    '
+- titel: Wachstum in den G7-Staaten
+  grafik: wi-g7-wachstum
+  text: 'Im {j:wi-g7-wachstum:DE:S} veränderte sich das preisbereinigte Bruttoinlandsprodukt gegenüber dem Vorquartal in Deutschland um {w:wi-g7-wachstum:DE:S}, in den USA um {w:wi-g7-wachstum:US:S}, in Japan um {w:wi-g7-wachstum:JP:S} und in den G7-Staaten insgesamt um {w:wi-g7-wachstum:G7:S}. Für das {j:wi-g7-wachstum:DE} meldet die OECD für Deutschland {w:wi-g7-wachstum:DE:L}.
+
+    '
+  kapitel: Wachstum
+- kapitel: Wachstum
+  titel: Wirtschaftskraft je Einwohner
+  grafik: wi-bip-kks
+  text: 'In Kaufkraftstandards, also bereinigt um Preisunterschiede, lag das BIP je Einwohner in Deutschland {j:wi-bip-kks:DE} bei {z:wi-bip-kks:DE:L} % des EU-Durchschnitts. 2000 waren es {z:wi-bip-kks:DE:2000} %. Höher lag der Wert unter den Vergleichsländern {ueber:wi-bip-kks:DE:in}.
+
+    '
+- titel: Wirtschaftsstimmung
+  grafik: wi-stimmung
+  text: Der Indikator der wirtschaftlichen Einschätzung lag in Deutschland im {j:wi-stimmung:DE} bei {z:wi-stimmung:DE:L} Punkten, im EU-Durchschnitt bei {z:wi-stimmung:EU27_2020:L}. Werte unter 100 bedeuten, dass Unternehmen und Verbraucher die Lage schlechter einschätzen als im langjährigen Durchschnitt.
+  kapitel: Wachstum
+- kapitel: Industrie und Außenhandel
+  titel: Industrieproduktion
+  grafik: wi-industrie
+  text: 'Die Produktion im Verarbeitenden Gewerbe lag {j:wi-industrie:DE} in Deutschland bei {z:wi-industrie:DE:L} (2021 = 100). Am höchsten war sie {j:wi-industrie:DE:max} mit {z:wi-industrie:DE:max}. Im EU-Durchschnitt erreichte der Index {z:wi-industrie:EU27_2020:L}.
+
+
+    Aktuell: Im {j:wi-industrie-monat:DE} lag die Produktion bei einem Index von {z:wi-industrie-monat:DE:L} (2021 = 100), ein Jahr zuvor bei {z:wi-industrie-monat:DE:L-12}. Die Ansicht „Monate“ zeigt die letzten fünf Jahre.'
+- kapitel: Industrie und Außenhandel
+  titel: Exporte
+  grafik: wi-export
+  text: 'Waren und Dienstleistungen im Wert von {w:wi-export:DE:L} gingen {j:wi-export:DE} ins Ausland, 2000 waren es {w:wi-export:DE:2000}.
+
+    '
+- kapitel: Industrie und Außenhandel
+  titel: Produktivität
+  grafik: wi-produktivitaet
+  text: 'Je Arbeitsstunde stieg die reale Produktivität in Deutschland von 2015 bis {j:wi-produktivitaet:DE} um {dabs:wi-produktivitaet:DE:2015:L}, im EU-Durchschnitt um {dabs:wi-produktivitaet:EU27_2020:2015:L}.
+
+    '
+- kapitel: Industrie und Außenhandel
+  titel: Handelspartner
+  grafik: wi-handel
+  reiter: Handel insgesamt
+  varianten:
+  - wi-handel-export
+  toc: Handelspartner
+  text: 'Beim Warenaustausch, also Ausfuhr und Einfuhr zusammen, lagen im Jahr {j:wi-handel:CN} drei Länder vorn: {top:wi-handel:3}. Mit China hat sich der Warenaustausch seit 2000 fast verzehnfacht, im Jahr 2000 waren es {w:wi-handel:CN:2000}.
+
+    '
+- kapitel: Industrie und Außenhandel
+  titel: Abnehmer deutscher Waren
+  grafik: wi-handel-export
+  reiter: Nur Ausfuhr
+  text: 'Als Abnehmer sieht die Rangfolge anders aus. Die meisten Waren gingen {j:wi-handel-export:US} in die USA, nämlich für {w:wi-handel-export:US:L}. Nach China lieferten deutsche Firmen Waren für {w:wi-handel-export:CN:L}, {dabs:wi-handel-export:CN:2022:L} weniger als 2022. Den hohen Umsatz mit China tragen vor allem die Einfuhren.
+
+    '
+- kapitel: Investitionen
+  titel: Investitionen
+  grafik: wi-investitionen
+  reiter: Insgesamt
+  varianten: [wi-oeff-investitionen]
+  toc: Investitionen
+  text: 'Unternehmen, Staat und private Haushalte investierten {j:wi-investitionen:DE} zusammen {w:wi-investitionen:DE:L} in Bauten, Maschinen, Software und Forschung, im EU-Durchschnitt {w:wi-investitionen:EU27_2020:L}.
+
+    '
+- kapitel: Investitionen
+  titel: Öffentliche Investitionen
+  grafik: wi-oeff-investitionen
+  reiter: Öffentlich
+  text: 'Der Staat investierte {j:wi-oeff-investitionen:DE} {w:wi-oeff-investitionen:DE:L} in Straßen, Gebäude, Ausrüstung und Forschung, im EU-Durchschnitt {w:wi-oeff-investitionen:EU27_2020:L}. Niedriger lag die Quote unter den Vergleichsländern {unter:wi-oeff-investitionen:DE:in}.
+
+    '
+- kapitel: Innovation
+  titel: Forschungsausgaben
+  grafik: fo-fue
+  text: '{j:fo-fue:DE} flossen in Deutschland {w:fo-fue:DE:L} in Forschung und Entwicklung, im EU-Durchschnitt {w:fo-fue:EU27_2020:L}. Mehr gaben unter den Vergleichsländern {ueber:fo-fue:DE:nom} aus. Die EU hat sich 3 % als Ziel gesetzt.
+
+    '
+- kapitel: Innovation
+  titel: Wer forscht
+  grafik: fo-fue-sektoren
+  text: 'Von den Forschungsausgaben in Deutschland entfielen {j:fo-fue-sektoren:BES} {w:fo-fue-sektoren:BES:L} auf Unternehmen, {w:fo-fue-sektoren:HES:L} auf Hochschulen und {w:fo-fue-sektoren:GOV:L} auf staatliche Forschungseinrichtungen.
+
+    '
+- kapitel: Innovation
+  titel: Patente
+  grafik: fo-patente-zeit
+  text: 'Die Zahl der Anmeldungen je Einwohner aus Deutschland lag {j:fo-patente-zeit:DE} bei {z:fo-patente-zeit:DE:L}. Am höchsten war sie {j:fo-patente-zeit:DE:max} mit {z:fo-patente-zeit:DE:max}.
+
+
+    Je eine Million Einwohner meldeten Unternehmen und Erfinder aus Deutschland {j:fo-patente:DE:S} {z:fo-patente:DE:S} Patente beim Europäischen Patentamt an, im EU-Durchschnitt {z:fo-patente:EU27_2020:S}. Das ist Platz {r:fo-patente:DE} der {n:fo-patente} EU-Staaten.
+
+
+    Die Ansicht „Rangliste“ zeigt alle EU-Staaten.'
+- kapitel: Innovation
+  titel: Künstliche Intelligenz in Unternehmen
+  grafik: di-ki
+  text: '{w:di-ki:DE:L} der Unternehmen ab 10 Beschäftigten in Deutschland nutzten {j:di-ki:DE} mindestens eine KI-Technologie, im EU-Durchschnitt {w:di-ki:EU27_2020:L}. Höher lag der Anteil unter den Vergleichsländern {ueber:di-ki:DE:in}.
+
+    '
+- kapitel: Gründungen und Insolvenzen
+  titel: Gründungen
+  grafik: fo-gruendungen
+  text: 'Die Zahl der Neugründungen entsprach {j:fo-gruendungen:DE} in Deutschland {w:fo-gruendungen:DE:L} der aktiven Unternehmen, im EU-Durchschnitt {w:fo-gruendungen:EU27_2020:L}. Niedriger lag die Rate unter den Vergleichsländern {unter:fo-gruendungen:DE:in}.
+
+    '
+- kapitel: Gründungen und Insolvenzen
+  titel: Gewerbegründungen
+  grafik: fo-gewerbe
+  text: 'Neuere Zahlen als der EU-Vergleich liefert die Gewerbeanzeigenstatistik. {j:fo-gewerbe:BETRIEB} wurden in Deutschland {z:fo-gewerbe:BETRIEB:L} Tsd. Betriebe mit größerer wirtschaftlicher Bedeutung gegründet, Veränderung zum Vorjahr: {d:fo-gewerbe:BETRIEB:L-1:L}. Im {j:fo-gewerbe-monat:BETRIEB} waren es {z:fo-gewerbe-monat:BETRIEB:L} Tsd., im Vorjahresmonat {z:fo-gewerbe-monat:BETRIEB:L-12} Tsd. Die Ansicht „Monate“ zeigt die letzten fünf Jahre.
+
+    '
+- kapitel: Gründungen und Insolvenzen
+  titel: Überlebensrate
+  grafik: fo-ueberleben
+  text: 'Von den Unternehmen, die drei Jahre zuvor gegründet worden waren, waren in Deutschland {j:fo-ueberleben:DE:S} noch {w:fo-ueberleben:DE:S} aktiv. Das ist Platz {r:fo-ueberleben:DE} der {n:fo-ueberleben} Vergleichsländer.
+
+    '
+- titel: Insolvenzen
+  grafik: wi-insolvenzen
+  text: Die Zahl der Insolvenzanträge von Unternehmen lag im {j:wi-insolvenzen:B-S_X_O_S94} bei einem Index von {z:wi-insolvenzen:B-S_X_O_S94:L} (2021 = 100), im Bau bei {z:wi-insolvenzen:F:L} und im Gastgewerbe bei {z:wi-insolvenzen:I:L}. Ein Jahr zuvor lag der Gesamtindex bei {z:wi-insolvenzen:B-S_X_O_S94:L-4}.
+  kapitel: Gründungen und Insolvenzen

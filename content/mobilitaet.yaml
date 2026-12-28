@@ -1,0 +1,882 @@
+slug: mobilitaet
+titel: Mobilität und Infrastruktur
+kurztitel: Mobilität
+grafiken:
+- id: mo-neuzulassungen
+  titel: Neuzulassungen von Pkw nach Antrieb
+  nicht_sagt: "Die Grafik zeigt neu zugelassene Autos, nicht den Bestand. Der Anteil der Elektroautos im Bestand liegt deshalb unter ihrem Anteil an den Neuzulassungen."
+  typ: flaeche
+  messgroesse: Neu zugelassene Personenkraftwagen in Deutschland
+  einheit: Tsd.
+  skala: 0.001
+  dezimal: 0
+  start: 2017
+  monatlich: mo-neuzulassungen-monat
+  quelle:
+    dataset: road_eqr_carpda
+    filter:
+      geo: DE
+      unit: NR
+      mot_nrg:
+      - TOTAL
+      - PET_X_HYB
+      - DIE_X_HYB
+      - ELC_PET_HYB
+      - ELC_DIE_HYB
+      - ELC_PET_PI
+      - ELC_DIE_PI
+      - ELC
+  reihen:
+    dim: mot_nrg
+    gruppen:
+      Elektro:
+      - ELC
+      Plug-in-Hybrid:
+      - ELC_PET_PI
+      - ELC_DIE_PI
+      Hybrid ohne Stecker:
+      - ELC_PET_HYB
+      - ELC_DIE_HYB
+      Diesel:
+      - DIE_X_HYB
+      Benzin:
+      - PET_X_HYB
+    rest:
+      code: TOTAL
+      label: Sonstige (Gas, Wasserstoff u. a.)
+- id: mo-neuzulassungen-ytd
+  titel: Pkw-Neuzulassungen von Januar bis November nach Antrieb
+  nicht_sagt: "Neuzulassungen sind keine Käufe von Privatkunden. Darin stehen auch Firmen-, Händler- und Tageszulassungen. Der Bestand ändert sich langsamer als die Neuzulassungen."
+  typ: flaeche
+  messgroesse: Neu zugelassene Personenkraftwagen in Deutschland, kumuliert von Januar bis November des jeweiligen Jahres
+  einheit: Tsd.
+  dezimal: 0
+  quelle:
+    csv: kba_neuzulassungen_ytd.csv
+    name: Kraftfahrt-Bundesamt
+    titel: FZ 10.1 Neuzulassungen von Personenkraftwagen nach Marken und Modellreihen, November 2026
+    tabelle: FZ 10.1
+    url: https://www.kba.de/DE/Statistik/Fahrzeuge/Neuzulassungen/MonatlicheNeuzulassungen/monatl_neuzulassungen_node.html
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: reihe
+  farben_fest: true
+  hinweise:
+  - 'Eigene Reihe neben der Eurostat-Grafik: Das Kraftfahrt-Bundesamt meldet monatlich, Eurostat nur Jahreswerte bis 2025. Die Jahreswerte 2025 stimmen bei Elektro, Plug-in-Hybrid und Diesel mit Eurostat überein.'
+  - 'Benzin und Sonstige ist der Rest: Insgesamt minus Elektro, Plug-in-Hybrid, Hybrid ohne Stecker und Diesel. Darin stehen auch Gas, Wasserstoff und Wasserstoff-Brennstoffzelle.'
+  - Die Werte gelten für Januar bis November, nicht für das Gesamtjahr. Sie sind nur untereinander vergleichbar.
+- id: mo-neuzulassungen-monat
+  titel: Pkw-Neuzulassungen je Monat nach Antrieb
+  nicht_sagt: "Neuzulassungen sind keine Käufe von Privatkunden. Darin stehen auch Firmen-, Händler- und Tageszulassungen. Die Monate schwanken saisonal, etwa durch Jahresendspurts und Förderfristen, und sind am besten mit dem Vorjahresmonat zu vergleichen."
+  typ: linien
+  messgroesse: Neu zugelassene Personenkraftwagen in Deutschland, Monatswerte (nicht kumuliert)
+  einheit: Tsd.
+  dezimal: 0
+  zeit: monat
+  achse_null: true
+  quelle:
+    csv: kba_neuzulassungen_monat.csv
+    name: Kraftfahrt-Bundesamt
+    titel: FZ 10.1 Neuzulassungen von Personenkraftwagen nach Marken und Modellreihen, Spalte Monat, Januar 2021 bis November 2026
+    tabelle: FZ 10.1
+    url: https://www.kba.de/DE/Statistik/Fahrzeuge/Neuzulassungen/MonatlicheNeuzulassungen/monatl_neuzulassungen_node.html
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: reihe
+  farben_fest: true
+  hinweise:
+  - 'Benzin und Sonstige ist der Rest: Insgesamt minus Elektro, Plug-in-Hybrid, Hybrid ohne Stecker und Diesel. Darin stehen auch Gas, Wasserstoff und Wasserstoff-Brennstoffzelle.'
+  - Die Summe der Monate Januar bis November entspricht den Werten der Grafik „Pkw-Neuzulassungen von Januar bis November nach Antrieb“.
+- id: mo-bestand
+  titel: Pkw-Bestand nach Antrieb
+  typ: flaeche
+  messgroesse: Zugelassene Personenkraftwagen in Deutschland zum Jahresende
+  einheit: Mio.
+  skala: 1.0e-06
+  dezimal: 1
+  start: 2017
+  quelle:
+    dataset: road_eqs_carpda
+    filter:
+      geo: DE
+      unit: NR
+      leg_form: TOTAL
+      mot_nrg:
+      - TOTAL
+      - PET_X_HYB
+      - DIE_X_HYB
+      - ELC_PET_HYB
+      - ELC_DIE_HYB
+      - ELC_PET_PI
+      - ELC_DIE_PI
+      - ELC
+  reihen:
+    dim: mot_nrg
+    gruppen:
+      Elektro:
+      - ELC
+      Plug-in-Hybrid:
+      - ELC_PET_PI
+      - ELC_DIE_PI
+      Hybrid ohne Stecker:
+      - ELC_PET_HYB
+      - ELC_DIE_HYB
+      Diesel:
+      - DIE_X_HYB
+      Benzin:
+      - PET_X_HYB
+    rest:
+      code: TOTAL
+      label: Sonstige (Gas, Wasserstoff u. a.)
+  hinweise:
+  - 'Eurostat weist den Bestand zum Jahresende aus. Er entspricht dem Stand des Kraftfahrt-Bundesamts am 1. Januar des Folgejahres (Ende 2025: 49.486.487 Pkw).'
+  - Hybrid heißt hier Hybrid mit Verbrennungsmotor und Elektromotor. Plug-in-Hybride lassen sich am Netz laden, die übrigen Hybride nicht.
+  nicht_sagt: 'Der Bestand ändert sich langsam: Jährlich kommen rund 2,5 bis 3 Millionen Neuwagen hinzu, ähnlich viele Pkw werden abgemeldet. Ein hoher Anteil von Elektroautos an den Neuzulassungen schlägt sich deshalb erst nach Jahren im Bestand nieder.'
+- id: mo-eauto-vergleich
+  titel: Anteil der Elektroautos an den Neuzulassungen
+  typ: facetten
+  messgroesse: Batterieelektrische Pkw in % aller neu zugelassenen Pkw
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  start: 2013
+  quote:
+    dim: mot_nrg
+    zaehler: ELC
+    nenner: TOTAL
+  quelle:
+    dataset: road_eqr_carpda
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: NR
+      mot_nrg:
+      - ELC
+      - TOTAL
+  reihen:
+    dim: geo
+  rangliste: mo-eauto-eu
+  nicht_sagt: Neuzulassungen zeigen, was neu gekauft wird. Im Bestand aller Pkw ist der Anteil reiner Elektroautos deutlich kleiner, siehe Pkw-Bestand nach Antrieb.
+- id: mo-pkw-dichte
+  vorbehalt: "Datenbruch 2007: Seither zählt der Bestand vorübergehend stillgelegte Fahrzeuge nicht mehr mit. Die Zahl sank dadurch auf einen Schlag, ohne dass weniger Autos fuhren."
+  titel: Pkw je 1.000 Einwohner
+  nicht_sagt: "Die Zahl misst Fahrzeuge, nicht Fahrleistung oder Nutzung. Auch Firmen- und Zweitwagen zählen mit."
+  typ: facetten
+  messgroesse: Bestand an Personenkraftwagen je 1.000 Einwohner
+  einheit: je 1.000
+  dezimal: 0
+  start: 2000
+  brueche:
+    DE: 2007
+  bruch_text: Ab 2007 ohne vorübergehend stillgelegte Fahrzeuge
+  quelle:
+    dataset: road_eqs_carhab
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: NR
+  reihen:
+    dim: geo
+- id: mo-modal
+  titel: Verkehrsmittel im Personenverkehr
+  nicht_sagt: "Die Anteile nach Personenkilometern gewichten lange Strecken stark. Nach der Zahl der Wege fielen sie anders aus. Fuß und Rad fehlen, obwohl sie viele Wege im Nahbereich tragen."
+  typ: flaeche
+  messgroesse: Anteile an den Personenkilometern im Landverkehr in Deutschland (ohne Fuß, Rad, Flug)
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    dataset: tran_hv_psmod
+    filter:
+      geo: DE
+      unit: PC
+      vehicle:
+      - CAR
+      - BUS_TOT
+      - TRN
+  reihen:
+    dim: vehicle
+    labels:
+      CAR: Pkw
+      BUS_TOT: Bus
+      TRN: Bahn
+- id: mo-verkehrstote
+  ergaenzung:
+  - csv: erg_mo-verkehrstote.csv
+    name: Destatis
+    titel: 'Unfallbilanz 2025, vorläufig: 2.814 Getötete'
+    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/02/PD26_062_46241.html
+    stand: 25.02.2026
+    tabelle: Pressemitteilung Nr. 062
+    hinweis: Der Wert 2025 ist die Zahl der Getöteten geteilt durch die Bevölkerung am 1. Januar 2025 (Eurostat demo_gind). Die Vergleichsländer enden bei 2024.
+  titel: Verkehrstote im Ländervergleich
+  nicht_sagt: "Die Rate bezieht sich auf Einwohner, nicht auf gefahrene Kilometer. Ein Land mit viel Verkehr kann bei gleicher Rate sicherer sein."
+  typ: facetten
+  messgroesse: Getötete im Straßenverkehr je eine Million Einwohner
+  einheit: je 1 Mio.
+  dezimal: 0
+  achse_null: true
+  start: 2000
+  quelle:
+    dataset: tran_sf_roadus
+    filter:
+      geo: '@vergleichsgruppe'
+      sex: T
+      age: TOTAL
+      pers_cat: TOTAL
+      unit: P_MHAB
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: di-gigabit
+  titel: Haushalte mit Zugang zu Gigabit-Netzen
+  typ: facetten
+  messgroesse: Anteil der Haushalte, die von einem Festnetz mit sehr hoher Kapazität (Glasfaser bis ins Gebäude oder modernisiertes Kabelnetz) erreicht werden
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: sdg_17_60
+    filter:
+      geo: '@vergleichsgruppe'
+      inet_tec: VHCN_FX
+      terrtypo: TOTAL
+      unit: PC_HH
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Die Zahl misst die Verfügbarkeit eines Anschlusses. Wie viele Haushalte ihn tatsächlich gebucht haben, steht hier nicht.
+- id: di-gigabit-land
+  titel: Gigabit-Netze in ländlichen Gebieten
+  nicht_sagt: "Gezählt werden Haushalte, an deren Adresse ein Anschluss möglich ist. Ob sie ihn buchen und nutzen, zeigt die Grafik nicht."
+  typ: balken
+  messgroesse: Anteil der Haushalte in ländlichen Gebieten mit Zugang zu Festnetzen sehr hoher Kapazität
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    dataset: sdg_17_60
+    filter:
+      geo: '@eu27+EU27_2020'
+      inet_tec: VHCN_FX
+      terrtypo: DEG3
+      unit: PC_HH
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: di-internet
+  titel: Haushalte mit Internetzugang
+  nicht_sagt: "Der Zugang sagt nichts über Geschwindigkeit, Qualität oder tatsächliche Nutzung."
+  typ: facetten
+  messgroesse: Anteil der Haushalte mit Internetzugang zu Hause
+  einheit: '%'
+  dezimal: 0
+  veraenderung: pp
+  quelle:
+    dataset: tin00134
+    filter:
+      geo: '@vergleichsgruppe'
+      hhtyp: TOTAL
+      unit: PC_HH
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: mo-eauto-eu
+  nicht_sagt: "Der Anteil zeigt Neuzulassungen, nicht den Bestand auf der Straße. Förderprogramme, Dienstwagenregeln und Rabatte verschieben ihn kurzfristig stark. Plug-in-Hybride sind nicht enthalten."
+  titel: Anteil der Elektroautos an den Neuzulassungen in der EU
+  typ: balken
+  messgroesse: Batterieelektrische Pkw in % aller neu zugelassenen Pkw
+  einheit: '%'
+  dezimal: 1
+  quote:
+    dim: mot_nrg
+    zaehler: ELC
+    nenner: TOTAL
+  quelle:
+    dataset: road_eqr_carpda
+    filter:
+      geo: '@eu27'
+      unit: NR
+      mot_nrg:
+      - ELC
+      - TOTAL
+  reihen:
+    dim: geo
+- id: mo-elektro-karte
+  titel: Elektroautos im Pkw-Bestand der Kreise
+  typ: balken
+  karte: true
+  messgroesse: Anteil reiner Elektro-Pkw am Pkw-Bestand zum Jahresende, nach Kreisen und kreisfreien Städten (NUTS 3)
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    csv: mo_elektro_kreise.csv
+    namen: mo_elektro_kreise_namen.csv
+    name: Statistische Ämter des Bundes und der Länder
+    titel: Kraftfahrzeugbestand nach Kraftstoffarten (Ursprung Kraftfahrt-Bundesamt), Regionaldatenbank Deutschland
+    tabelle: 46251-02-01-4
+    url: https://www.regionalstatistik.de/genesis/online?operation=table&code=46251-02-01-4
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - Bestand am 1. Januar des Folgejahres, hier als Jahresende ausgewiesen. Hanau ist seit dem 1. Januar 2026 kreisfrei und zählt hier wie in den Kreisumrissen noch zum Main-Kinzig-Kreis.
+  - 'Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: Gezählt wird am Ort der Zulassung. Dienstwagen und Leasingfahrzeuge sind oft am Sitz des Unternehmens zugelassen. Das hebt den Anteil in Städten mit großen Arbeitgebern und Autoherstellern.
+- id: mo-ladepunkte
+  titel: Öffentliche Ladepunkte für Elektroautos
+  typ: flaeche
+  zeit: quartal
+  messgroesse: Öffentlich zugängliche Ladepunkte in Deutschland am Quartalsende, nach Ladeleistung
+  einheit: Tsd.
+  skala: 0.001
+  dezimal: 1
+  quelle:
+    csv: bnetza_ladepunkte.csv
+    name: Bundesnetzagentur
+    titel: Ladeinfrastruktur (LIS) in Zahlen, Ladesäulenregister
+    tabelle: Tabelle 3.1 Ladepunkte
+    url: https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html
+    stand: Stichtag 01.11.2026
+  reihen:
+    dim: reihe
+    labels:
+      NLP: Normalladepunkte (bis 22 kW)
+      SLP: Schnellladepunkte (über 22 kW)
+  farben_fest: true
+  hinweise:
+  - Die Bundesnetzagentur nennt Bestände zum Ersten eines Quartals. Hier steht der Stand am 1. Januar als Ende des vierten Quartals im Vorjahr, der Stand am 1. Oktober als Ende des dritten Quartals.
+  - Meldepflichtig sind öffentlich zugängliche Ladepunkte über 3,7 kW, die seit dem 17. März 2016 in Betrieb gingen. Schnellladepunkte sind vollständig erfasst, ältere Normalladepunkte nur, soweit die Betreiber sie freiwillig gemeldet haben.
+  nicht_sagt: Die Grafik zählt nur öffentlich zugängliche Ladepunkte. Wallboxen in Garagen und auf Firmenparkplätzen fehlen, an ihnen laden viele Fahrer den Großteil ihres Stroms. Wie oft ein Ladepunkt belegt oder defekt ist, zeigt die Statistik nicht.
+- id: mo-eauto-je-lp
+  titel: Elektroautos je öffentlichem Ladepunkt
+  typ: linien
+  messgroesse: Pkw-Bestand mit Elektroantrieb zum Jahresende je öffentlich zugänglichem Ladepunkt
+  einheit: je Ladepunkt
+  dezimal: 1
+  achse_null: true
+  quelle:
+    csv: bnetza_eauto_je_lp.csv
+    name: Bundesnetzagentur, Eurostat
+    titel: 'Ladesäulenregister (Ladepunkte) und Pkw-Bestand nach Antrieb (road_eqs_carpda), eigene Berechnung'
+    tabelle: LIS in Zahlen 3.1; road_eqs_carpda
+    url: https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html
+    stand: Stichtag 01.11.2026
+  reihen:
+    dim: reihe
+    labels:
+      BEV: Reine Elektroautos
+      STECKER: Elektroautos und Plug-in-Hybride
+  hinweise:
+  - Ladepunkte am 1. Januar des Folgejahres (Bundesnetzagentur), Pkw-Bestand zum Jahresende (Eurostat, entspricht dem Bestand des Kraftfahrt-Bundesamts am 1. Januar).
+  nicht_sagt: Die Kennzahl misst keine Versorgung. Ein Schnelllader lädt in einer Stunde so viel wie ein Normallader in einem halben Tag. Und die meisten Elektroautos laden zu Hause oder beim Arbeitgeber.
+- id: mo-ladepunkte-karte
+  titel: Öffentliche Ladepunkte in den Kreisen
+  typ: balken
+  karte: true
+  messgroesse: Öffentlich zugängliche Ladepunkte je 10.000 Einwohner oder je 100 zugelassene Elektroautos, nach Kreisen und kreisfreien Städten (NUTS 3)
+  einheit: je 10.000 Einw.
+  dezimal: 1
+  einheit_absolut: je 100 E-Autos
+  dezimal_absolut: 1
+  werte_labels:
+    titel: Bezug
+    nominal: je 10.000 Einwohner
+    absolut: je 100 Elektroautos
+  quelle:
+    csv: bnetza_lp_kreise.csv
+    csv_absolut: bnetza_lp_kreise_je_eauto.csv
+    namen: bnetza_lp_kreise_namen.csv
+    name: Bundesnetzagentur, Statistische Ämter des Bundes und der Länder
+    titel: 'Ladeinfrastruktur (LIS) in Zahlen, Tabelle 4.3; Bevölkerungsstand 12411-01-01-4 und Pkw-Bestand nach Kraftstoffarten 46251-02-01-4 (Regionaldatenbank), eigene Berechnung'
+    tabelle: LIS in Zahlen 4.3; 12411-01-01-4; 46251-02-01-4
+    url: https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html
+    stand: Stichtag 01.11.2026
+  reihen:
+    dim: geo
+  referenz: DE
+  vorbehalt: Das jüngste Jahr zeigt den letzten Stichtag der Bundesnetzagentur (siehe Datenstand unter der Grafik), die übrigen Jahre den Stand zum Jahresende.
+  hinweise:
+  - Ladepunkte zum Jahresende (Stand 1. Januar des Folgejahres), im jüngsten Jahr zum letzten Stichtag. Einwohner am 31. Dezember, im jüngsten Jahr der letzte verfügbare Stand. Ab 2022 Bevölkerung auf Basis des Zensus 2022.
+  - 'Bezug je 100 Elektroautos: reine Elektro-Pkw im Bestand zum Jahresende (Stand 1. Januar des Folgejahres), ab 2019. Im jüngsten Jahr stehen die Ladepunkte am letzten Stichtag dem Bestand Ende des Vorjahres gegenüber, der Wert liegt deshalb eher zu hoch.'
+  - Die Bundesnetzagentur ordnet Ladepunkte über Postleitzahl und Ort einem Kreis zu. Hanau ist seit dem 1. Januar 2026 kreisfrei und zählt hier zum Main-Kinzig-Kreis.
+  - 'Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: Ladepunkte stehen dort, wo Verkehr ist, nicht nur dort, wo Menschen wohnen. Kreise mit Autobahnen, Einkaufszentren oder großen Arbeitgebern haben je Einwohner mehr Ladepunkte. Die Karte unterscheidet nicht zwischen Normal- und Schnellladern. Elektroautos zählen am Ort der Zulassung, Firmen- und Leasingwagen oft am Sitz des Halters, nicht dort, wo sie fahren und laden.
+- id: mo-oepnv
+  titel: Fahrgäste in Bussen und Bahnen
+  typ: linien
+  messgroesse: Beförderte Personen im Liniennahverkehr nach Verkehrsmittel und im Eisenbahn-Fernverkehr, je Jahr
+  einheit: Mio.
+  dezimal: 0
+  achse_null: true
+  monatlich: mo-oepnv-quartal
+  quelle:
+    csv: mo_oepnv_jahr.csv
+    name: Statistisches Bundesamt
+    titel: Personenverkehr mit Bussen und Bahnen, Quartale (Summe der vier Quartale)
+    tabelle: GENESIS 46181-0005
+    url: https://www-genesis.destatis.de/datenbank/online/statistic/46181/table/46181-0005
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: reihe
+    labels:
+      NAH: Nahverkehr insgesamt
+      BUS: Bus
+      TRAM: Straßen-, Stadt- und U-Bahn
+      NAHBAHN: Eisenbahn-Nahverkehr
+      FERNBAHN: Eisenbahn-Fernverkehr
+  auswahl:
+  - NAH
+  - BUS
+  - TRAM
+  - NAHBAHN
+  hinweise:
+  - Nahverkehr insgesamt zählt jede Fahrt einmal, auch wenn Fahrgäste umsteigen. Die Werte je Verkehrsmittel ergeben deshalb zusammen mehr als die Gesamtzahl.
+  - Quartalswerte von Unternehmen mit mindestens 250.000 Fahrgästen im Jahr. Das Deutschlandticket gilt seit Mai 2023, das 9-Euro-Ticket galt von Juni bis August 2022.
+  nicht_sagt: Fahrgastzahlen zählen Fahrten, nicht Menschen. Wer täglich pendelt, zählt rund 400-mal im Jahr. Über die Länge der Fahrten sagt die Zahl nichts.
+- id: mo-oepnv-quartal
+  nicht_sagt: "Fahrgastzahlen zählen Fahrten, nicht Menschen. Quartale schwanken mit Ferienzeiten und Wetter, aussagekräftig ist vor allem der Vergleich mit dem Vorjahresquartal."
+  titel: Fahrgäste in Bussen und Bahnen je Quartal
+  typ: linien
+  zeit: quartal
+  messgroesse: Beförderte Personen im Liniennahverkehr nach Verkehrsmittel und im Eisenbahn-Fernverkehr, je Quartal
+  einheit: Mio.
+  dezimal: 0
+  achse_null: true
+  quelle:
+    csv: mo_oepnv_q.csv
+    name: Statistisches Bundesamt
+    titel: Personenverkehr mit Bussen und Bahnen, Quartale
+    tabelle: GENESIS 46181-0005
+    url: https://www-genesis.destatis.de/datenbank/online/statistic/46181/table/46181-0005
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: reihe
+    labels:
+      NAH: Nahverkehr insgesamt
+      BUS: Bus
+      TRAM: Straßen-, Stadt- und U-Bahn
+      NAHBAHN: Eisenbahn-Nahverkehr
+      FERNBAHN: Eisenbahn-Fernverkehr
+  auswahl:
+  - NAH
+  - BUS
+  - TRAM
+  - NAHBAHN
+- id: mo-bahn
+  titel: Bahnreisen im Nah- und Fernverkehr
+  typ: linien
+  zeit: quartal
+  messgroesse: Personenkilometer im Linienverkehr der Eisenbahnen, je Quartal
+  einheit: Mrd. Pkm
+  dezimal: 1
+  achse_null: true
+  quelle:
+    csv: mo_bahn_pkm_q.csv
+    name: Statistisches Bundesamt
+    titel: Personenverkehr mit Bussen und Bahnen, Quartale
+    tabelle: GENESIS 46181-0005
+    url: https://www-genesis.destatis.de/datenbank/online/statistic/46181/table/46181-0005
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: reihe
+    labels:
+      NAHBAHN: Nahverkehr (Regionalzüge, S-Bahnen)
+      FERNBAHN: Fernverkehr (ICE, IC, EC und andere)
+  hinweise:
+  - Personenkilometer sind die Zahl der Fahrgäste mal die Länge ihrer Fahrt. Im Fernverkehr sind die Fahrten weit länger, deshalb liegen beide Reihen trotz sehr unterschiedlicher Fahrgastzahlen nah beieinander.
+  - Alle Eisenbahnunternehmen im Linienverkehr, nicht nur die Deutsche Bahn.
+  nicht_sagt: Die Grafik misst die Nachfrage. Pünktlichkeit, Ausfälle und Auslastung einzelner Züge stehen nicht darin.
+- id: mo-db-puenktlichkeit
+  titel: Pünktlichkeit der Deutschen Bahn
+  typ: linien
+  messgroesse: Anteil der Halte, an denen Züge der Deutschen Bahn weniger als 6 Minuten nach Plan ankamen, je Jahr
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  monatlich: mo-db-puenktlichkeit-monat
+  quelle:
+    csv: db_puenktlichkeit_jahr.csv
+    name: Deutsche Bahn AG
+    titel: Integrierter Bericht 2021, 2023 und 2025, Kapitel Pünktlichkeit; Presseinformation zur Bilanz 2025 (27.03.2026)
+    tabelle: Integrierter Bericht, Pünktlichkeit
+    url: https://ibir.deutschebahn.com/2025/en/punctuality/
+    stand: März 2026
+  reihen:
+    dim: reihe
+    labels:
+      FERN: Fernverkehr (ICE, IC, EC)
+      NAH: Nahverkehr (DB Regio, Schiene)
+  hinweise:
+  - Betriebliche Pünktlichkeit nach Definition der Deutschen Bahn. Gezählt werden alle Unterwegs- und Endhalte. Ausgefallene Züge gehen nicht in die Rechnung ein.
+  - Nur Züge der Deutschen Bahn. Andere Eisenbahnunternehmen im Nahverkehr veröffentlichen eigene Werte.
+  - Für 2025 nennt die Bahn im Nahverkehr zusätzlich einen nach Halten gewichteten Wert von 88,7 %. Die Grafik zeigt durchgehend die bisherige Rechnung (89,2 %).
+  nicht_sagt: Ausfälle fehlen in der Quote. Ein Zug, der gar nicht fährt, macht die Statistik nicht schlechter. Verpasste Anschlüsse erfasst die Reisendenpünktlichkeit, die sich in der Monatsansicht einblenden lässt.
+- id: mo-db-puenktlichkeit-monat
+  nicht_sagt: "Ausfälle fehlen in der Quote. Ein Zug, der gar nicht fährt, macht die Statistik nicht schlechter. Einzelne Monate hängen stark von Wetter, Baustellen und Streiks ab."
+  titel: Pünktlichkeit der Deutschen Bahn je Monat
+  typ: linien
+  zeit: monat
+  messgroesse: Anteil pünktlicher Halte (betrieblich, unter 6 Minuten) und pünktlich angekommener Reisender im Fernverkehr (unter 15 Minuten), je Monat
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: db_puenktlichkeit_monat.csv
+    name: Deutsche Bahn AG
+    titel: Pünktlichkeitswerte (monatlich, Fenster der letzten 14 Monate, fortgeschrieben)
+    tabelle: Pünktlichkeitswerte
+    url: https://www.deutschebahn.com/de/konzern/konzernprofil/zahlen_fakten/puenktlichkeitswerte-6878476
+    stand: November 2026
+  reihen:
+    dim: reihe
+    labels:
+      FERN: Fernverkehr, betrieblich
+      FERN_REISENDE: Fernverkehr, Reisende
+      NAH: Nahverkehr (DB Regio)
+      PV: Personenverkehr insgesamt
+  auswahl:
+  - FERN
+  - FERN_REISENDE
+  - NAH
+  hinweise:
+  - Reisendenpünktlichkeit zählt Fahrgäste, die höchstens 14:59 Minuten nach Plan an ihrem gebuchten Zielbahnhof ankamen, mit verpassten Anschlüssen, Ausfällen und Ersatzzügen.
+  - Die Bahn zeigt jeweils nur die letzten 14 Monate. Die Reihe beginnt deshalb im September 2025 und wächst mit jedem Monat.
+- id: mo-bahnanteil
+  titel: Anteil der Bahn am Personenverkehr
+  typ: facetten
+  messgroesse: Anteil der Eisenbahn an den Personenkilometern im motorisierten Landverkehr (Pkw, Bus, Bahn)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  start: 2000
+  quelle:
+    dataset: tran_hv_psmod
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: PC
+      vehicle: TRN
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Flug-, Rad- und Fußverkehr fehlen in der Rechnung. Länder mit kurzen Wegen oder viel Radverkehr erscheinen dadurch nicht besser.
+- id: mo-gueter
+  titel: Güterverkehr nach Verkehrsträger
+  typ: flaeche
+  messgroesse: Anteile an den Tonnenkilometern im Binnenland-Güterverkehr in Deutschland (Straße, Schiene, Binnenschiff)
+  einheit: '%'
+  dezimal: 1
+  start: 2005
+  quelle:
+    dataset: tran_hv_frmod
+    filter:
+      geo: DE
+      unit: PC
+      tra_mode:
+      - ROAD
+      - RAIL
+      - IWW
+  reihen:
+    dim: tra_mode
+    labels:
+      ROAD: Straße
+      RAIL: Schiene
+      IWW: Binnenschiff
+  hinweise:
+  - Straßengüterverkehr deutscher und ausländischer Lkw auf deutschem Gebiet. Rohrleitungen, Luft- und Seeverkehr fehlen.
+  nicht_sagt: Anteile zeigen die Aufteilung, nicht die Menge. Steigt der Güterverkehr insgesamt, kann die Schiene mehr transportieren und trotzdem Anteile verlieren.
+- id: mo-fluggaeste
+  titel: Fluggäste an deutschen Flughäfen
+  typ: linien
+  zeit: monat
+  messgroesse: Ein- und aussteigende Fluggäste auf deutschen Flughäfen, je Monat
+  einheit: Mio.
+  skala: 1.0e-06
+  dezimal: 1
+  achse_null: true
+  quelle:
+    dataset: avia_paoc
+    filter:
+      geo: DE
+      unit: PAS
+      tra_meas: PAS_CRD
+      tra_cov: TOTAL
+      schedule: TOTAL
+      freq: M
+      sinceTimePeriod: 2015-01
+  reihen:
+    dim: geo
+    labels:
+      DE: Fluggäste
+  hinweise:
+  - Bei Inlandsflügen zählt ein Fluggast zweimal, beim Abflug und bei der Ankunft.
+  nicht_sagt: Die Zahl sagt nichts über Flugstrecken und Emissionen. Ein Flug nach München zählt so viel wie ein Flug nach Bangkok.
+- id: mo-kraftstoff
+  titel: Preise für Kraftstoffe
+  typ: linien
+  zeit: monat
+  messgroesse: Harmonisierter Verbraucherpreisindex (HVPI) für Kraft- und Schmierstoffe im Vergleich zu allen Verbraucherpreisen, Deutschland
+  einheit: Index 2015 = 100
+  dezimal: 1
+  quelle:
+    dataset: prc_hicp_minr
+    filter:
+      geo: DE
+      coicop18:
+      - CP0722
+      - TOTAL
+      unit: I15
+      sinceTimePeriod: 2015-01
+  reihen:
+    dim: coicop18
+    labels:
+      CP0722: Kraft- und Schmierstoffe
+      TOTAL: Verbraucherpreise insgesamt
+  hinweise:
+  - Die Gruppe enthält Benzin, Diesel, Autogas, Strom für Elektroautos und Schmierstoffe. Benzin und Diesel haben das größte Gewicht.
+  - Seit 2021 enthält der Preis den CO2-Preis nach dem Brennstoffemissionshandelsgesetz.
+  nicht_sagt: Der Index zeigt Preisänderungen, keinen Literpreis. Wie viel eine Tankfüllung kostet, lässt sich daraus nicht ablesen.
+- id: mo-unfall-monat
+  titel: Verkehrstote je Monat
+  typ: linien
+  zeit: monat
+  messgroesse: Bei Straßenverkehrsunfällen Getötete in Deutschland, je Monat
+  einheit: Getötete
+  dezimal: 0
+  achse_null: true
+  quelle:
+    csv: mo_unfall_monat.csv
+    name: Statistisches Bundesamt
+    titel: Statistik der Straßenverkehrsunfälle, Monate
+    tabelle: GENESIS 46241-0004
+    url: https://www-genesis.destatis.de/datenbank/online/statistic/46241/table/46241-0004
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: reihe
+    labels:
+      TOT: Getötete
+  hinweise:
+  - Als getötet zählt, wer innerhalb von 30 Tagen an den Unfallfolgen stirbt. Die Werte der letzten Monate sind vorläufig.
+  nicht_sagt: Im Sommer sterben mehr Menschen im Verkehr als im Winter, vor allem auf Motorrädern und Fahrrädern. Monate lassen sich deshalb nur mit demselben Monat anderer Jahre vergleichen.
+- id: mo-verkehrstote-art
+  titel: Verkehrstote nach Verkehrsmittel
+  typ: flaeche
+  messgroesse: Getötete im Straßenverkehr in Deutschland nach dem Verkehrsmittel, das sie benutzten
+  einheit: Getötete
+  dezimal: 0
+  start: 2014
+  quelle:
+    dataset: tran_sf_roadve
+    filter:
+      geo: DE
+      unit: NR
+      vehicle:
+      - TOTAL
+      - CAR
+      - MOTO_GT125
+      - MOTO_LE125
+      - MOTO_NSP
+      - MOP
+      - BIKE
+      - EPAC
+      - MCMOB
+  reihen:
+    dim: vehicle
+    gruppen:
+      Pkw:
+      - CAR
+      Motorrad und Moped:
+      - MOTO_GT125
+      - MOTO_LE125
+      - MOTO_NSP
+      - MOP
+      Fahrrad und Pedelec:
+      - BIKE
+      - EPAC
+      E-Scooter:
+      - MCMOB
+    rest:
+      code: TOTAL
+      label: Übrige (u. a. zu Fuß, Lkw, Bus)
+  hinweise:
+  - Eurostat weist Pedelecs (Fahrräder mit elektrischem Hilfsmotor bis 25 km/h) erst ab 2021 getrennt aus, vorher zählen sie bei den Fahrrädern. Die Grafik fasst beide deshalb zusammen. 2024 starben 195 Menschen auf einem Pedelec. E-Scooter (Elektrokleinstfahrzeuge) erscheinen ab 2021, vorher bei Übrige.
+  nicht_sagt: Die Grafik zeigt, womit die Getöteten unterwegs waren, nicht wer den Unfall verursacht hat. Wie viele Kilometer mit Pkw, Motorrad oder Pedelec gefahren werden, steht nicht darin. Über das Risiko je Kilometer sagt die Grafik deshalb nichts.
+- id: di-5g
+  titel: Mobilfunk mit 5G
+  typ: linien
+  zeit: monat
+  messgroesse: Anteil der Fläche Deutschlands, den mindestens ein Netzbetreiber mit 5G versorgt
+  einheit: '%'
+  dezimal: 1
+  achse_null: true
+  quelle:
+    csv: mo_5g.csv
+    name: Bundesnetzagentur
+    titel: Mobilfunk-Monitoring (Pressemitteilungen 09.12.2021, 19.12.2023, 14.03.2024, 13.06.2024, 05.12.2024, 15.12.2025; Mobilfunk-Monitoring Stand Januar 2025)
+    tabelle: Mobilfunk-Monitoring
+    url: https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Breitband/Mobilfunk-Monitoring/artikel.html
+    stand: Oktober 2025
+  reihen:
+    dim: reihe
+    labels:
+      G5: 5G durch mindestens einen Netzbetreiber
+  hinweise:
+  - Die Werte melden die Netzbetreiber nach Vorgaben der Bundesnetzagentur, die sie mit Messungen aus der App „Mobilfunk-Check“ prüft. Einzelne Stände nennt die Bundesnetzagentur nur gerundet („rund 79 Prozent“).
+  - Erfasst sind alle Formen von 5G, auch 5G über gemeinsam genutzte LTE-Frequenzen (Dynamic Spectrum Sharing).
+  nicht_sagt: Versorgt heißt, dass im Freien ein Signal ankommt. Im Gebäude, im Zug und am Rand der Versorgung kann der Empfang schwach sein. Eine Fläche zählt auch dann, wenn nur ein Netzbetreiber sie versorgt.
+kurz: Pkw nach Antrieb, Elektroautos in den Kreisen, Ladepunkte, Bus und Bahn, Güter- und Flugverkehr, Kraftstoffpreise, Verkehrstote, Gigabit-Netze und 5G.
+einleitung: 'Von {zeitraum:mo-neuzulassungen-ytd} {j:mo-neuzulassungen-ytd:Elektro:L} waren {anteil:mo-neuzulassungen-ytd:Elektro:S} der in Deutschland neu zugelassenen Pkw reine Elektroautos, im Gesamtjahr {j:mo-eauto-vergleich:DE} {w:mo-eauto-vergleich:DE:L}. Auf 1.000 Einwohner kamen {j:mo-pkw-dichte:DE} {z:mo-pkw-dichte:DE:L} Pkw. Im Straßenverkehr starben {z:mo-verkehrstote:DE:L} von einer Million Einwohnern ({j:mo-verkehrstote:DE}). Öffentlich laden konnten Elektroautos zum Stand {j:mo-ladepunkte:SLP:L} an {summe:mo-ladepunkte:L} Ladepunkten, {w:mo-ladepunkte:SLP:L} davon Schnelllader. Busse und Bahnen im Nahverkehr zählten {j:mo-oepnv:NAH:L} {w:mo-oepnv:NAH:L} Fahrgäste. {w:di-gigabit:DE:L} der Haushalte konnten {j:di-gigabit:DE} einen Gigabit-Anschluss bekommen, im EU-Durchschnitt {w:di-gigabit:EU27_2020:L}.'
+kacheln:
+- label: Elektroanteil Neuzulassungen
+  kurz: E-Auto-Anteil neu
+  wert: '{anteil:mo-neuzulassungen-ytd:Elektro:S}'
+  zusatz: '{zeitraum:mo-neuzulassungen-ytd} {j:mo-neuzulassungen-ytd:Elektro:L} (KBA), Gesamtjahr {j:mo-eauto-vergleich:DE}: {w:mo-eauto-vergleich:DE:L}'
+  bezug: zum Vorjahreszeitraum
+  periode: '{zeitraum:mo-neuzulassungen-ytd:kurz} {j:mo-neuzulassungen-ytd:Elektro:L}'
+- label: Pkw je 1.000 Einwohner
+  kurz: Pkw je 1.000 Einw.
+  wert: '{z:mo-pkw-dichte:DE:L}'
+  zusatz: '{j:mo-pkw-dichte:DE}'
+- label: Schnellladepunkte
+  wert: '{z:mo-ladepunkte:SLP:L}'
+  einheit: Tsd.
+  zusatz: 'öffentlich, über 22 kW, Stand {j:mo-ladepunkte:SLP:L}; alle Ladepunkte: {summe:mo-ladepunkte:L}'
+- label: Verkehrstote
+  wert: '{z:mo-verkehrstote:DE:L}'
+  einheit: je 1 Mio. Einw.
+  zusatz: 'je 1 Mio. Einwohner, EU-27 {j:mo-verkehrstote:EU27_2020}: {z:mo-verkehrstote:EU27_2020:L}'
+- label: Haushalte mit Gigabit-Zugang
+  kurz: Gigabit-Zugang
+  wert: '{w:di-gigabit:DE:L}'
+  zusatz: '{j:di-gigabit:DE}, EU-27: {w:di-gigabit:EU27_2020:L}'
+abschnitte:
+- kapitel: Auto und Antrieb
+  titel: Neuzulassungen nach Antrieb
+  grafik: mo-neuzulassungen
+  text: '{j:mo-neuzulassungen:#0} wurden in Deutschland {summe:mo-neuzulassungen:L} Pkw neu zugelassen. Davon waren {w:mo-neuzulassungen:#0:L} reine Elektroautos, {w:mo-neuzulassungen:#1:L} Plug-in-Hybride und {w:mo-neuzulassungen:#4:L} reine Benziner. Mit dem Schalter „Anteile in %“ zeigt die Grafik die Struktur.
+
+
+    Der Schalter „Monate“ zeigt die Einzelmonate seit 2021 vom Kraftfahrt-Bundesamt. Im {j:mo-neuzulassungen-monat:Elektro:L} kamen {w:mo-neuzulassungen-monat:Elektro:L} reine Elektroautos neu auf die Straße, ein Jahr zuvor {w:mo-neuzulassungen-monat:Elektro:L-12}. Bei Diesel sank die Zahl von {w:mo-neuzulassungen-monat:Diesel:L-12} auf {w:mo-neuzulassungen-monat:Diesel:L}. Weil die Monate schwanken, vergleicht man am besten denselben Monat im Vorjahr.
+
+
+    Von Januar bis November {j:mo-neuzulassungen-ytd:Elektro:L} wurden {summe:mo-neuzulassungen-ytd:L} Pkw neu zugelassen. Reine Elektroautos kamen auf {w:mo-neuzulassungen-ytd:Elektro:L}, im selben Zeitraum 2025 waren es {w:mo-neuzulassungen-ytd:Elektro:2025}. Diesel fiel von {w:mo-neuzulassungen-ytd:Diesel:2025} auf {w:mo-neuzulassungen-ytd:Diesel:L}.
+
+    '
+- kapitel: Auto und Antrieb
+  titel: Pkw-Bestand nach Antrieb
+  grafik: mo-bestand
+  text: 'Ende {j:mo-bestand:#0:L} waren in Deutschland {summe:mo-bestand:L} Pkw zugelassen. Davon fuhren {w:mo-bestand:#0:L} rein elektrisch, {w:mo-bestand:#1:L} als Plug-in-Hybrid und {w:mo-bestand:#2:L} als Hybrid ohne Stecker. Benziner machten mit {w:mo-bestand:#4:L} und Diesel mit {w:mo-bestand:#3:L} weiter den größten Teil aus.
+
+    '
+- kapitel: Auto und Antrieb
+  titel: Elektroautos in den Kreisen
+  grafik: mo-elektro-karte
+  reiter: Elektroautos
+  varianten: [mo-ladepunkte-karte]
+  toc: Elektroautos und Ladepunkte in den Kreisen
+  text: 'Ende {j:mo-elektro-karte:DE:L} fuhren {w:mo-elektro-karte:DE:L} der Pkw in Deutschland rein elektrisch. Am höchsten war der Anteil {top:mo-elektro-karte:3:in}, am niedrigsten {bottom:mo-elektro-karte:3:in}. Ende 2025 lag er in allen ostdeutschen Kreisen und in Berlin unter dem Bundesdurchschnitt.'
+- kapitel: Auto und Antrieb
+  titel: Elektroautos
+  grafik: mo-eauto-vergleich
+  text: 'Der Anteil reiner Elektroautos an den Neuzulassungen in Deutschland erreichte {j:mo-eauto-vergleich:DE:max} mit {w:mo-eauto-vergleich:DE:max} seinen bisher höchsten Wert. Ende 2023 lief die staatliche Kaufprämie (Umweltbonus) aus.
+
+
+    Mit einem Elektroanteil von {w:mo-eauto-eu:DE:S} an den Neuzulassungen lag Deutschland {j:mo-eauto-eu:DE:S} auf Platz {r:mo-eauto-eu:DE} der {n:mo-eauto-eu} EU-Staaten. Vorne lagen {top:mo-eauto-eu:3:nom}.
+
+
+    Die Ansicht „Rangliste“ zeigt alle EU-Staaten.'
+- kapitel: Auto und Antrieb
+  titel: Pkw-Dichte
+  grafik: mo-pkw-dichte
+  text: 'Auf 1.000 Einwohner kamen in Deutschland {j:mo-pkw-dichte:DE} {z:mo-pkw-dichte:DE:L} Pkw, 2007 waren es {z:mo-pkw-dichte:DE:2007}. Seit 2007 zählt die Statistik vorübergehend stillgelegte Fahrzeuge nicht mehr mit, daher der Sprung in der Linie. Mehr Pkw je Einwohner gab es unter den Vergleichsländern {ueber:mo-pkw-dichte:DE:in}.
+
+    '
+- kapitel: Laden
+  titel: Öffentliche Ladepunkte
+  grafik: mo-ladepunkte
+  text: 'Zum Stand {j:mo-ladepunkte:SLP:L} gab es in Deutschland {summe:mo-ladepunkte:L} öffentlich zugängliche Ladepunkte. {w:mo-ladepunkte:SLP:L} davon waren Schnellladepunkte mit mehr als 22 kW, ein Jahr zuvor {w:mo-ladepunkte:SLP:L-4}. Schnelllader legten damit um {dabs:mo-ladepunkte:SLP:L-4:L} zu, Normallader um {dabs:mo-ladepunkte:NLP:L-4:L}.
+
+Die Zahlen stammen aus dem Ladesäulenregister der Bundesnetzagentur. Betreiber müssen neue öffentliche Ladepunkte dort melden.'
+- kapitel: Laden
+  titel: Elektroautos je Ladepunkt
+  grafik: mo-eauto-je-lp
+  text: 'Ende {j:mo-eauto-je-lp:BEV:L} kamen auf einen öffentlichen Ladepunkt {z:mo-eauto-je-lp:BEV:L} reine Elektroautos, zählt man Plug-in-Hybride mit, {z:mo-eauto-je-lp:STECKER:L}. Ende 2017 waren es {z:mo-eauto-je-lp:BEV:2017} reine Elektroautos je Ladepunkt.'
+- kapitel: Laden
+  titel: Ladepunkte in den Kreisen
+  grafik: mo-ladepunkte-karte
+  reiter: Ladepunkte
+  text: 'Zum jüngsten Stand kamen in Deutschland {z:mo-ladepunkte-karte:DE:L} öffentliche Ladepunkte auf 10.000 Einwohner. Die meisten hatten {top:mo-ladepunkte-karte:3:nom}, die wenigsten {bottom:mo-ladepunkte-karte:3:nom}. Ende 2019 waren es bundesweit {z:mo-ladepunkte-karte:DE:2019}.
+
+    Mit dem Schalter „Bezug“ zeigt die Karte Ladepunkte je 100 zugelassene Elektroautos. Ende {j:mo-ladepunkte-karte:DE:2025} lag der Wert bundesweit bei {w:mo-ladepunkte-karte:DE:2025:a}. Am wenigsten Ladepunkte je Elektroauto gab es im Kreis Euskirchen (3,1), am meisten in Heilbronn (35,1). Firmen- und Leasingwagen zählen am Sitz des Halters, das verzerrt den Vergleich einzelner Kreise.'
+- kapitel: Bus und Bahn
+  titel: Fahrgäste in Bussen und Bahnen
+  grafik: mo-oepnv
+  text: '{j:mo-oepnv:NAH:L} zählten Busse und Bahnen im Nahverkehr {w:mo-oepnv:NAH:L} Fahrgäste. 2019, vor der Pandemie, waren es {w:mo-oepnv:NAH:2019}, 2020 nur {w:mo-oepnv:NAH:2020}. Das Deutschlandticket gilt seit Mai 2023.
+
+Die Ansicht „Quartale“ zeigt die Entwicklung seit 2015, zuletzt für das {j:mo-oepnv-quartal:NAH:L}.'
+- kapitel: Bus und Bahn
+  titel: Bahnreisen
+  grafik: mo-bahn
+  text: 'Im {j:mo-bahn:NAHBAHN:L} legten Fahrgäste im Eisenbahn-Nahverkehr {w:mo-bahn:NAHBAHN:L} zurück, im Fernverkehr {w:mo-bahn:FERNBAHN:L}. Die Zahl der Fahrten unterscheidet sich weit stärker: {w:mo-oepnv-quartal:NAHBAHN:L} Fahrgäste im Nahverkehr, {w:mo-oepnv-quartal:FERNBAHN:L} im Fernverkehr. Eine Fernreise ist im Schnitt viele Male so lang wie eine Fahrt mit dem Regionalzug.'
+- kapitel: Bus und Bahn
+  titel: Pünktlichkeit der Bahn
+  grafik: mo-db-puenktlichkeit
+  text: "Im Fernverkehr der Deutschen Bahn kamen {j:mo-db-puenktlichkeit:FERN:L} {w:mo-db-puenktlichkeit:FERN:L} der Halte pünktlich an, 2020 waren es {w:mo-db-puenktlichkeit:FERN:2020}. Im Nahverkehr lag der Wert {j:mo-db-puenktlichkeit:NAH:L} bei {w:mo-db-puenktlichkeit:NAH:L}. Pünktlich heißt hier weniger als 6 Minuten Verspätung.\n\nIm {j:mo-db-puenktlichkeit-monat:FERN:L} waren im Fernverkehr {w:mo-db-puenktlichkeit-monat:FERN:L} der Halte pünktlich, im Vorjahresmonat {w:mo-db-puenktlichkeit-monat:FERN:L-12}. Die Ansicht „Monate“ zeigt die Werte seit September 2025. Dort lässt sich auch die Pünktlichkeit der Reisenden im Fernverkehr einblenden."
+- kapitel: Bus und Bahn
+  titel: Bahn im Ländervergleich
+  grafik: mo-bahnanteil
+  text: 'Die Bahn kam {j:mo-bahnanteil:DE} in Deutschland auf {w:mo-bahnanteil:DE:L} der Personenkilometer im motorisierten Landverkehr, im EU-Durchschnitt auf {w:mo-bahnanteil:EU27_2020:L}. Einen höheren Anteil hatten unter den Vergleichsländern {ueber:mo-bahnanteil:DE:in}.'
+- kapitel: Verkehr
+  titel: Verkehrsmittel
+  grafik: mo-modal
+  text: 'Im motorisierten Landverkehr entfielen {j:mo-modal:CAR} {w:mo-modal:CAR:L} der Personenkilometer auf den Pkw, {w:mo-modal:TRN:L} auf die Bahn und {w:mo-modal:BUS_TOT:L} auf Busse.
+
+    '
+- kapitel: Verkehr
+  titel: Güterverkehr
+  grafik: mo-gueter
+  text: 'Lkw erbrachten {j:mo-gueter:ROAD} {w:mo-gueter:ROAD:L} der Tonnenkilometer im deutschen Güterverkehr, die Bahn {w:mo-gueter:RAIL:L} und Binnenschiffe {w:mo-gueter:IWW:L}. 2005 lag der Anteil der Schiene bei {w:mo-gueter:RAIL:2005}.'
+- kapitel: Verkehr
+  titel: Fluggäste
+  grafik: mo-fluggaeste
+  text: 'Im {j:mo-fluggaeste:DE:L} zählten die deutschen Flughäfen {w:mo-fluggaeste:DE:L} Fluggäste, ein Jahr zuvor {w:mo-fluggaeste:DE:L-12}. Im selben Monat 2019 waren es {w:mo-fluggaeste:DE:L-84}.'
+- kapitel: Verkehr
+  titel: Kraftstoffpreise
+  grafik: mo-kraftstoff
+  text: 'Im {j:mo-kraftstoff:CP0722:L} lag der Preisindex für Kraft- und Schmierstoffe bei {z:mo-kraftstoff:CP0722:L} (2015 = 100), der Index aller Verbraucherpreise bei {z:mo-kraftstoff:TOTAL:L}. Gegenüber dem Vorjahresmonat änderten sich die Kraftstoffpreise um {d:mo-kraftstoff:CP0722:L-12:L}, die Verbraucherpreise insgesamt um {d:mo-kraftstoff:TOTAL:L-12:L}. Den bisher höchsten Stand erreichte der Kraftstoffindex im {j:mo-kraftstoff:CP0722:max} mit {z:mo-kraftstoff:CP0722:max}.'
+- kapitel: Unfälle
+  titel: Verkehrstote
+  grafik: mo-verkehrstote
+  text: 'Je eine Million Einwohner starben in Deutschland {j:mo-verkehrstote:DE} {z:mo-verkehrstote:DE:L} Menschen im Straßenverkehr, 2000 waren es {z:mo-verkehrstote:DE:2000}. Im EU-Durchschnitt lag der Wert {j:mo-verkehrstote:EU27_2020} bei {z:mo-verkehrstote:EU27_2020:L}.
+
+    '
+- kapitel: Unfälle
+  titel: Verkehrstote je Monat
+  grafik: mo-unfall-monat
+  text: 'Im {j:mo-unfall-monat:TOT:L} starben auf deutschen Straßen {z:mo-unfall-monat:TOT:L} Menschen, im Vorjahresmonat {z:mo-unfall-monat:TOT:L-12}. Von Januar bis {j:mo-unfall-monat:TOT:L} starben {ytd:mo-unfall-monat:TOT} Menschen.'
+- kapitel: Unfälle
+  titel: Wer im Verkehr stirbt
+  grafik: mo-verkehrstote-art
+  text: '{j:mo-verkehrstote-art:#0:L} zählte die Statistik {summe:mo-verkehrstote-art:L} im Straßenverkehr, 2014 waren es {summe:mo-verkehrstote-art:2014}. {z:mo-verkehrstote-art:#0:L} saßen in einem Pkw, {z:mo-verkehrstote-art:#1:L} fuhren Motorrad oder Moped und {z:mo-verkehrstote-art:#2:L} Fahrrad oder Pedelec. Gegenüber 2014 änderte sich die Zahl der getöteten Pkw-Insassen um {d:mo-verkehrstote-art:#0:2014:L}, auf Fahrrad und Pedelec um {d:mo-verkehrstote-art:#2:2014:L}.'
+- kapitel: Digitale Netze
+  titel: Gigabit-Netze
+  grafik: di-gigabit
+  text: '{j:di-gigabit:DE} erreichten Glasfaser- oder modernisierte Kabelnetze {w:di-gigabit:DE:L} der Haushalte in Deutschland, im EU-Durchschnitt {w:di-gigabit:EU27_2020:L}. Höher lag der Anteil unter den Vergleichsländern {ueber:di-gigabit:DE:in}.
+
+    '
+- kapitel: Digitale Netze
+  titel: Gigabit-Netze auf dem Land
+  grafik: di-gigabit-land
+  text: 'In ländlichen Gebieten hatten {j:di-gigabit-land:DE:S} {w:di-gigabit-land:DE:S} der Haushalte in Deutschland Zugang zu einem Gigabit-Netz. Damit lag Deutschland auf Platz {r:di-gigabit-land:DE} der {n:di-gigabit-land} EU-Staaten.
+
+    '
+- kapitel: Digitale Netze
+  titel: Internetzugang
+  grafik: di-internet
+  text: '{w:di-internet:DE:L} der Haushalte in Deutschland hatten {j:di-internet:DE} einen Internetzugang, im EU-Durchschnitt {w:di-internet:EU27_2020:L}.
+
+    '
+- kapitel: Digitale Netze
+  titel: Mobilfunk mit 5G
+  grafik: di-5g
+  text: 'Im {j:di-5g:G5:L} versorgte mindestens ein Netzbetreiber {w:di-5g:G5:L} der Fläche Deutschlands mit 5G. Im Oktober 2021, kurz nach Beginn der Erhebung, waren es {w:di-5g:G5:min}.'

@@ -1,0 +1,210 @@
+# Prüfregeln für feste Textaussagen. build_site.py wertet sie bei jedem Build aus
+# und meldet Aussagen, die nach einem Datenupdate nicht mehr stimmen.
+# Perioden: L = letzter Wert der Reihe, S = Standardperiode der Grafik, sonst Jahr.
+- aussage: "Wirtschaft: Von 2020 bis 2025 wuchs Deutschland schwächer als alle anderen Vergleichsländer"
+  typ: kumuliert_letzter
+  grafik: wi-wachstum-vergleich
+  reihe: DE
+  von: 2020
+  bis: 2025
+- aussage: "Wirtschaft: Wirtschaftskraft je Einwohner deutlich über dem EU-Durchschnitt"
+  typ: groesser
+  grafik: wi-bip-kks
+  a: DE
+  b: EU27_2020
+  periode: L
+  abstand: 5
+- aussage: "Wirtschaft: Gründungsrate unter dem EU-Durchschnitt"
+  typ: groesser
+  grafik: fo-gruendungen
+  a: EU27_2020
+  b: DE
+  periode: L
+- aussage: "Bevölkerung: Einbürgerungen so viele wie nie seit Beginn der Reihe"
+  typ: rekord
+  grafik: mig-einbuergerung
+  reihe: DE
+- aussage: "Bevölkerung: Seit der Wiedervereinigung jedes Jahr mehr Sterbefälle als Geburten"
+  typ: immer_groesser
+  grafik: bev-geburten-sterbefaelle
+  a: DEATH
+  b: LBIRTH
+  von: 1991
+- aussage: "Wohnen: In keinem anderen EU-Staat ist die Eigentumsquote so niedrig"
+  typ: rang
+  grafik: wohn-eigentumsquote
+  reihe: DE
+  periode: S
+  position: letzter
+- aussage: "Gesundheit: Bei Krankenhausbetten an der Spitze der Vergleichsländer"
+  typ: rang
+  grafik: ge-betten
+  reihe: DE
+  periode: L
+  position: erster
+- aussage: "Gesundheit: Kein Vergleichsland gab anteilig mehr für Gesundheit aus"
+  typ: rang
+  grafik: ge-ausgaben
+  reihe: DE
+  periode: L
+  position: erster
+- aussage: "Gesundheit: Kein Vergleichsland hat mehr Pflegefachkräfte je Einwohner"
+  typ: rang
+  grafik: ge-pflege
+  reihe: DE
+  periode: L
+  position: erster
+- aussage: "Gesundheit: Vermeidbare Sterblichkeit etwa auf dem EU-Durchschnitt"
+  typ: nahe
+  grafik: ge-vermeidbar
+  a: DE
+  b: EU27_2020
+  periode: L
+  toleranz_prozent: 5
+- aussage: "Gesundheit: Vermeidbare Sterblichkeit höher als in den meisten Vergleichsländern"
+  typ: mehrheit_unter
+  grafik: ge-vermeidbar
+  reihe: DE
+  periode: L
+- aussage: "Energie: Höchste Recyclingquote der EU"
+  typ: rang
+  grafik: um-recycling-eu
+  reihe: DE
+  periode: S
+  position: erster
+- aussage: "Arbeit: Knapp die Hälfte der erwerbstätigen Frauen arbeitet in Teilzeit"
+  typ: bereich
+  grafik: gl-teilzeit
+  reihe: F
+  periode: L
+  min: 44
+  max: 50
+- aussage: "Preise: Höchste Inflation seit Beginn der Reihe im Jahr 2022"
+  typ: max_periode
+  grafik: pr-inflation
+  reihe: DE
+  erwartet: 2022
+- aussage: "Preise: Nettoverdienste über dem EU-Durchschnitt"
+  typ: ueber_mittel
+  grafik: pr-nettoverdienst-kks
+  reihe: DE
+  periode: S
+- aussage: "Soziales: Armutsgefährdung bei Menschen ab 65 am höchsten"
+  typ: max_reihe
+  grafik: arm-alter
+  periode: L
+  erwartet: Y_GE65
+- aussage: "Sicherheit: Gewaltkriminalität über dem Stand von 2019"
+  typ: groesser
+  grafik: kr-gewalt
+  a: GEWALT
+  b: GEWALT
+  periode: "2025"
+  periode_b: "2019"
+- aussage: "Wohnen: 2025 so wenige fertiggestellte Wohnungen wie zuletzt 2012"
+  typ: bereich
+  grafik: wohn-bau
+  reihe: FERTIG
+  periode: L
+  min: 200.4
+  max: 214.8
+- aussage: "Wohnen: 2020 meiste Fertigstellungen seit 2005"
+  typ: max_periode
+  grafik: wohn-bau
+  reihe: FERTIG
+  erwartet: 2020
+- aussage: "Soziales: Höchster Rentenbeitragssatz 1997"
+  typ: max_periode
+  grafik: re-beitragssatz
+  reihe: IST
+  erwartet: 1998
+- aussage: "Staat: Deutschland mit den niedrigsten Staatsschulden der G7 (OECD, 2025)"
+  typ: rang
+  grafik: fin-g7-schulden
+  reihe: DE
+  periode: 2025
+  position: letzter
+- aussage: "Soziales: Pflegeversicherung 2019 bei 3,05 % (Text nennt den Wert fest, die Anzeige rundet auf 3,0)"
+  typ: bereich
+  grafik: soz-sv-beitraege
+  reihe: PV
+  periode: 2019
+  min: 3.04
+  max: 3.06
+- aussage: "Arbeit: Krankenstand rund drei Arbeitswochen"
+  typ: bereich
+  grafik: arb-krankenstand
+  reihe: DE
+  periode: L
+  min: 13.5
+  max: 16.5
+- aussage: "Bildung: Gut jeder dritte 15-Jährige in Mathematik unter dem Mindestniveau"
+  typ: bereich
+  grafik: bi-pisa
+  reihe: DE
+  periode: L
+  min: 33.4
+  max: 37
+- aussage: "Umwelt: Flächenverbrauch fast 70 Fußballfelder am Tag (45 bis 50 ha)"
+  typ: bereich
+  grafik: um-flaeche
+  reihe: SUV
+  periode: L
+  min: 45
+  max: 50
+- aussage: "Wirtschaft: Ausfuhr nach China unter dem Wert von 2022"
+  typ: bereich
+  grafik: wi-handel-export
+  reihe: CN
+  periode: L
+  min: 0
+  max: 106.7
+- aussage: "Staat: Einkünfte über 125.000 Euro tragen fast die Hälfte der Einkommensteuer (Millionäre allein 8 bis 11 %)"
+  typ: bereich
+  grafik: fin-est-verteilung
+  reihe: M1
+  periode: L
+  min: 8
+  max: 11
+- aussage: "Klima: Jahresmittel knapp zwei Grad über dem Mittel 1961–1990 (8,24 °C)"
+  typ: bereich
+  grafik: kl-temperatur
+  reihe: DE
+  periode: L
+  min: 9.94
+  max: 10.34
+- aussage: "Klima: Heiße Tage im 30-Jahres-Mittel häufiger als bis 1980"
+  typ: bereich
+  grafik: kl-hitze
+  reihe: MITTEL30
+  periode: L
+  min: 6
+  max: 40
+- aussage: "Energie: Mehr als jede zweite neue Wohnung mit Wärmepumpe (50 bis 60 %)"
+  typ: bereich
+  grafik: en-neubau-heizung
+  reihe: DE
+  periode: L
+  min: 50
+  max: 60
+- aussage: "Soziales: Rentenniveau nicht unter der Haltelinie von 48 % (Text nennt sie fest)"
+  typ: bereich
+  grafik: re-rentenniveau
+  reihe: IST
+  periode: L
+  min: 48
+  max: 50
+- aussage: "Gesundheit: Im Schnitt knapp ein Kilometer bis zur Hausarztpraxis"
+  typ: bereich
+  grafik: ge-inkar-hausarzt
+  reihe: DE
+  periode: L
+  min: 0.85
+  max: 1.0
+- aussage: "Bevölkerung: Einwohnerzahl bis 2045 fast gleich (BBSR)"
+  typ: bereich
+  grafik: bev-inkar-prognose
+  reihe: DE
+  periode: L
+  min: -1
+  max: 1

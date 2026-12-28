@@ -1,0 +1,402 @@
+geo;name
+DEF01;Flensburg
+DEF02;Kiel
+DEF03;Lübeck
+DEF04;Neumünster
+DEF05;Kreis Dithmarschen
+DEF06;Kreis Herzogtum Lauenburg
+DEF07;Kreis Nordfriesland
+DEF08;Kreis Ostholstein
+DEF09;Kreis Pinneberg
+DEF0A;Kreis Plön
+DEF0B;Kreis Rendsburg-Eckernförde
+DEF0C;Kreis Schleswig-Flensburg
+DEF0D;Kreis Segeberg
+DEF0E;Kreis Steinburg
+DEF0F;Kreis Stormarn
+DE600;Hamburg
+DE911;Braunschweig
+DE912;Salzgitter
+DE913;Wolfsburg
+DE914;Lkr. Gifhorn
+DE916;Lkr. Goslar
+DE917;Lkr. Helmstedt
+DE918;Lkr. Northeim
+DE91A;Lkr. Peine
+DE91B;Lkr. Wolfenbüttel
+DE91C;Lkr. Göttingen
+DE929;Lkr. Region Hannover
+DE922;Lkr. Diepholz
+DE923;Lkr. Hameln-Pyrmont
+DE925;Lkr. Hildesheim
+DE926;Lkr. Holzminden
+DE927;Lkr. Nienburg (Weser)
+DE928;Lkr. Schaumburg
+DE931;Lkr. Celle
+DE932;Lkr. Cuxhaven
+DE933;Lkr. Harburg
+DE934;Lkr. Lüchow-Dannenberg
+DE935;Lkr. Lüneburg
+DE936;Lkr. Osterholz
+DE937;Lkr. Rotenburg (Wümme)
+DE938;Heidekreis
+DE939;Lkr. Stade
+DE93A;Lkr. Uelzen
+DE93B;Lkr. Verden
+DE941;Delmenhorst
+DE942;Emden
+DE943;Oldenburg (Oldb)
+DE944;Osnabrück
+DE945;Wilhelmshaven
+DE946;Lkr. Ammerland
+DE947;Lkr. Aurich
+DE948;Lkr. Cloppenburg
+DE949;Lkr. Emsland
+DE94A;Lkr. Friesland
+DE94B;Lkr. Grafschaft Bentheim
+DE94C;Lkr. Leer
+DE94D;Lkr. Oldenburg
+DE94E;Lkr. Osnabrück
+DE94F;Lkr. Vechta
+DE94G;Lkr. Wesermarsch
+DE94H;Lkr. Wittmund
+DE501;Bremen
+DE502;Bremerhaven
+DEA11;Düsseldorf
+DEA12;Duisburg
+DEA13;Essen
+DEA14;Krefeld
+DEA15;Mönchengladbach
+DEA16;Mülheim an der Ruhr
+DEA17;Oberhausen
+DEA18;Remscheid
+DEA19;Solingen
+DEA1A;Wuppertal
+DEA1B;Kreis Kleve
+DEA1C;Kreis Mettmann
+DEA1D;Rhein-Kreis Neuss
+DEA1E;Kreis Viersen
+DEA1F;Kreis Wesel
+DEA22;Bonn
+DEA23;Köln
+DEA24;Leverkusen
+DEA2D;Kreis Städteregion Aachen
+DEA26;Kreis Düren
+DEA27;Rhein-Erft-Kreis
+DEA28;Kreis Euskirchen
+DEA29;Kreis Heinsberg
+DEA2A;Oberbergischer Kreis
+DEA2B;Rheinisch-Bergischer Kreis
+DEA2C;Rhein-Sieg-Kreis
+DEA31;Bottrop
+DEA32;Gelsenkirchen
+DEA33;Münster
+DEA34;Kreis Borken
+DEA35;Kreis Coesfeld
+DEA36;Kreis Recklinghausen
+DEA37;Kreis Steinfurt
+DEA38;Kreis Warendorf
+DEA41;Bielefeld
+DEA42;Kreis Gütersloh
+DEA43;Kreis Herford
+DEA44;Kreis Höxter
+DEA45;Kreis Lippe
+DEA46;Kreis Minden-Lübbecke
+DEA47;Kreis Paderborn
+DEA51;Bochum
+DEA52;Dortmund
+DEA53;Hagen
+DEA54;Hamm
+DEA55;Herne
+DEA56;Ennepe-Ruhr-Kreis
+DEA57;Hochsauerlandkreis
+DEA58;Märkischer Kreis
+DEA59;Kreis Olpe
+DEA5A;Kreis Siegen-Wittgenstein
+DEA5B;Kreis Soest
+DEA5C;Kreis Unna
+DE711;Darmstadt
+DE712;Frankfurt am Main
+DE713;Offenbach am Main
+DE714;Wiesbaden
+DE715;Lkr. Bergstraße
+DE716;Lkr. Darmstadt-Dieburg
+DE717;Lkr. Groß-Gerau
+DE718;Hochtaunuskreis
+DE719;Lkr. Main-Kinzig-Kreis
+DE71A;Main-Taunus-Kreis
+DE71B;Odenwaldkreis
+DE71C;Lkr. Offenbach
+DE71D;Rheingau-Taunus-Kreis
+DE71E;Wetteraukreis
+DE721;Lkr. Gießen
+DE722;Lahn-Dill-Kreis
+DE723;Lkr. Limburg-Weilburg
+DE724;Lkr. Marburg-Biedenkopf
+DE725;Vogelsbergkreis
+DE731;Kassel
+DE732;Lkr. Fulda
+DE733;Lkr. Hersfeld-Rotenburg
+DE734;Lkr. Kassel
+DE735;Schwalm-Eder-Kreis
+DE736;Lkr. Waldeck-Frankenberg
+DE737;Werra-Meißner-Kreis
+DEB11;Koblenz
+DEB12;Lkr. Ahrweiler
+DEB13;Lkr. Altenkirchen (Westerwald)
+DEB14;Lkr. Bad Kreuznach
+DEB15;Lkr. Birkenfeld
+DEB1C;Lkr. Cochem-Zell
+DEB17;Lkr. Mayen-Koblenz
+DEB18;Lkr. Neuwied
+DEB1D;Rhein-Hunsrück-Kreis
+DEB1A;Rhein-Lahn-Kreis
+DEB1B;Westerwaldkreis
+DEB21;Trier
+DEB22;Lkr. Bernkastel-Wittlich
+DEB23;Eifelkreis Bitburg-Prüm
+DEB24;Lkr. Vulkaneifel
+DEB25;Lkr. Trier-Saarburg
+DEB31;Frankenthal (Pfalz)
+DEB32;Kaiserslautern
+DEB33;Landau in der Pfalz
+DEB34;Ludwigshafen am Rhein
+DEB35;Mainz
+DEB36;Neustadt an der Weinstraße
+DEB37;Pirmasens
+DEB38;Speyer
+DEB39;Worms
+DEB3A;Zweibrücken
+DEB3B;Lkr. Alzey-Worms
+DEB3C;Lkr. Bad Dürkheim
+DEB3D;Donnersbergkreis
+DEB3E;Lkr. Germersheim
+DEB3F;Lkr. Kaiserslautern
+DEB3G;Lkr. Kusel
+DEB3H;Lkr. Südliche Weinstraße
+DEB3I;Rhein-Pfalz-Kreis
+DEB3J;Lkr. Mainz-Bingen
+DEB3K;Lkr. Südwestpfalz
+DE111;Stuttgart
+DE112;Lkr. Böblingen
+DE113;Lkr. Esslingen
+DE114;Lkr. Göppingen
+DE115;Lkr. Ludwigsburg
+DE116;Lkr. Rems-Murr-Kreis
+DE117;Heilbronn
+DE118;Lkr. Heilbronn
+DE119;Lkr. Hohenlohekreis
+DE11A;Lkr. Schwäbisch Hall
+DE11B;Lkr. Main-Tauber-Kreis
+DE11C;Lkr. Heidenheim
+DE11D;Lkr. Ostalbkreis
+DE121;Baden-Baden
+DE122;Karlsruhe
+DE123;Lkr. Karlsruhe
+DE124;Lkr. Rastatt
+DE125;Heidelberg
+DE126;Mannheim
+DE127;Lkr. Neckar-Odenwald-Kreis
+DE128;Lkr. Rhein-Neckar-Kreis
+DE129;Pforzheim
+DE12A;Lkr. Calw
+DE12B;Lkr. Enzkreis
+DE12C;Lkr. Freudenstadt
+DE131;Freiburg im Breisgau
+DE132;Lkr. Breisgau-Hochschwarzwald
+DE133;Lkr. Emmendingen
+DE134;Lkr. Ortenaukreis
+DE135;Lkr. Rottweil
+DE136;Lkr. Schwarzwald-Baar-Kreis
+DE137;Lkr. Tuttlingen
+DE138;Lkr. Konstanz
+DE139;Lkr. Lörrach
+DE13A;Lkr. Waldshut
+DE141;Lkr. Reutlingen
+DE142;Lkr. Tübingen
+DE143;Lkr. Zollernalbkreis
+DE144;Ulm
+DE145;Lkr. Alb-Donau-Kreis
+DE146;Lkr. Biberach
+DE147;Lkr. Bodenseekreis
+DE148;Lkr. Ravensburg
+DE149;Lkr. Sigmaringen
+DE211;Ingolstadt
+DE212;München
+DE213;Rosenheim
+DE214;Lkr. Altötting
+DE215;Lkr. Berchtesgadener Land
+DE216;Lkr. Bad Tölz-Wolfratshausen
+DE217;Lkr. Dachau
+DE218;Lkr. Ebersberg
+DE219;Lkr. Eichstätt
+DE21A;Lkr. Erding
+DE21B;Lkr. Freising
+DE21C;Lkr. Fürstenfeldbruck
+DE21D;Lkr. Garmisch-Partenkirchen
+DE21E;Lkr. Landsberg am Lech
+DE21F;Lkr. Miesbach
+DE21G;Lkr. Mühldorf a.Inn
+DE21H;Lkr. München
+DE21I;Lkr. Neuburg-Schrobenhausen
+DE21J;Lkr. Pfaffenhofen a.d.Ilm
+DE21K;Lkr. Rosenheim
+DE21L;Lkr. Starnberg
+DE21M;Lkr. Traunstein
+DE21N;Lkr. Weilheim-Schongau
+DE221;Landshut
+DE222;Passau
+DE223;Straubing
+DE224;Lkr. Deggendorf
+DE225;Lkr. Freyung-Grafenau
+DE226;Lkr. Kelheim
+DE227;Lkr. Landshut
+DE228;Lkr. Passau
+DE229;Lkr. Regen
+DE22A;Lkr. Rottal-Inn
+DE22B;Lkr. Straubing-Bogen
+DE22C;Lkr. Dingolfing-Landau
+DE231;Amberg
+DE232;Regensburg
+DE233;Weiden i.d.OPf.
+DE234;Lkr. Amberg-Sulzbach
+DE235;Lkr. Cham
+DE236;Lkr. Neumarkt i.d.OPf.
+DE237;Lkr. Neustadt a.d.Waldnaab
+DE238;Lkr. Regensburg
+DE239;Lkr. Schwandorf
+DE23A;Lkr. Tirschenreuth
+DE241;Bamberg
+DE242;Bayreuth
+DE243;Coburg
+DE244;Hof
+DE245;Lkr. Bamberg
+DE246;Lkr. Bayreuth
+DE247;Lkr. Coburg
+DE248;Lkr. Forchheim
+DE249;Lkr. Hof
+DE24A;Lkr. Kronach
+DE24B;Lkr. Kulmbach
+DE24C;Lkr. Lichtenfels
+DE24D;Lkr. Wunsiedel i.Fichtelgebirge
+DE251;Ansbach
+DE252;Erlangen
+DE253;Fürth
+DE254;Nürnberg
+DE255;Schwabach
+DE256;Lkr. Ansbach
+DE257;Lkr. Erlangen-Höchstadt
+DE258;Lkr. Fürth
+DE259;Lkr. Nürnberger Land
+DE25A;Lkr. Neustadt a.d.Aisch-Bad Windsheim
+DE25B;Lkr. Roth
+DE25C;Lkr. Weißenburg-Gunzenhausen
+DE261;Aschaffenburg
+DE262;Schweinfurt
+DE263;Würzburg
+DE264;Lkr. Aschaffenburg
+DE265;Lkr. Bad Kissingen
+DE266;Lkr. Rhön-Grabfeld
+DE267;Lkr. Haßberge
+DE268;Lkr. Kitzingen
+DE269;Lkr. Miltenberg
+DE26A;Lkr. Main-Spessart
+DE26B;Lkr. Schweinfurt
+DE26C;Lkr. Würzburg
+DE271;Augsburg
+DE272;Kaufbeuren
+DE273;Kempten (Allgäu)
+DE274;Memmingen
+DE275;Lkr. Aichach-Friedberg
+DE276;Lkr. Augsburg
+DE277;Lkr. Dillingen a.d.Donau
+DE278;Lkr. Günzburg
+DE279;Lkr. Neu-Ulm
+DE27A;Lkr. Lindau (Bodensee)
+DE27B;Lkr. Ostallgäu
+DE27C;Lkr. Unterallgäu
+DE27D;Lkr. Donau-Ries
+DE27E;Lkr. Oberallgäu
+DEC01;Regionalverband Saarbrücken
+DEC02;Lkr. Merzig-Wadern
+DEC03;Lkr. Neunkirchen
+DEC04;Lkr. Saarlouis
+DEC05;Saarpfalz-Kreis
+DEC06;Lkr. St. Wendel
+DE300;Berlin
+DE401;Brandenburg an der Havel
+DE402;Cottbus
+DE403;Frankfurt (Oder)
+DE404;Potsdam
+DE405;Lkr. Barnim
+DE406;Lkr. Dahme-Spreewald
+DE407;Lkr. Elbe-Elster
+DE408;Lkr. Havelland
+DE409;Lkr. Märkisch-Oderland
+DE40A;Lkr. Oberhavel
+DE40B;Lkr. Oberspreewald-Lausitz
+DE40C;Lkr. Oder-Spree
+DE40D;Lkr. Ostprignitz-Ruppin
+DE40E;Lkr. Potsdam-Mittelmark
+DE40F;Lkr. Prignitz
+DE40G;Lkr. Spree-Neiße
+DE40H;Lkr. Teltow-Fläming
+DE40I;Lkr. Uckermark
+DE803;Rostock
+DE804;Schwerin
+DE80J;Lkr. Mecklenburgische Seenplatte
+DE80K;Landkreis Rostock
+DE80L;Lkr. Vorpommern-Rügen
+DE80M;Lkr. Nordwestmecklenburg
+DE80N;Lkr. Vorpommern-Greifswald
+DE80O;Lkr. Ludwigslust-Parchim
+DED41;Chemnitz
+DED42;Erzgebirgskreis
+DED43;Lkr. Mittelsachsen
+DED44;Vogtlandkreis
+DED45;Lkr. Zwickau
+DED21;Dresden
+DED2C;Lkr. Bautzen
+DED2D;Lkr. Görlitz
+DED2E;Lkr. Meißen
+DED2F;Lkr. Sächsische Schweiz-Osterzgebirge
+DED51;Leipzig
+DED52;Lkr. Leipzig
+DED53;Lkr. Nordsachsen
+DEE01;Dessau-Roßlau
+DEE02;Halle (Saale)
+DEE03;Magdeburg
+DEE04;Altmarkkreis Salzwedel
+DEE05;Lkr. Anhalt-Bitterfeld
+DEE07;Lkr. Börde
+DEE08;Burgenlandkreis
+DEE09;Lkr. Harz
+DEE06;Lkr. Jerichower Land
+DEE0A;Lkr. Mansfeld-Südharz
+DEE0B;Saalekreis
+DEE0C;Salzlandkreis
+DEE0D;Lkr. Stendal
+DEE0E;Lkr. Wittenberg
+DEG01;Erfurt
+DEG02;Gera
+DEG03;Jena
+DEG0S;Suhl
+DEG05;Weimar
+DEG06;Lkr. Eichsfeld
+DEG07;Lkr. Nordhausen
+DEG0R;Wartburgkreis
+DEG09;Unstrut-Hainich-Kreis
+DEG0A;Kyffhäuserkreis
+DEG0Q;Lkr. Schmalkalden-Meiningen
+DEG0C;Lkr. Gotha
+DEG0D;Lkr. Sömmerda
+DEG0E;Lkr. Hildburghausen
+DEG0T;Ilm-Kreis
+DEG0G;Lkr. Weimarer Land
+DEG0V;Lkr. Sonneberg
+DEG0U;Lkr. Saalfeld-Rudolstadt
+DEG0J;Saale-Holzland-Kreis
+DEG0K;Saale-Orla-Kreis
+DEG0L;Lkr. Greiz
+DEG0M;Lkr. Altenburger Land
+DE;Deutschland

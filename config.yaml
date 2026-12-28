@@ -1,0 +1,53 @@
+# Seitenweite Einstellungen
+name: Faktenstand
+domain: faktenstand.de   # wird als dist/CNAME für GitHub Pages geschrieben
+impressum:
+  name: Tilo Staudenmaier
+  strasse: Eierstraße 13
+  ort: 70199 Stuttgart
+  email: kontakt@faktenstand.de
+untertitel: Zahlen zu Deutschland aus amtlicher Statistik, verständlich aufbereitet
+stand: null            # wird beim Bau gesetzt
+preisjahr: 2025        # real = in Preisen dieses Jahres (HVPI des jeweiligen Landes)
+vergleichsgruppe: [EU27_2020, DE, FR, IT, ES, NL, PL, AT, SE, DK, BE, CZ]
+# Standardmaessig hervorgehobene Laender in Linienansichten (Referenz EU-27 gestrichelt)
+standard_auswahl: [DE, FR, IT]
+eu27: [BE, BG, CZ, DK, DE, EE, IE, EL, ES, FR, HR, IT, CY, LV, LT, LU, HU, MT, NL, AT, PL, PT, RO, SI, SK, FI, SE]
+bundeslaender: [DE1, DE2, DE3, DE4, DE5, DE6, DE7, DE8, DE9, DEA, DEB, DEC, DED, DEE, DEF, DEG]
+kurznamen:
+  EU27_2020: EU-27
+  EL: Griechenland
+  DE: Deutschland
+themen: [bevoelkerung, bildung, arbeit-und-einkommen, preise, wohnen, zinsen, gesundheit, soziales, kriminalitaet, wirtschaft, staatsfinanzen, energie-und-klima, mobilitaet]
+github:                  # Veröffentlichung mit veroeffentlichen.py (GitHub Pages, Branch main, Ordner /)
+  repo: tilo187/faktenstand
+  branch: main
+# Themenseiten: Grafiken, die am Seitenende unter "Weitere Grafiken" stehen (eingeklappt, in Suche und "Alle Grafiken" weiter auffindbar)
+weitere_grafiken: [fo-ueberleben, di-kompetenzen, um-oeko, um-abfall, um-recycling, um-abfall-verwertung, di-offline-alter, di-egov, di-egov-dienste,
+  kr-gefangene-eu, fo-patente-zeit, fo-fue-sektoren, bev-medianalter, ge-ausgaben-kopf, arb-einkommen-kreise, arb-sektoren, mo-modal, gl-teilzeit-eu]
+# Grafiken, die je Kapitel offen stehen (leer = die erste des Kapitels)
+leitgrafiken: []
+# Aufrufe zählen ohne Cookies: Kürzel des GoatCounter-Kontos eintragen (goatcounter.com, Konto anlegen), leer lassen = keine Zählung
+zaehlung:
+  goatcounter: faktenstand
+# Von Hand gepflegte Werte: Build und monatliches Update melden sie ab dem Prüfdatum unter "Zu tun".
+# Nach der Aktualisierung pruefen_bis auf den nächsten Anlass setzen.
+handwerte:
+  - {was: "Rentenbeitragssatz, Vorausberechnung", datei: re_beitragssatz.csv, anlass: "Rentenversicherungsbericht der Bundesregierung (November)", pruefen_bis: 2027-12-15}
+  - {was: "BAMF-Asylzahlen im Text (Asyl)", datei: content/bevoelkerung.yaml, anlass: "BAMF Aktuelle Zahlen, monatlich", pruefen_bis: 2027-01-15}
+  - {was: "5G-Flächenversorgung (Mobilfunk-Monitoring)", datei: mo_5g.csv, anlass: "Bundesnetzagentur aktualisiert das Gigabit-Grundbuch (meist Dezember)", pruefen_bis: 2026-12-31}
+  - {was: "EZB-Leitzinsbeschlüsse nach dem letzten Bundesbank-Monat", datei: ezb_leitzins_manuell.csv, anlass: "EZB-Ratssitzung", pruefen_bis: 2026-12-31}
+  - {was: "Mindestsicherung nach Ländern", datei: soz_mindest_laender.csv, anlass: "Statistische Ämter, Herbst", pruefen_bis: 2026-12-31}
+  - {was: "Beitragssätze der Sozialversicherung", datei: soz_sv_beitraege.csv, anlass: "neue Sätze zum 1. Januar", pruefen_bis: 2027-01-15}
+  - {was: "Sozialausgaben des Bundes (Soll)", datei: fin_bund_soziales.csv, anlass: "Bundeshaushalt 2027 beschlossen", pruefen_bis: 2027-01-31}
+  - {was: "BIP-Prognosen", datei: wi_prognosen.csv, anlass: "Jahreswirtschaftsbericht (Januar), Gemeinschaftsdiagnose und IWF (April)", pruefen_bis: 2027-01-31}
+  - {was: "UBA-Treibhausgase des Vorjahres", datei: "erg_en-thg-index.csv, erg_en-thg-kopf.csv", anlass: "UBA-Vorjahresschätzung (März)", pruefen_bis: 2027-03-31}
+  - {was: "Pünktlichkeit der Bahn, Jahreswerte", datei: db_puenktlichkeit_jahr.csv, anlass: "DB-Bilanzpressekonferenz und Integrierter Bericht (März)", pruefen_bis: 2027-03-31}
+  - {was: "Polizeiliche Kriminalstatistik", datei: content/kriminalitaet.yaml, anlass: "PKS-Bericht zur Innenministerkonferenz (April)", pruefen_bis: 2027-04-30}
+  - {was: "Fertigstellungen von Wohnungen", datei: wohn_bau.csv, anlass: "Destatis-Pressemitteilung (Mai)", pruefen_bis: 2027-05-31}
+  - {was: "Heizung im Neubau", datei: en_heizung_neubau.csv, anlass: "Destatis-Pressemitteilung (Juni)", pruefen_bis: 2027-06-30}
+  - {was: "Einkommensteuer nach Größenklassen, feste Aussagen im Text (fin-est-verteilung)", datei: content/staatsfinanzen.yaml, anlass: "Destatis Lohn- und Einkommensteuerstatistik (Juni), Abruf automatisch, Text prüfen", pruefen_bis: 2027-06-30}
+  - {was: "Bürgergeld-Zeitreihe", datei: soz_buergergeld_zeit.csv, anlass: "BA-Jahreszahlen (Sommer)", pruefen_bis: 2027-06-30}
+  - {was: "Krankenkassen-Zusatzbeitrag", datei: soz_gkv_zusatzbeitrag.csv, anlass: "BMG-Bekanntgabe (Ende Oktober/November)", pruefen_bis: 2027-11-15}
+  - {was: "Betreuungsquote unter drei Jahren", datei: bi_kita_amtlich.csv, anlass: "Destatis-Pressemitteilung (September/Oktober)", pruefen_bis: 2027-10-31}
+  - {was: "Rentenniveau, Istwert und Vorausberechnung", datei: re_rentenniveau.csv, anlass: "Rentenversicherungsbericht der Bundesregierung (November)", pruefen_bis: 2027-12-15}

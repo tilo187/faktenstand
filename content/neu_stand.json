@@ -1,0 +1,798 @@
+{
+"arb-alq-karte": {
+"periode": "2025",
+"seit": null
+},
+"arb-alq-laender": {
+"periode": "2025",
+"seit": "2026-10-30"
+},
+"arb-alq-vergleich": {
+"periode": "2025",
+"seit": "2026-11-06"
+},
+"arb-bip-kreise": {
+"periode": "2024",
+"seit": null
+},
+"arb-bip-laender": {
+"periode": "2025",
+"seit": null
+},
+"arb-einkommen-karte": {
+"periode": "2024",
+"seit": null
+},
+"arb-einkommen-laender": {
+"periode": "2024",
+"seit": null
+},
+"arb-erwerbstaetigenquote": {
+"periode": "2025",
+"seit": "2026-11-06"
+},
+"arb-g7-alq": {
+"periode": "2026.8333",
+"seit": "2026-12-28"
+},
+"arb-g7-erwerb": {
+"periode": "2026.501",
+"seit": "2026-11-16"
+},
+"arb-inkar-lohn": {
+"periode": "2023",
+"seit": null
+},
+"arb-krankenstand": {
+"periode": "2025",
+"seit": null
+},
+"arb-mindestlohn": {
+"periode": "2026-S2",
+"seit": "2026-07-31"
+},
+"arb-reallohn": {
+"periode": "2025",
+"seit": null
+},
+"arb-stellen": {
+"periode": "2026.8333",
+"seit": "2026-12-28"
+},
+"arb-stunden": {
+"periode": "2025",
+"seit": "2026-12-13"
+},
+"arb-stunden-vollzeit": {
+"periode": "2025",
+"seit": "2026-12-10"
+},
+"arb-verdienst-vergleich": {
+"periode": "2025",
+"seit": "2026-11-06"
+},
+"arm-alter": {
+"periode": "2025",
+"seit": "2026-10-20"
+},
+"arm-entbehrung": {
+"periode": "2025",
+"seit": "2026-10-20"
+},
+"arm-gini": {
+"periode": "2025",
+"seit": "2026-11-12"
+},
+"arm-s80s20": {
+"periode": "2025",
+"seit": "2026-10-20"
+},
+"arm-transfers": {
+"periode": "2025",
+"seit": "2026-10-20"
+},
+"arm-vergleich": {
+"periode": "2025",
+"seit": "2026-10-20"
+},
+"bev-65plus": {
+"periode": "2025",
+"seit": "2026-11-13"
+},
+"bev-alter-karte": {
+"periode": "2025",
+"seit": null
+},
+"bev-dichte-kreise": {
+"periode": "2024",
+"seit": "2026-02-25"
+},
+"bev-fertilitaet": {
+"periode": "2025",
+"seit": "2026-11-13"
+},
+"bev-geburten-sterbefaelle": {
+"periode": "2025",
+"seit": "2026-10-27"
+},
+"bev-insgesamt": {
+"periode": "2026",
+"seit": "2026-10-27"
+},
+"bev-komponenten": {
+"periode": "2025",
+"seit": "2026-11-13"
+},
+"bev-laender": {
+"periode": "2025",
+"seit": "2026-11-13"
+},
+"bev-lebenserwartung": {
+"periode": "2024",
+"seit": "2026-11-13"
+},
+"bi-abbrecher": {
+"periode": "2025",
+"seit": "2026-10-30"
+},
+"bi-ausgaben": {
+"periode": "2024",
+"seit": "2026-10-21"
+},
+"bi-inkar-ohne-abschluss": {
+"periode": "2023",
+"seit": null
+},
+"bi-kita": {
+"periode": "2025",
+"seit": "2026-10-20"
+},
+"bi-kita-amtlich": {
+"periode": "2026",
+"seit": null
+},
+"bi-neet": {
+"periode": "2025",
+"seit": "2026-10-30"
+},
+"bi-niedrig": {
+"periode": "2025",
+"seit": "2026-10-30"
+},
+"bi-pisa": {
+"periode": "2025",
+"seit": "2026-11-06"
+},
+"bi-pisa-de": {
+"periode": "2025",
+"seit": "2026-11-06"
+},
+"bi-schueler": {
+"periode": "2026",
+"seit": null
+},
+"bi-schulabschluesse": {
+"periode": "2025",
+"seit": null
+},
+"bi-tertiaer": {
+"periode": "2025",
+"seit": "2026-10-30"
+},
+"bi-weiterbildung": {
+"periode": "2025",
+"seit": "2026-10-30"
+},
+"di-5g": {
+"periode": "2025.75",
+"seit": null
+},
+"di-gigabit": {
+"periode": "2025",
+"seit": "2026-06-17"
+},
+"di-gigabit-land": {
+"periode": "2025",
+"seit": "2026-06-17"
+},
+"di-internet": {
+"periode": "2026",
+"seit": "2026-12-18"
+},
+"di-ki": {
+"periode": "2025",
+"seit": "2026-06-15"
+},
+"en-endenergie": {
+"periode": "2025",
+"seit": "2026-12-11"
+},
+"en-erneuerbare": {
+"periode": "2025",
+"seit": "2026-09-15"
+},
+"en-gaspreis": {
+"periode": "2025",
+"seit": "2026-10-19"
+},
+"en-gasspeicher-jahre": {
+"periode": "12",
+"seit": "2026-11-13"
+},
+"en-heizung": {
+"periode": "2025",
+"seit": null
+},
+"en-importabhaengigkeit": {
+"periode": "2025",
+"seit": "2026-12-15"
+},
+"en-neubau-heizung": {
+"periode": "2025",
+"seit": "2026-12-22"
+},
+"en-preisindex": {
+"periode": "2026.8333",
+"seit": "2026-12-28"
+},
+"en-strommix": {
+"periode": "2025",
+"seit": "2026-12-11"
+},
+"en-strommix-netto": {
+"periode": "2025",
+"seit": null
+},
+"en-strompreis": {
+"periode": "2025",
+"seit": "2026-10-19"
+},
+"en-thg-index": {
+"periode": "2025",
+"seit": "2026-06-02"
+},
+"en-thg-kopf": {
+"periode": "2025",
+"seit": "2026-04-22"
+},
+"en-thg-sektoren": {
+"periode": "2024",
+"seit": "2026-06-02"
+},
+"en-zensus-fernwaerme": {
+"periode": "2022",
+"seit": null
+},
+"en-zensus-fossil": {
+"periode": "2022",
+"seit": null
+},
+"en-zensus-waermepumpe": {
+"periode": "2022",
+"seit": null
+},
+"en-zubau-solar": {
+"periode": "2026",
+"seit": null
+},
+"en-zubau-wind": {
+"periode": "2026",
+"seit": null
+},
+"fin-abgabenkeil": {
+"periode": "2025",
+"seit": "2026-09-04"
+},
+"fin-abgabenquote": {
+"periode": "2025",
+"seit": "2026-11-05"
+},
+"fin-abgabenstruktur": {
+"periode": "2025",
+"seit": "2026-11-05"
+},
+"fin-ausgaben-aufgaben": {
+"periode": "2025",
+"seit": "2026-10-21"
+},
+"fin-bund-soziales": {
+"periode": "2026",
+"seit": null
+},
+"fin-est-verteilung": {
+"periode": "2022",
+"seit": null
+},
+"fin-g7-schulden": {
+"periode": "2026",
+"seit": "2026-11-16"
+},
+"fin-inkar-gewerbesteuer": {
+"periode": "2023",
+"seit": null
+},
+"fin-saldo": {
+"periode": "2025",
+"seit": "2026-10-21"
+},
+"fin-sankey": {
+"periode": "2024",
+"seit": "2026-11-11"
+},
+"fin-schuldenquote": {
+"periode": "2025",
+"seit": "2026-10-21"
+},
+"fin-staatsquote": {
+"periode": "2025",
+"seit": "2026-10-21"
+},
+"fin-verteidigung": {
+"periode": "2024",
+"seit": "2026-10-21"
+},
+"fo-fue": {
+"periode": "2025",
+"seit": "2026-11-03"
+},
+"fo-gewerbe": {
+"periode": "2025",
+"seit": null
+},
+"fo-gruendungen": {
+"periode": "2024",
+"seit": "2026-10-23"
+},
+"ge-aerzte": {
+"periode": "2025",
+"seit": "2026-07-13"
+},
+"ge-ausgaben": {
+"periode": "2025",
+"seit": "2026-11-04"
+},
+"ge-betten": {
+"periode": "2025",
+"seit": "2026-07-13"
+},
+"ge-inkar-hausarzt": {
+"periode": "2023",
+"seit": null
+},
+"ge-inkar-pflege": {
+"periode": "2023",
+"seit": null
+},
+"ge-pflege": {
+"periode": "2024",
+"seit": "2026-07-13"
+},
+"ge-pflegebeduerftige": {
+"periode": "2025",
+"seit": "2026-12-28"
+},
+"ge-todesursachen": {
+"periode": "2023",
+"seit": "2026-06-08"
+},
+"ge-vermeidbar": {
+"periode": "2023",
+"seit": "2026-03-17"
+},
+"gl-erwerbsluecke": {
+"periode": "2025",
+"seit": "2026-11-06"
+},
+"gl-fuehrung": {
+"periode": "2025",
+"seit": "2026-10-30"
+},
+"gl-parlament": {
+"periode": "2025",
+"seit": "2026-10-29"
+},
+"gl-paygap": {
+"periode": "2026",
+"seit": "2026-12-28"
+},
+"gl-sorge": {
+"periode": "2025",
+"seit": "2026-10-30"
+},
+"gl-teilzeit": {
+"periode": "2025",
+"seit": "2026-10-30"
+},
+"kl-hitze": {
+"periode": "2025",
+"seit": null
+},
+"kl-niederschlag": {
+"periode": "2025",
+"seit": null
+},
+"kl-temperatur": {
+"periode": "2025",
+"seit": null
+},
+"kr-aq": {
+"periode": "2025",
+"seit": null
+},
+"kr-faelle": {
+"periode": "2025",
+"seit": null
+},
+"kr-gewalt": {
+"periode": "2025",
+"seit": null
+},
+"kr-toetung-eu": {
+"periode": "2024",
+"seit": "2026-04-29"
+},
+"kr-tv": {
+"periode": "2025",
+"seit": null
+},
+"kr-tvbz": {
+"periode": "2025",
+"seit": null
+},
+"mig-asyl": {
+"periode": "2025",
+"seit": "2026-09-03"
+},
+"mig-asyl-eu": {
+"periode": "2025",
+"seit": "2026-09-03"
+},
+"mig-auslandsgeboren-vergleich": {
+"periode": "2025",
+"seit": "2026-11-13"
+},
+"mig-einbuergerung": {
+"periode": "2025",
+"seit": "2026-11-13"
+},
+"mig-erwerbstaetigkeit": {
+"periode": "2025",
+"seit": "2026-10-30"
+},
+"mig-schutzquote": {
+"periode": "2025",
+"seit": "2026-10-28"
+},
+"mig-staatsangehoerigkeit": {
+"periode": "2025",
+"seit": "2026-11-13"
+},
+"mo-bahn": {
+"periode": "2026.501",
+"seit": "2026-12-22"
+},
+"mo-bahnanteil": {
+"periode": "2024",
+"seit": "2026-08-26"
+},
+"mo-bestand": {
+"periode": "2025",
+"seit": "2026-10-20"
+},
+"mo-db-puenktlichkeit": {
+"periode": "2025",
+"seit": null
+},
+"mo-eauto-je-lp": {
+"periode": "2025",
+"seit": null
+},
+"mo-eauto-vergleich": {
+"periode": "2025",
+"seit": "2026-10-06"
+},
+"mo-elektro-karte": {
+"periode": "2025",
+"seit": null
+},
+"mo-fluggaeste": {
+"periode": "2026.3333",
+"seit": "2026-11-16"
+},
+"mo-gueter": {
+"periode": "2024",
+"seit": "2026-03-17"
+},
+"mo-kraftstoff": {
+"periode": "2026.8333",
+"seit": "2026-12-28"
+},
+"mo-ladepunkte": {
+"periode": "2026.501",
+"seit": null
+},
+"mo-ladepunkte-karte": {
+"periode": "2026",
+"seit": null
+},
+"mo-neuzulassungen": {
+"periode": "2025",
+"seit": "2026-10-06"
+},
+"mo-oepnv": {
+"periode": "2025",
+"seit": null
+},
+"mo-pkw-dichte": {
+"periode": "2025",
+"seit": "2026-10-06"
+},
+"mo-unfall-monat": {
+"periode": "2026.6667",
+"seit": "2026-12-28"
+},
+"mo-verkehrstote": {
+"periode": "2025",
+"seit": "2026-11-05"
+},
+"mo-verkehrstote-art": {
+"periode": "2024",
+"seit": "2026-08-25"
+},
+"pr-gueter": {
+"periode": "2025",
+"seit": "2026-02-06"
+},
+"pr-inflation-vergleich": {
+"periode": "2025",
+"seit": "2026-02-06"
+},
+"pr-nettoverdienst": {
+"periode": "2025",
+"seit": "2026-11-10"
+},
+"pr-nettoverdienst-kks": {
+"periode": "2025",
+"seit": "2026-11-10"
+},
+"pr-preisniveau": {
+"periode": "2025",
+"seit": "2026-07-09"
+},
+"re-altenquotient": {
+"periode": "2025",
+"seit": "2026-11-13"
+},
+"re-altenquotient-prognose": {
+"periode": "2026",
+"seit": "2026-05-13"
+},
+"re-ausgaben": {
+"periode": "2024",
+"seit": "2026-10-26"
+},
+"re-beitragssatz": {
+"periode": "2026",
+"seit": null
+},
+"re-ersatzrate": {
+"periode": "2025",
+"seit": "2026-10-20"
+},
+"re-erwerb5564": {
+"periode": "2025",
+"seit": "2026-11-06"
+},
+"re-lebenserwartung65": {
+"periode": "2025",
+"seit": "2026-11-13"
+},
+"re-rentenniveau": {
+"periode": "2026",
+"seit": null
+},
+"soz-buergergeld-zeit": {
+"periode": "2025",
+"seit": null
+},
+"soz-finanzvermoegen": {
+"periode": "2025",
+"seit": "2026-10-30"
+},
+"soz-gkv-zusatzbeitrag": {
+"periode": "2026",
+"seit": null
+},
+"soz-inkar-kinder": {
+"periode": "2023",
+"seit": null
+},
+"soz-mindest-laender": {
+"periode": "2025",
+"seit": null
+},
+"soz-sparquote": {
+"periode": "2025",
+"seit": "2026-10-28"
+},
+"soz-sv-beitraege": {
+"periode": "2026",
+"seit": null
+},
+"um-feinstaub": {
+"periode": "2023",
+"seit": "2025-12-09"
+},
+"um-flaeche": {
+"periode": "2025",
+"seit": null
+},
+"wahl-bt-beteiligung": {
+"periode": "2025",
+"seit": null
+},
+"wahl-bt-zweitstimmen": {
+"periode": "2025",
+"seit": null
+},
+"wahl-inkar-afd": {
+"periode": "2025",
+"seit": null
+},
+"wahl-inkar-beteiligung": {
+"periode": "2025",
+"seit": null
+},
+"wahl-inkar-gruene": {
+"periode": "2025",
+"seit": null
+},
+"wahl-inkar-linke": {
+"periode": "2025",
+"seit": null
+},
+"wahl-inkar-spd": {
+"periode": "2025",
+"seit": null
+},
+"wahl-inkar-union": {
+"periode": "2025",
+"seit": null
+},
+"wi-bip-kks": {
+"periode": "2025",
+"seit": "2026-07-09"
+},
+"wi-export": {
+"periode": "2025",
+"seit": "2026-11-11"
+},
+"wi-g7-wachstum": {
+"periode": "2026.501",
+"seit": "2026-11-16"
+},
+"wi-handel": {
+"periode": "2025",
+"seit": null
+},
+"wi-handel-export": {
+"periode": "2025",
+"seit": null
+},
+"wi-industrie": {
+"periode": "2025",
+"seit": "2026-11-16"
+},
+"wi-insolvenzen": {
+"periode": "2026.501",
+"seit": "2026-12-28"
+},
+"wi-investitionen": {
+"periode": "2025",
+"seit": "2026-11-11"
+},
+"wi-oeff-investitionen": {
+"periode": "2025",
+"seit": "2026-10-21"
+},
+"wi-produktivitaet": {
+"periode": "2025",
+"seit": "2026-11-11"
+},
+"wi-prognosen": {
+"periode": "2026",
+"seit": "2026-11-11"
+},
+"wi-stimmung": {
+"periode": "2026.8333",
+"seit": "2026-11-29"
+},
+"wi-wachstum-vergleich": {
+"periode": "2025",
+"seit": "2026-11-11"
+},
+"wohn-bau": {
+"periode": "2025",
+"seit": null
+},
+"wohn-eigentumsquote-zeit": {
+"periode": "2025",
+"seit": "2026-10-20"
+},
+"wohn-epx": {
+"periode": "2026.8333",
+"seit": "2026-12-28"
+},
+"wohn-genehm-vergleich": {
+"periode": "2025",
+"seit": "2026-11-14"
+},
+"wohn-hauspreise-vergleich": {
+"periode": "2025",
+"seit": "2026-10-01"
+},
+"wohn-inkar-bauland": {
+"periode": "2022",
+"seit": null
+},
+"wohn-inkar-miete": {
+"periode": "2024",
+"seit": null
+},
+"wohn-kostenbelastung": {
+"periode": "2025",
+"seit": "2026-10-29"
+},
+"wohn-kostenbelastung-armut": {
+"periode": "2025",
+"seit": "2026-10-29"
+},
+"wohn-mieten": {
+"periode": "2025",
+"seit": "2026-02-06"
+},
+"wohn-ueberbelegung": {
+"periode": "2025",
+"seit": "2026-10-20"
+},
+"wohn-zensus-eigentum": {
+"periode": "2022",
+"seit": null
+},
+"wohn-zensus-leerstand": {
+"periode": "2022",
+"seit": null
+},
+"wohn-zensus-miete": {
+"periode": "2022",
+"seit": null
+},
+"zi-baukredite": {
+"periode": "2026.75",
+"seit": "2026-12-28"
+},
+"zi-bauzins": {
+"periode": "2026.75",
+"seit": "2026-12-28"
+},
+"zi-leitzins": {
+"periode": "2026.8333",
+"seit": "2026-12-10"
+},
+"zi-pfandbrief": {
+"periode": "2026.8333",
+"seit": null
+},
+"zi-rendite": {
+"periode": "2026.8333",
+"seit": "2026-12-11"
+},
+"zi-sparzinsen": {
+"periode": "2026.8333",
+"seit": "2026-12-15"
+},
+"zi-unternehmen": {
+"periode": "2026.75",
+"seit": "2026-12-15"
+}
+}

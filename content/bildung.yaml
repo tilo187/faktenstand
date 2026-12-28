@@ -1,0 +1,466 @@
+slug: bildung
+titel: Bildung
+kurztitel: Bildung
+grafiken:
+- id: bi-schulabschluesse
+  titel: Schulabschlüsse an allgemeinbildenden Schulen
+  typ: linien
+  messgroesse: Absolventinnen, Absolventen und Abgänger allgemeinbildender Schulen nach höchstem Abschluss, Anteil an allen Schulentlassenen; Jahr = Ende des Schuljahres
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: schule_abschluesse.csv
+    name: Statistisches Bundesamt
+    titel: Statistik der allgemeinbildenden Schulen, Absolventen und Abgänger nach Schulabschlüssen
+    tabelle: 21111-0004
+    url: https://www-genesis.destatis.de/datenbank/online/statistic/21111/table/21111-0004
+    stand: Abruf 17.11.2026
+  reihen:
+    dim: reihe
+    labels:
+      OHNE: Ohne Abschluss
+      ESA: Erster Abschluss
+      MSA: Mittlerer Abschluss
+      HR: (Fach-)Hochschulreife
+  auswahl: [OHNE, ESA, MSA, HR]
+  hinweise:
+  - Ohne Abschluss = ohne Ersten Schulabschluss; Erster Abschluss = früher Hauptschulabschluss; Mittlerer Abschluss = Realschulabschluss oder gleichwertig; (Fach-)Hochschulreife = Fachhochschulreife oder allgemeine Hochschulreife (Abitur).
+  - Gezählt werden nur Abschlüsse an allgemeinbildenden Schulen. Viele holen einen höheren Abschluss später an beruflichen Schulen nach, vor allem die Fachhochschulreife; diese Abschlüsse fehlen hier.
+  - Der Rückgang der Hochschulreife 2025 geht vor allem auf die Rückkehr zum neunjährigen Gymnasium in Bayern zurück, wo 2025 kein regulärer Abiturjahrgang abschloss.
+  nicht_sagt: Die Anteile sagen nichts über Leistungen oder Noten. Sie hängen auch davon ab, wie die Länder ihre Schulformen ordnen, und sind deshalb über die Zeit nur eingeschränkt vergleichbar.
+- id: bi-schueler
+  titel: Schülerinnen und Schüler an allgemeinbildenden Schulen
+  typ: linien
+  messgroesse: Schülerinnen und Schüler an allgemeinbildenden Schulen; Jahr = Ende des Schuljahres
+  einheit: Mio.
+  dezimal: 2
+  quelle:
+    csv: schule_schueler.csv
+    name: Statistisches Bundesamt
+    titel: Statistik der allgemeinbildenden Schulen, Schüler, Schulanfänger, Absolventen und Abgänger
+    tabelle: 21111-0001
+    url: https://www-genesis.destatis.de/datenbank/online/statistic/21111/table/21111-0001
+    stand: Abruf 17.11.2026
+  reihen:
+    dim: reihe
+    labels:
+      DE: Schülerinnen und Schüler
+  nicht_sagt: Die Zahl sagt nichts über Lehrkräfte, Klassengrößen oder Unterrichtsausfall. Berufliche Schulen sind nicht enthalten.
+- id: bi-kita
+  vorbehalt: "Datenbruch 2020: Deutschland hat die Erhebung (EU-SILC) in den Mikrozensus eingegliedert. Werte vor und nach 2020 sind nur eingeschränkt vergleichbar. Die Befragung ergibt niedrigere Werte als die amtliche Betreuungsquote im anderen Reiter."
+  titel: Kinder unter drei Jahren in Betreuung
+  nicht_sagt: "Die Quote zählt Kinder in formaler Betreuung, unabhängig von den Wochenstunden. Sie zeigt weder die Qualität der Betreuung noch, ob Eltern mehr Plätze wollten."
+  typ: facetten
+  messgroesse: Anteil der Kinder unter drei Jahren in formaler Kinderbetreuung (Kita, Tagespflege)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  summe_ueber: duration
+  quelle:
+    dataset: ilc_caindformal
+    filter:
+      geo: '@vergleichsgruppe'
+      age: Y_LT3
+      duration:
+      - H1-29
+      - H_GE30
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  brueche:
+    DE: 2020
+- id: bi-abbrecher
+  titel: Frühe Schulabgänger
+  typ: facetten
+  messgroesse: Anteil der 18- bis 24-Jährigen mit höchstens Sekundarstufe I, die nicht in Ausbildung sind
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: edat_lfse_14
+    filter:
+      geo: '@vergleichsgruppe'
+      sex: T
+      wstatus: POP
+      age: Y18-24
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  referenzlinien:
+  - wert: 9
+    text: 'EU-Ziel 2030: unter 9 %'
+  nicht_sagt: Gezählt wird, wer mit 18 bis 24 Jahren höchstens einen Haupt- oder Realschulabschluss hat und nicht mehr lernt. Ein Teil holt Abschlüsse später nach.
+- id: bi-niedrig
+  titel: Junge Erwachsene ohne Abschluss der Sekundarstufe II
+  nicht_sagt: "Die Quote misst formale Abschlüsse, keine Kompetenzen. Die Einordnung der Abschlüsse in Bildungsstufen folgt den nationalen Schulsystemen, was den Ländervergleich erschwert."
+  typ: facetten
+  messgroesse: Anteil der 25- bis 34-Jährigen mit höchstens Sekundarstufe I (ohne Berufsabschluss oder Abitur)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: edat_lfse_03
+    filter:
+      geo: '@vergleichsgruppe'
+      sex: T
+      age: Y25-34
+      isced11: ED0-2
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: bi-tertiaer
+  titel: Hochschul- und Meisterabschlüsse
+  typ: facetten
+  messgroesse: Anteil der 25- bis 34-Jährigen mit tertiärem Abschluss (Hochschule, Meister, Techniker)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: edat_lfse_03
+    filter:
+      geo: '@vergleichsgruppe'
+      sex: T
+      age: Y25-34
+      isced11: ED5-8
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: In Deutschland führt die duale Berufsausbildung zu Qualifikationen, die in anderen Ländern an Hochschulen erworben werden. Ein niedriger Anteil tertiärer Abschlüsse heißt deshalb nicht automatisch niedrigere Qualifikation.
+- id: bi-neet
+  titel: Junge Menschen ohne Arbeit und Ausbildung
+  nicht_sagt: "Zur Gruppe zählen auch junge Menschen in Elternzeit, in Pflege von Angehörigen oder mit Krankheit. Die Quote zeigt nicht, wie viele davon eine Stelle oder Ausbildung suchen."
+  typ: facetten
+  messgroesse: Anteil der 15- bis 29-Jährigen, die weder erwerbstätig noch in Bildung oder Ausbildung sind (NEET)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: edat_lfse_20
+    filter:
+      geo: '@vergleichsgruppe'
+      sex: T
+      age: Y15-29
+      training: NO_FE_NO_NFE
+      wstatus: NEMP
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: bi-weiterbildung
+  titel: Weiterbildung Erwachsener
+  nicht_sagt: "Die Quote erfasst, wer in den letzten vier Wochen an Bildung teilgenommen hat. Dauer und Art, vom Kurzkurs bis zum Abschluss, unterscheidet sie nicht."
+  typ: facetten
+  messgroesse: Anteil der 25- bis 64-Jährigen, die in den letzten vier Wochen an Bildung oder Weiterbildung teilgenommen haben
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: trng_lfse_01
+    filter:
+      geo: '@vergleichsgruppe'
+      sex: T
+      age: Y25-64
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: di-kompetenzen
+  titel: Digitale Grundkompetenzen in der EU
+  nicht_sagt: "Gemessen wird, was Befragte angeben getan zu haben, nicht, was sie können. Wer eine Tätigkeit nie brauchte, zählt in diesem Bereich als ohne Kompetenz."
+  typ: balken
+  messgroesse: Anteil der 16- bis 74-Jährigen mit mindestens grundlegenden digitalen Kompetenzen
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    dataset: isoc_sk_dskl_i21
+    filter:
+      geo: '@eu27+EU27_2020'
+      indic_is: I_DSK2_BAB
+      ind_type: IND_TOTAL
+      unit: PC_IND
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  hinweise:
+  - Die Erhebung findet alle zwei Jahre statt. Gemessen wird anhand von Tätigkeiten, die die Befragten in den letzten drei Monaten ausgeführt haben, etwa Informationen suchen, Dateien bearbeiten oder Sicherheitseinstellungen ändern.
+- id: di-offline-alter
+  titel: Menschen, die nie das Internet genutzt haben, nach Alter
+  nicht_sagt: "Die Linien zeigen, wer das Internet noch nie genutzt hat. Wer es nur selten nutzt, zählt nicht dazu. Die Altersgruppen bestehen in jedem Jahr aus anderen Jahrgängen."
+  typ: linien
+  messgroesse: Anteil der Menschen in Deutschland, die das Internet noch nie genutzt haben
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: isoc_ci_ifp_iu
+    filter:
+      geo: DE
+      indic_is: I_IUX
+      unit: PC_IND
+      ind_type:
+      - IND_TOTAL
+      - Y16_24
+      - Y25_54
+      - Y55_64
+      - Y65_74
+  reihen:
+    dim: ind_type
+    labels:
+      IND_TOTAL: 16 bis 74 Jahre
+      Y16_24: 16 bis 24 Jahre
+      Y25_54: 25 bis 54 Jahre
+      Y55_64: 55 bis 64 Jahre
+      Y65_74: 65 bis 74 Jahre
+  auswahl:
+  - IND_TOTAL
+  - Y55_64
+  - Y65_74
+- id: bi-ausgaben
+  titel: Staatliche Bildungsausgaben im Ländervergleich
+  nicht_sagt: "Der Anteil am BIP sagt nichts über die Ausgaben je Schüler oder Studierenden. Er ändert sich auch, wenn die Wirtschaft schneller wächst oder schrumpft als die Ausgaben."
+  typ: facetten
+  messgroesse: Ausgaben des Staates für Bildung in % des BIP
+  einheit: '% des BIP'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: gov_10a_exp
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: PC_GDP
+      sector: S13
+      na_item: TE
+      cofog99: GF09
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  hinweise:
+  - Nur Ausgaben des Staates. Private Ausgaben, etwa der Betriebe für die duale Ausbildung, sind nicht enthalten.
+- id: bi-pisa
+  titel: Schwache Leistungen in Mathematik (PISA)
+  typ: facetten
+  messgroesse: Anteil der 15-Jährigen, die in der PISA-Studie in Mathematik unter Kompetenzstufe 2 bleiben
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: sdg_04_40
+    filter:
+      geo: '@vergleichsgruppe'
+      field: EF461
+      levels: LOW
+      sex: T
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  hinweise:
+  - PISA testet alle drei Jahre 15-jährige Schülerinnen und Schüler, die Runde 2021 fiel wegen der Pandemie auf 2022. Kompetenzstufe 2 gilt in der Studie als Mindestniveau, um im Alltag und in der Ausbildung zurechtzukommen.
+  - Die OECD führt die Studie durch, Eurostat übernimmt die Anteile für die EU-Länder.
+  nicht_sagt: PISA misst, was Fünfzehnjährige an einem Testtag können. Wie gut Schulen unterrichten, wie sich die Schülerschaft zusammensetzt oder was danach in Ausbildung und Beruf gelingt, zeigt der Anteil allein nicht.
+- id: bi-pisa-de
+  titel: Schwache Leistungen in Deutschland nach Fach (PISA)
+  typ: linien
+  messgroesse: Anteil der 15-Jährigen in Deutschland, die in der PISA-Studie unter Kompetenzstufe 2 bleiben, nach Fach
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: sdg_04_40
+    filter:
+      geo: DE
+      field:
+      - EF461
+      - READ
+      - SCI
+      levels: LOW
+      sex: T
+      unit: PC
+  reihen:
+    dim: field
+    labels:
+      EF461: Mathematik
+      READ: Lesen
+      SCI: Naturwissenschaften
+  hinweise:
+  - Naturwissenschaften erhebt PISA in dieser Form erst seit 2006, Mathematik seit 2003.
+  nicht_sagt: Die Linien zeigen den Anteil schwacher Leistungen. Wie sich die besten Schülerinnen und Schüler entwickeln, zeigen sie nicht.
+- id: bi-kita-amtlich
+  vorbehalt: Die Bevölkerungszahlen hinter der Quote wechselten 2015 auf den Zensus 2011 und 2025 auf den Zensus 2022. Werte vor und nach diesen Jahren sind nur eingeschränkt vergleichbar.
+  titel: Betreuungsquote der Kinder unter drei Jahren
+  typ: linien
+  messgroesse: 'Anteil der Kinder unter drei Jahren in Kitas oder öffentlich geförderter Tagespflege am 1. März (bis 2008: 15. März)'
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    csv: bi_kita_amtlich.csv
+    name: Statistisches Bundesamt
+    titel: Statistik der Kinder- und Jugendhilfe, Betreuungsquote von Kindern unter drei Jahren
+    url: https://www.destatis.de/DE/Themen/Querschnitt/Gleichstellungsindikatoren/tab-betreuungsquote-h15.html
+    stand: 02.11.2026
+  reihen:
+    dim: reihe
+    labels:
+      QUOTE: Betreuungsquote
+  brueche:
+    QUOTE: 2025
+  bruch_text: Bevölkerung nach Zensus 2022
+  nicht_sagt: Die Quote zählt jedes betreute Kind, unabhängig von den Stunden. Sie zeigt nicht, wie viele Eltern vergeblich einen Platz suchen, und nichts über die Qualität der Betreuung.
+- id: bi-inkar-ohne-abschluss
+  titel: Schulabgänger ohne Abschluss in den Kreisen
+  typ: balken
+  karte: true
+  messgroesse: Anteil der Schulabgängerinnen und Schulabgänger ohne Hauptschulabschluss an allen Schulabgängen allgemeinbildender Schulen, nach Kreisen und kreisfreien Städten
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: bi_inkar_ohne_abschluss_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: BBSR, INKAR
+    titel: Statistik der allgemeinbildenden Schulen des Bundes und der Länder, INKAR 2025, Datenlizenz Deutschland – Namensnennung 2.0
+    tabelle: INKAR a_schul_oA
+    url: https://www.inkar.de/
+    stand: INKAR 2025 (Veröffentlichung 15.08.2025)
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - In kleinen Kreisen verlassen nur wenige Hundert Jugendliche im Jahr die Schule. Einzelne Jahre schwanken dort stark.
+  - 'Gebietsstand 31.12.2023. Hanau gehört zum Main-Kinzig-Kreis. Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: Gezählt wird am Ort der Schule, nicht am Wohnort. Kreise mit vielen Förderschulen können deshalb höher liegen, denn dort endet die Schulzeit oft ohne Hauptschulabschluss. Viele holen den Abschluss später an beruflichen Schulen nach.
+kurz: Kinderbetreuung, Schülerzahl, Schulabschlüsse, Schulabbruch, junge Menschen ohne Arbeit und Ausbildung, Weiterbildung, digitale Kompetenzen, Bildungsausgaben.
+einleitung: '{w:bi-abbrecher:DE:L} der 18- bis 24-Jährigen in Deutschland haben die Schule ohne weiterführenden Abschluss verlassen und sind nicht in Ausbildung ({j:bi-abbrecher:DE}), im EU-Durchschnitt {w:bi-abbrecher:EU27_2020:L}. Für Bildung gab der Staat {j:bi-ausgaben:DE} {w:bi-ausgaben:DE:L} aus.'
+kacheln:
+- label: Frühe Schulabgänger
+  wert: '{w:bi-abbrecher:DE:L}'
+  zusatz: '18–24 Jahre, EU-27: {w:bi-abbrecher:EU27_2020:L}'
+- label: Kinder unter 3 in Betreuung
+  kurz: Betreuung unter 3 J.
+  wert: '{w:bi-kita-amtlich:QUOTE:L}'
+  zusatz: 'am 1. März {j:bi-kita-amtlich:QUOTE}, 2007: {w:bi-kita-amtlich:QUOTE:2007}'
+- label: Staatliche Bildungsausgaben
+  kurz: Bildungsausgaben
+  wert: '{w:bi-ausgaben:DE:L}'
+  zusatz: '{j:bi-ausgaben:DE}, EU-27: {w:bi-ausgaben:EU27_2020:L}'
+abschnitte:
+- kapitel: Frühe Bildung
+  titel: Kinderbetreuung unter drei Jahren
+  grafik: bi-kita-amtlich
+  reiter: Deutschland (amtliche Statistik)
+  varianten:
+  - bi-kita
+  text: 'Am 1. März {j:bi-kita-amtlich:QUOTE} gingen {w:bi-kita-amtlich:QUOTE:L} der Kinder unter drei Jahren in eine Kita oder zu einer Tagesmutter oder einem Tagesvater, {trend:bi-kita-amtlich:QUOTE:L-1:L:etwas mehr|etwas weniger} als im Jahr davor ({w:bi-kita-amtlich:QUOTE:L-1}). {j:bi-kita-amtlich:QUOTE:2007} waren es erst {w:bi-kita-amtlich:QUOTE:2007}.
+
+
+    Der Reiter „Ländervergleich“ zeigt niedrigere Werte. Dort beruhen die Zahlen auf einer Befragung von Haushalten, die in der ganzen EU gleich abläuft. Die Quote oben zählt die Kinder, die in den Einrichtungen gemeldet sind.'
+- kapitel: Frühe Bildung
+  titel: Kinderbetreuung im Ländervergleich
+  grafik: bi-kita
+  reiter: Ländervergleich (Befragung)
+  text: 'In der EU-weiten Befragung besuchten {j:bi-kita:DE} {w:bi-kita:DE:L} der Kinder unter drei Jahren in Deutschland eine Kita oder Tagespflege, im EU-Durchschnitt {w:bi-kita:EU27_2020:L}. Höher lag der Anteil unter den Vergleichsländern {ueber:bi-kita:DE:in}.
+
+    '
+- kapitel: Schule und Abschluss
+  titel: Schülerzahl
+  grafik: bi-schueler
+  text: 'Im Schuljahr bis zum Sommer {j:bi-schueler:DE} gingen {w:bi-schueler:DE:L} Kinder und Jugendliche auf eine allgemeinbildende Schule. Am niedrigsten war die Zahl {j:bi-schueler:DE:min} mit {w:bi-schueler:DE:min}, zu Beginn der Reihe {j:bi-schueler:DE:1999} waren es {w:bi-schueler:DE:1999}.
+
+    '
+- kapitel: Schule und Abschluss
+  titel: Schulabschlüsse
+  grafik: bi-schulabschluesse
+  text: 'Von den Jugendlichen, die {j:bi-schulabschluesse:OHNE} eine allgemeinbildende Schule verließen, hatten {w:bi-schulabschluesse:HR:L} die Fachhochschul- oder Hochschulreife, {w:bi-schulabschluesse:MSA:L} einen mittleren Abschluss und {w:bi-schulabschluesse:ESA:L} den Ersten Schulabschluss. {w:bi-schulabschluesse:OHNE:L} gingen ohne Ersten Schulabschluss ab, {j:bi-schulabschluesse:OHNE:2006} waren es {w:bi-schulabschluesse:OHNE:2006}.
+
+    '
+- kapitel: Schule und Abschluss
+  titel: Ohne Abschluss in den Kreisen
+  grafik: bi-inkar-ohne-abschluss
+  text: '{w:bi-inkar-ohne-abschluss:DE:L} der Jugendlichen verließen {j:bi-inkar-ohne-abschluss:DE} die Schule ohne Hauptschulabschluss. Zwischen den Kreisen gehen die Werte weit auseinander. Die höchsten Anteile: {top:bi-inkar-ohne-abschluss:3}. Die niedrigsten: {bottom:bi-inkar-ohne-abschluss:3}.'
+- kapitel: Schule und Abschluss
+  titel: Frühe Schulabgänger
+  grafik: bi-abbrecher
+  reiter: Frühe Schulabgänger
+  varianten: [bi-niedrig, bi-tertiaer, bi-neet]
+  toc: Schule und Abschluss im Ländervergleich
+  text: '{j:bi-abbrecher:DE} hatten {w:bi-abbrecher:DE:L} der 18- bis 24-Jährigen in Deutschland höchstens einen Abschluss der Sekundarstufe I und waren nicht mehr in Ausbildung, im EU-Durchschnitt {w:bi-abbrecher:EU27_2020:L}. Die EU strebt bis 2030 einen Wert unter 9 % an.
+
+    '
+- kapitel: Schule und Abschluss
+  titel: Ohne weiterführenden Abschluss
+  grafik: bi-niedrig
+  reiter: Ohne Abschluss
+  text: '{w:bi-niedrig:DE:L} der 25- bis 34-Jährigen in Deutschland hatten {j:bi-niedrig:DE} weder eine Berufsausbildung noch Abitur oder Fachabitur, im EU-Durchschnitt {w:bi-niedrig:EU27_2020:L}. Niedriger lag der Anteil unter den Vergleichsländern {unter:bi-niedrig:DE:in}.
+
+    '
+- kapitel: Schule und Abschluss
+  titel: Hochschul- und Meisterabschlüsse
+  grafik: bi-tertiaer
+  reiter: Hochschul- und Meisterabschlüsse
+  text: '{w:bi-tertiaer:DE:L} der 25- bis 34-Jährigen in Deutschland hatten {j:bi-tertiaer:DE} einen tertiären Abschluss, im EU-Durchschnitt {w:bi-tertiaer:EU27_2020:L}. Dazu zählen Hochschulabschlüsse sowie Meister- und Technikerabschlüsse.
+
+    '
+- kapitel: Schule und Abschluss
+  titel: Ohne Arbeit und Ausbildung
+  grafik: bi-neet
+  reiter: Ohne Arbeit und Ausbildung
+  text: '{w:bi-neet:DE:L} der 15- bis 29-Jährigen in Deutschland waren {j:bi-neet:DE} weder erwerbstätig noch in Schule, Ausbildung oder Studium, im EU-Durchschnitt {w:bi-neet:EU27_2020:L}.
+
+    '
+- kapitel: Schule und Abschluss
+  titel: PISA-Ergebnisse
+  grafik: bi-pisa
+  reiter: Mathematik im Ländervergleich
+  varianten:
+  - bi-pisa-de
+  toc: PISA-Ergebnisse
+  text: 'In der PISA-Runde {j:bi-pisa:DE} blieb in Deutschland gut jeder dritte 15-Jährige in Mathematik unter dem Mindestniveau, genau {w:bi-pisa:DE:L}. Im EU-Durchschnitt waren es {w:bi-pisa:EU27_2020:L}. Bis 2015 hatte Deutschland den Anteil auf {w:bi-pisa:DE:2015} gesenkt, seither ist er stark gestiegen.
+
+    '
+- kapitel: Schule und Abschluss
+  titel: PISA nach Fach
+  grafik: bi-pisa-de
+  reiter: Deutschland nach Fach
+  text: 'Der Anstieg betrifft alle drei Fächer. Im Lesen blieb {j:bi-pisa-de:READ} ein Anteil von {w:bi-pisa-de:READ:L} unter dem Mindestniveau, in Naturwissenschaften {w:bi-pisa-de:SCI:L}. 2012 waren es im Lesen noch {w:bi-pisa-de:READ:2012}.
+
+    '
+- kapitel: Lernen im Erwachsenenalter
+  titel: Weiterbildung
+  grafik: bi-weiterbildung
+  text: '{w:bi-weiterbildung:DE:L} der 25- bis 64-Jährigen in Deutschland hatten {j:bi-weiterbildung:DE} in den vier Wochen vor der Befragung an Bildung oder Weiterbildung teilgenommen, im EU-Durchschnitt {w:bi-weiterbildung:EU27_2020:L}.
+
+    '
+- kapitel: Lernen im Erwachsenenalter
+  titel: Digitale Kompetenzen
+  grafik: di-kompetenzen
+  text: '{w:di-kompetenzen:DE:S} der 16- bis 74-Jährigen in Deutschland verfügten {j:di-kompetenzen:DE:S} über mindestens grundlegende digitale Kompetenzen, im EU-Durchschnitt {w:di-kompetenzen:EU27_2020:S}. Das entspricht Platz {r:di-kompetenzen:DE} der {n:di-kompetenzen} EU-Staaten. Die EU strebt bis 2030 einen Anteil von 80 % an.
+
+    '
+- kapitel: Lernen im Erwachsenenalter
+  titel: Offliner nach Alter
+  grafik: di-offline-alter
+  text: '{w:di-offline-alter:IND_TOTAL:L} der 16- bis 74-Jährigen in Deutschland hatten {j:di-offline-alter:IND_TOTAL} noch nie das Internet genutzt. Bei den 65- bis 74-Jährigen waren es {w:di-offline-alter:Y65_74:L}, 2006 noch {w:di-offline-alter:Y65_74:2006}. Menschen ab 75 Jahren erfasst die Erhebung nicht mehr regelmäßig.
+
+    '
+- kapitel: Ausgaben
+  titel: Bildungsausgaben
+  grafik: bi-ausgaben
+  text: 'Bund, Länder und Gemeinden gaben {j:bi-ausgaben:DE} {w:bi-ausgaben:DE:L} für Bildung aus, im EU-Durchschnitt {w:bi-ausgaben:EU27_2020:L}. Höher lagen die Ausgaben unter den Vergleichsländern {ueber:bi-ausgaben:DE:in}.
+
+    '

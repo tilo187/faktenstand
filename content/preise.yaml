@@ -1,0 +1,389 @@
+slug: preise
+titel: Preise und Kaufkraft
+kurztitel: Preise
+grafiken:
+- id: pr-inflation-vergleich
+  titel: Inflationsrate im Ländervergleich
+  nicht_sagt: "Die Rate zeigt den Anstieg gegenüber dem Vorjahr, nicht das Preisniveau. Nach einem Jahr mit hoher Inflation bleiben die Preise auf dem höheren Stand, auch wenn die Rate wieder sinkt. Die Teuerung im eigenen Haushalt weicht vom Durchschnittskorb ab."
+  typ: facetten
+  messgroesse: Veränderung des HVPI gegenüber dem Vorjahr
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: prc_hicp_ainr
+    filter:
+      geo: '@vergleichsgruppe'
+      coicop18: TOTAL
+      unit: RCH_A_AVG
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  ereignisse: &id001
+  - 2009
+  - 2022
+  referenzlinien: &id002
+  - wert: 2
+    text: 'Inflationsziel der EZB: 2 %'
+  hinweise:
+  - Der HVPI ist der europäisch vergleichbare Verbraucherpreisindex. Der nationale Verbraucherpreisindex (VPI) von Destatis gewichtet etwas anders, vor allem selbstgenutztes Wohneigentum, und weicht deshalb leicht ab.
+  monatlich: pr-inflation-monat
+- id: pr-gueter
+  titel: Preisentwicklung nach Gütergruppen in Deutschland
+  typ: linien
+  messgroesse: Harmonisierter Verbraucherpreisindex nach Gütergruppen
+  einheit: Index 2015 = 100
+  rebase: 2015
+  dezimal: 1
+  quelle:
+    dataset: prc_hicp_ainr
+    filter:
+      geo: DE
+      coicop18:
+      - TOTAL
+      - NRG
+      - CP01
+      - CP041
+      - SERV
+      - IGD_NNRG
+      unit: INX_A_AVG
+  reihen:
+    dim: coicop18
+    labels:
+      TOTAL: Verbraucherpreise insgesamt
+      NRG: Energie (inkl. Kraftstoffe)
+      CP01: Nahrungsmittel und alkoholfreie Getränke
+      CP041: Mieten
+      SERV: Dienstleistungen
+      IGD_NNRG: Industriegüter ohne Energie
+  referenz: TOTAL
+  auswahl:
+  - NRG
+  - CP01
+  - CP041
+  ereignisse:
+  - 2022
+  nicht_sagt: Ein Index zeigt, wie stark Preise gestiegen sind, nicht wie viel Geld ein Haushalt dafür ausgibt. Wie stark eine Gütergruppe einen Haushalt trifft, hängt von ihrem Anteil am Budget ab.
+- id: en-preisindex
+  titel: Energiepreise seit Februar 2022
+  typ: linien
+  messgroesse: Verbraucherpreisindex Deutschland (HVPI) für Strom, Gas, Heizöl und Kraftstoffe, monatlich
+  einheit: Index Februar 2022 = 100
+  rebase: 2022-02
+  dezimal: 0
+  zeit: monat
+  quelle:
+    dataset: prc_hicp_minr
+    filter:
+      geo: DE
+      unit: I25
+      coicop18:
+      - CP0451
+      - CP0452
+      - CP0453
+      - CP0722
+      sinceTimePeriod: 2022-01
+  reihen:
+    dim: coicop18
+    labels:
+      CP0451: Strom
+      CP0452: Gas (Erdgas und Flüssiggas)
+      CP0453: Heizöl
+      CP0722: Kraftstoffe
+  hinweise:
+  - Preisindex für Verbraucher, nicht der Preis je Kilowattstunde. Der Index zeigt die Veränderung gegenüber Februar 2022, dem Monat vor dem russischen Angriff auf die Ukraine. Die Wahl des Stichtags ist redaktionell, andere Stichtage ergeben andere Verläufe.
+  - Eurostat hat die Gliederung der Verbraucherpreise im Februar 2026 auf ECOICOP ver. 2 umgestellt. Die Reihen wurden rückwirkend neu berechnet.
+  - Der Einbruch beim Gas im Dezember 2022 geht auf die Dezember-Soforthilfe zurück, mit der der Bund die Gas- und Wärmerechnung für diesen Monat übernahm. Im Januar 2023 fiel sie weg, der Gaspreisindex stieg um 46 % gegenüber Dezember (Destatis, Pressemitteilung Nr. 069 vom 22.02.2023). Die Preisbremsen ab 2023 dämpften den Anstieg nur teilweise.
+  nicht_sagt: Der Index misst die Preisveränderung, nicht die Belastung eines Haushalts. Verträge mit Preisbindung bilden Preissprünge verzögert ab.
+- id: en-strompreis
+  titel: Strompreis für Haushalte
+  typ: linien
+  messgroesse: Strompreis für Haushalte mit 2.500–5.000 kWh Jahresverbrauch, inklusive Steuern und Abgaben, Mittel der Halbjahre
+  einheit: ct/kWh
+  skala: 100
+  dezimal: 1
+  geld: {}
+  zeit: halbjahr_mittel
+  quelle:
+    dataset: nrg_pc_204
+    filter:
+      geo:
+      - DE
+      - EU27_2020
+      nrg_cons: KWH2500-4999
+      unit: KWH
+      tax: I_TAX
+      currency: EUR
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  hinweise:
+  - 'Jahreswert: Mittel aus erstem und zweitem Halbjahr. Jahre mit nur einem Halbjahr sind nicht dargestellt.'
+  rangliste: en-strompreis-eu
+  nicht_sagt: Der Preis gilt für einen Haushalt mit mittlerem Verbrauch und enthält Steuern, Abgaben und Netzentgelte. Einzelne Tarife, etwa für Neukunden, können deutlich abweichen.
+- id: en-gaspreis
+  titel: Gaspreis für Haushalte
+  nicht_sagt: "Der Preis je Kilowattstunde ist ein Durchschnitt für ein Verbrauchsband. Die Rechnung im Einzelfall hängt von Verbrauch, Tarif und Region ab."
+  typ: linien
+  messgroesse: Gaspreis für Haushalte mit 20–200 GJ Jahresverbrauch (etwa 5.500–55.000 kWh), inklusive Steuern und Abgaben, Mittel der Halbjahre
+  einheit: ct/kWh
+  skala: 100
+  dezimal: 1
+  geld: {}
+  zeit: halbjahr_mittel
+  quelle:
+    dataset: nrg_pc_202
+    filter:
+      geo:
+      - DE
+      - EU27_2020
+      nrg_cons: GJ20-199
+      unit: KWH
+      tax: I_TAX
+      currency: EUR
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  hinweise:
+  - 'Jahreswert: Mittel aus erstem und zweitem Halbjahr. Jahre mit nur einem Halbjahr sind nicht dargestellt.'
+  - Erfasst sind Preise für Haushaltskunden einschließlich Netzentgelten, Steuern und Abgaben. Tagesaktuelle Neukundenpreise von Vergleichsportalen sind eine andere Messgröße und können abweichen.
+  rangliste: en-gaspreis-eu
+- id: pr-nettoverdienst
+  titel: Nettoverdienst bei Durchschnittslohn im Ländervergleich
+  nicht_sagt: "Die Zahl gilt für eine alleinstehende Person ohne Kinder mit Durchschnittslohn. Für Familien oder andere Einkommen ergeben sich andere Werte, Leistungen wie Kindergeld fehlen."
+  typ: facetten
+  messgroesse: Jährlicher Nettoverdienst einer alleinstehenden Person ohne Kinder mit Durchschnittslohn
+  einheit: €
+  dezimal: 0
+  geld: {}
+  quelle:
+    dataset: earn_nt_net
+    filter:
+      geo: '@vergleichsgruppe'
+      estruct: NET
+      ecase: P1_NCH_AW100
+      currency: EUR
+  reihen:
+    dim: geo
+  start: 2005
+  hinweise:
+  - 'Modellrechnung von Eurostat und OECD: Bruttodurchschnittslohn abzüglich Lohnsteuer und Sozialbeiträge der Arbeitnehmer. Real: deflationiert mit dem HVPI des jeweiligen Landes.'
+  brueche:
+    DE: 2024
+  bruch_text: neue Datengrundlage
+  vorbehalt: Für Deutschland sinkt 2024 auch der zugrunde gelegte Bruttodurchschnittslohn, von 60.428 € auf 55.980 €. Destatis meldet für 2024 dagegen einen Anstieg der Nominallöhne um 5,3 %. Der Rückgang in der Grafik geht auf die Datengrundlage zurück, die Werte vor und nach 2024 sind nicht vergleichbar.
+- id: pr-nettoverdienst-kks
+  titel: Nettoverdienst nach Kaufkraft in der EU
+  nicht_sagt: "Kaufkraftstandards gleichen das durchschnittliche Preisniveau eines Landes aus, nicht regionale Unterschiede wie hohe Mieten in Großstädten. Der Modellfall ist derselbe wie zuvor: alleinstehend, ohne Kinder."
+  typ: balken
+  messgroesse: Jährlicher Nettoverdienst einer alleinstehenden Person ohne Kinder mit Durchschnittslohn, in Kaufkraftstandards (KKS)
+  einheit: KKS
+  dezimal: 0
+  quelle:
+    dataset: earn_nt_net
+    filter:
+      geo: '@eu27'
+      estruct: NET
+      ecase: P1_NCH_AW100
+      currency: PPS
+  reihen:
+    dim: geo
+  hinweise:
+  - Kaufkraftstandards sind eine künstliche Währung, die Preisunterschiede zwischen den Ländern ausgleicht. Ein KKS kauft in jedem Land dieselbe Menge an Gütern.
+- id: pr-preisniveau
+  titel: Preisniveau in der EU
+  typ: balken
+  messgroesse: Preisniveauindex für den privaten Konsum, EU-27 = 100
+  einheit: EU-27 = 100
+  dezimal: 1
+  quelle:
+    dataset: prc_ppp_ind_1
+    filter:
+      geo: '@eu27+EU27_2020'
+      indic_ppp: PLI_EU27_2020
+      ppp_cat18: A01
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  referenzlinien:
+  - wert: 100
+    text: EU-27
+  nicht_sagt: Ein hohes Preisniveau ist für sich genommen kein Nachteil, wenn die Einkommen entsprechend höher sind. Deshalb steht daneben der Nettoverdienst in Kaufkraftstandards.
+- id: en-strompreis-eu
+  titel: Strompreis für Haushalte in der EU
+  typ: balken
+  messgroesse: Strompreis für Haushalte mit 2.500–5.000 kWh Jahresverbrauch, inklusive Steuern und Abgaben
+  einheit: ct/kWh
+  skala: 100
+  dezimal: 1
+  zeit: halbjahr_letztes
+  quelle:
+    dataset: nrg_pc_204
+    filter:
+      geo: '@eu27+EU27_2020'
+      nrg_cons: KWH2500-4999
+      unit: KWH
+      tax: I_TAX
+      currency: EUR
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Nominale Euro-Preise ohne Kaufkraftbereinigung. Der Anteil von Steuern, Abgaben und Netzentgelten unterscheidet sich zwischen den Ländern stark.
+- id: en-gaspreis-eu
+  titel: Gaspreis für Haushalte in der EU
+  typ: balken
+  messgroesse: Gaspreis für Haushalte mit 20–200 GJ Jahresverbrauch, inklusive Steuern und Abgaben
+  einheit: ct/kWh
+  skala: 100
+  dezimal: 1
+  zeit: halbjahr_letztes
+  quelle:
+    dataset: nrg_pc_202
+    filter:
+      geo: '@eu27+EU27_2020'
+      nrg_cons: GJ20-199
+      unit: KWH
+      tax: I_TAX
+      currency: EUR
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Nominale Euro-Preise ohne Kaufkraftbereinigung. In manchen Ländern ist Erdgas kaum verbreitet, dort sagt der Preis wenig über die Heizkosten aus.
+- id: pr-inflation
+  nicht_sagt: "Der HVPI ist das EU-weit einheitliche Maß. Selbst genutztes Wohneigentum fehlt darin, der nationale Verbraucherpreisindex (VPI) des Statistischen Bundesamts enthält es und kommt deshalb auf leicht andere Raten. Die persönliche Teuerung hängt vom eigenen Einkauf ab."
+  titel: Inflationsrate Deutschland und EU
+  typ: linien
+  messgroesse: Veränderung des Harmonisierten Verbraucherpreisindex (HVPI) gegenüber dem Vorjahr
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: prc_hicp_ainr
+    filter:
+      geo:
+      - DE
+      - EU27_2020
+      coicop18: TOTAL
+      unit: RCH_A_AVG
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  ereignisse: *id001
+  referenzlinien: *id002
+  hinweise:
+  - Der HVPI ist der europäisch vergleichbare Verbraucherpreisindex. Der nationale Verbraucherpreisindex (VPI) von Destatis gewichtet etwas anders, vor allem selbstgenutztes Wohneigentum, und weicht deshalb leicht ab.
+- id: pr-inflation-monat
+  nicht_sagt: "Die Rate zeigt den Anstieg gegenüber dem Vorjahresmonat, nicht das Preisniveau. Nach einer Phase hoher Inflation bleiben die Preise auf dem höheren Stand, auch wenn die Rate wieder sinkt. Einzelne Monate verzerren Sondereffekte wie das 9-Euro-Ticket 2022."
+  titel: Inflationsrate monatlich
+  typ: linien
+  messgroesse: Veränderung der Verbraucherpreise (HVPI) gegenüber dem Vorjahresmonat
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  zeit: monat
+  quelle:
+    dataset: prc_hicp_minr
+    filter:
+      geo: '@vergleichsgruppe'
+      coicop18: TOTAL
+      unit: RCH_A
+      sinceTimePeriod: 2015-01
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  referenzlinien:
+  - wert: 2
+    text: 'Inflationsziel der EZB: 2 %'
+kurz: Inflation, Preise nach Gütergruppen, Strom- und Gaspreise, Nettoverdienste und Preisniveau im europäischen Vergleich.
+einleitung: Im {j:pr-inflation-monat:DE} lagen die Verbraucherpreise in Deutschland um {w:pr-inflation-monat:DE:L} über dem Vorjahresmonat. Im Jahresdurchschnitt {j:pr-inflation:DE} stiegen sie um {w:pr-inflation:DE:L}, nach {w:pr-inflation:DE:2022} im Jahr 2022. Seit 2015 haben sich Nahrungsmittel um {dabs:pr-gueter:CP01:2015:L} verteuert, Mieten um {dabs:pr-gueter:CP041:2015:L}. Das Preisniveau liegt {wenn:pr-preisniveau:DE:EU27_2020:S:über|unter} dem EU-Durchschnitt, die Nettoverdienste ebenfalls. Beim Strompreis für Haushalte lag Deutschland im {j:en-strompreis-eu:DE:S} auf Platz {r:en-strompreis-eu:DE} der 27 EU-Staaten.
+kacheln:
+- label: Inflationsrate
+  wert: '{w:pr-inflation-monat:DE:L}'
+  zusatz: '{j:pr-inflation-monat:DE}, Vorjahresmonat: {w:pr-inflation-monat:DE:L-12}'
+- label: Preise seit 2015
+  wert: '{d:pr-gueter:TOTAL:2015:L}'
+  zusatz: Verbraucherpreise insgesamt
+- label: Preisniveau privater Konsum
+  kurz: Preisniveau Konsum
+  wert: '{z:pr-preisniveau:DE:S}'
+  einheit: EU-27 = 100
+  zusatz: EU-27 = 100, {j:pr-preisniveau:DE:S}
+- label: Strompreis Haushalte
+  wert: '{w:en-strompreis:DE:L}'
+  zusatz: '{j:en-strompreis:DE}, EU-27: {w:en-strompreis:EU27_2020:L}'
+abschnitte:
+- kapitel: Inflation
+  titel: Inflationsrate
+  grafik: pr-inflation-vergleich
+  text: '{j:pr-inflation:DE} lagen die Verbraucherpreise in Deutschland {w:pr-inflation:DE:L} über dem Vorjahr, im EU-Durchschnitt {w:pr-inflation:EU27_2020:L}. Den höchsten Wert seit Beginn der Reihe erreichte die Inflation {j:pr-inflation:DE:max} mit {w:pr-inflation:DE:max}, getrieben von den Energiepreisen nach dem russischen Angriff auf die Ukraine.
+
+
+    Die Europäische Zentralbank strebt mittelfristig eine Inflationsrate von 2 % an. Diesen Wert zeigt die gestrichelte Linie.
+
+
+    Unter den Vergleichsländern war die Inflation {j:pr-inflation-vergleich:DE} {top:pr-inflation-vergleich:2:in} am höchsten, {bottom:pr-inflation-vergleich:1:in} am niedrigsten. Deutschland lag mit {w:pr-inflation-vergleich:DE:L} {wenn:pr-inflation-vergleich:DE:EU27_2020:L:über|unter} dem EU-Durchschnitt.
+
+
+    Aktuell: Im {j:pr-inflation-monat:DE} lag die Inflationsrate in Deutschland bei {w:pr-inflation-monat:DE:L}, ein Jahr zuvor bei {w:pr-inflation-monat:DE:L-12}. Die Ansicht „Monate“ zeigt die letzten fünf Jahre.'
+- kapitel: Inflation
+  titel: Preise nach Gütergruppen
+  grafik: pr-gueter
+  text: 'Seit 2015 sind die Verbraucherpreise in Deutschland insgesamt um {dabs:pr-gueter:TOTAL:2015:L} gestiegen. Deutlich stärker verteuerten sich Energie ({d:pr-gueter:NRG:2015:L}) und Nahrungsmittel ({d:pr-gueter:CP01:2015:L}). Die Mieten stiegen mit {d:pr-gueter:CP041:2015:L} {wenn:pr-gueter:CP041:TOTAL:L:schneller|langsamer} als die Preise insgesamt.
+
+
+    Energie war {j:pr-gueter:NRG:max} am teuersten und ist seitdem um {dabs:pr-gueter:NRG:max:L} billiger geworden. Mit einem Klick auf eine graue Linie lassen sich weitere Gütergruppen hervorheben.
+
+    '
+- kapitel: Energiepreise
+  titel: Energiepreise seit dem Kriegsbeginn in der Ukraine
+  grafik: en-preisindex
+  text: 'Seit Februar 2022 haben sich die Energiepreise unterschiedlich entwickelt. Im {j:en-preisindex:CP0451} stand der Index für Strom bei {z:en-preisindex:CP0451:L}, für Gas bei {z:en-preisindex:CP0452:L}, für Heizöl bei {z:en-preisindex:CP0453:L} und für Kraftstoffe bei {z:en-preisindex:CP0722:L} (Februar 2022 = 100).
+
+    '
+- kapitel: Energiepreise
+  titel: Strompreise für Haushalte
+  grafik: en-strompreis
+  reiter: Strom
+  varianten: [en-gaspreis]
+  toc: Strom- und Gaspreise für Haushalte
+  text: 'Ein Haushalt mit mittlerem Verbrauch zahlte {j:en-strompreis:DE} in Deutschland im Schnitt {z:en-strompreis:DE:L} Cent je Kilowattstunde einschließlich Steuern und Abgaben, im EU-Durchschnitt {w:en-strompreis:EU27_2020:L}. Real, in Preisen von {preisjahr}, lag der Preis {j:en-strompreis:DE:max} am höchsten, mit {w:en-strompreis:DE:max}.
+
+
+    Im {j:en-strompreis-eu:DE:S} lag Deutschland mit {z:en-strompreis-eu:DE:S} Cent je Kilowattstunde auf Platz {r:en-strompreis-eu:DE} der 27 EU-Staaten. Am meisten zahlten Haushalte {top:en-strompreis-eu:1:in}, am wenigsten {bottom:en-strompreis-eu:1:in}.
+
+
+    Die Ansicht „Rangliste“ zeigt alle EU-Staaten.'
+- kapitel: Energiepreise
+  titel: Gaspreise für Haushalte
+  grafik: en-gaspreis
+  reiter: Gas
+  text: 'Ein Haushalt mit mittlerem Verbrauch zahlte {j:en-gaspreis:DE} in Deutschland im Schnitt {z:en-gaspreis:DE:L} Cent je Kilowattstunde Erdgas einschließlich Steuern und Abgaben, im EU-Durchschnitt {w:en-gaspreis:EU27_2020:L}. Real, in Preisen von {preisjahr}, lag der Preis {j:en-gaspreis:DE:max} am höchsten, mit {w:en-gaspreis:DE:max}.
+
+
+    Im {j:en-gaspreis-eu:DE:S} lag Deutschland mit {z:en-gaspreis-eu:DE:S} Cent je Kilowattstunde auf Platz {r:en-gaspreis-eu:DE} der {n:en-gaspreis-eu} EU-Staaten mit Daten. Am meisten zahlten Haushalte {top:en-gaspreis-eu:1:in}, am wenigsten {bottom:en-gaspreis-eu:1:in}.
+
+
+    Die Ansicht „Rangliste“ zeigt alle EU-Staaten.'
+- kapitel: Kaufkraft
+  titel: Nettoverdienst
+  grafik: pr-nettoverdienst
+  text: 'Eine alleinstehende Person ohne Kinder mit Durchschnittslohn hatte {j:pr-nettoverdienst:DE} in Deutschland netto {w:pr-nettoverdienst:DE:L} im Jahr, real in Preisen von {preisjahr}. Unter den Vergleichsländern lag der Nettoverdienst {ueber:pr-nettoverdienst:DE:in} höher.
+
+
+    Den Rückgang 2024 für Deutschland bitte mit Vorsicht lesen: Er passt nicht zur Entwicklung der Bruttolöhne und beruht vermutlich auf einer geänderten Datengrundlage bei Eurostat.
+
+    '
+- kapitel: Kaufkraft
+  titel: Nettoverdienst nach Kaufkraft
+  grafik: pr-nettoverdienst-kks
+  text: 'Rechnet man die Preisunterschiede heraus, liegt Deutschland beim Nettoverdienst eines Durchschnittsverdieners {j:pr-nettoverdienst-kks:DE:S} auf Platz {r:pr-nettoverdienst-kks:DE} der {n:pr-nettoverdienst-kks} EU-Staaten. Vorne liegen {top:pr-nettoverdienst-kks:3:ohne:nom}.
+
+    '
+- kapitel: Kaufkraft
+  titel: Preisniveau
+  grafik: pr-preisniveau
+  text: 'Für denselben Warenkorb des privaten Konsums zahlte man {j:pr-preisniveau:DE:S} in Deutschland {z:pr-preisniveau:DE:S} Euro, wo man im EU-Durchschnitt 100 Euro zahlte. Am teuersten war es {top:pr-preisniveau:1:ohne:in}, am günstigsten {bottom:pr-preisniveau:1:ohne:in}. 1995 lag das deutsche Preisniveau noch bei {z:pr-preisniveau:DE:1995}.
+
+    '

@@ -1,0 +1,292 @@
+slug: zinsen
+titel: Zinsen und Finanzierung
+kurztitel: Zinsen
+grafiken:
+- id: zi-leitzins
+  titel: Leitzins der EZB und Geldmarktzinsen
+  typ: linien
+  messgroesse: Leitzinsen der EZB (Monatsende) und Euribor (Monatsdurchschnitt)
+  einheit: '%'
+  dezimal: 2
+  veraenderung: pp
+  zeit: monat
+  quelle:
+  - csv: bbk_leitzins.csv
+    name: Deutsche Bundesbank, EZB
+    titel: Hauptrefinanzierungssatz (Bundesbank SU0202), Einlagensatz (EZB, FM.D.U2.EUR.4F.KR.DFR.LEV, Wert am Monatsende)
+    tabelle: BBIN1.M.D0.ECB.ECBMIN.EUR.ME
+    url: https://www.bundesbank.de/de/statistiken/geld-und-kapitalmaerkte/zinssaetze-und-renditen
+    stand: Oktober 2026
+  - dataset: irt_st_m
+    filter:
+      geo: EA
+      int_rt: IRT_M3
+      sinceTimePeriod: 1999-01
+    als: M3
+  - dataset: irt_st_m
+    filter:
+      geo: EA
+      int_rt: IRT_M12
+      sinceTimePeriod: 1999-01
+    als: M12
+  reihen:
+    dim: reihe
+    labels:
+      DFR: EZB-Einlagensatz
+      MRO: EZB-Hauptrefinanzierungssatz
+      M3: Euribor 3 Monate
+      M12: Euribor 12 Monate
+  hinweise:
+  - Seit 2024 steuert die EZB vor allem über den Einlagensatz. Er liegt 0,15 Prozentpunkte unter dem Hauptrefinanzierungssatz.
+  nicht_sagt: Banken geben Leitzinsänderungen unterschiedlich schnell weiter. Kreditzinsen folgen meist rasch, Sparzinsen oft erst Monate später.
+  auswahl:
+  - DFR
+  - MRO
+  - M3
+- id: zi-rendite
+  titel: Rendite zehnjähriger Staatsanleihen
+  typ: linien
+  messgroesse: Rendite langfristiger Staatsanleihen (Restlaufzeit rund zehn Jahre), Konvergenzkriterium der Währungsunion, Monatsdurchschnitt
+  einheit: '%'
+  dezimal: 2
+  veraenderung: pp
+  zeit: monat
+  quelle:
+    dataset: irt_lt_mcby_m
+    filter:
+      geo:
+      - DE
+      - FR
+      - IT
+      - ES
+      - NL
+      - AT
+      - BE
+      - EA
+      sinceTimePeriod: 2000-01
+  reihen:
+    dim: geo
+    labels:
+      DE: Deutschland
+      FR: Frankreich
+      IT: Italien
+      ES: Spanien
+      NL: Niederlande
+      AT: Österreich
+      BE: Belgien
+      EA: Euroraum
+  referenz: EA
+  auswahl:
+  - DE
+  - FR
+  - IT
+  nicht_sagt: Die Rendite zeigt, was neue Schulden kosten. Die Zinslast des Staates hängt an den Zinsen der alten Anleihen und steigt erst nach und nach.
+- id: zi-pfandbrief
+  titel: Pfandbriefe und Bundeswertpapiere, 5 und 10 Jahre
+  typ: linien
+  messgroesse: Zinsen für Pfandbriefe und börsennotierte Bundeswertpapiere mit 5 und 10 Jahren Restlaufzeit, Zinsstrukturkurve (Svensson-Methode), Monatswerte
+  einheit: '%'
+  dezimal: 2
+  veraenderung: pp
+  zeit: monat
+  quelle:
+    csv: bbk_zinsstruktur.csv
+    name: Deutsche Bundesbank
+    titel: Zinsstruktur am Rentenmarkt, Hypothekenpfandbriefe und Öffentliche Pfandbriefe sowie börsennotierte Bundeswertpapiere, 5 und 10 Jahre Restlaufzeit
+    tabelle: BBSIS.M.I.ZST.ZI.EUR
+    url: https://www.bundesbank.de/de/statistiken/geld-und-kapitalmaerkte/zinssaetze-und-renditen/taegliche-zinsstruktur-fuer-pfandbriefe-650734
+    stand: November 2026
+  reihen:
+    dim: reihe
+    labels:
+      PF10: Pfandbriefe, 10 Jahre
+      PF5: Pfandbriefe, 5 Jahre
+      BU10: Bundeswertpapiere, 10 Jahre
+      BU5: Bundeswertpapiere, 5 Jahre
+  hinweise:
+  - Die Bundesbank schätzt die Zinsen für genau 5 und 10 Jahre Restlaufzeit aus den Kursen börsennotierter Papiere (Svensson-Methode). Pfandbriefe umfassen Hypotheken- und Öffentliche Pfandbriefe.
+  nicht_sagt: Der Pfandbriefzins zeigt, was sich eine Bank am Kapitalmarkt leiht. Der Kreditzins liegt darüber, je nach Marge, Bonität, Beleihung und Objekt. Viele Banken kalkulieren auch mit dem Swapsatz der Laufzeit.
+- id: zi-bauzins
+  titel: Zinsen für Baufinanzierungen
+  typ: linien
+  messgroesse: Effektivzinssätze der Banken in Deutschland für neue Wohnungsbaukredite an private Haushalte, nach anfänglicher Zinsbindung
+  einheit: '%'
+  dezimal: 2
+  veraenderung: pp
+  zeit: monat
+  quelle:
+    csv: bbk_bauzinsen.csv
+    name: Deutsche Bundesbank
+    titel: MFI-Zinsstatistik, Neugeschäft, Wohnungsbaukredite an private Haushalte (SUD131, SUD116 bis SUD119)
+    tabelle: BBIM1.M.DE.B.A2C
+    url: https://www.bundesbank.de/de/statistiken/geld-und-kapitalmaerkte/zinssaetze-und-renditen/wohnungsbaukredite-an-private-haushalte-neugeschaeft--615036
+    stand: September 2026
+  reihen:
+    dim: reihe
+    labels:
+      GESAMT: Insgesamt (effektiver Jahreszins inkl. Kosten)
+      F: Variabel oder bis 1 Jahr
+      I: Über 1 bis 5 Jahre
+      O: Über 5 bis 10 Jahre
+      P: Über 10 Jahre
+  auswahl:
+  - GESAMT
+  - O
+  - P
+  nicht_sagt: Durchschnitt über alle neuen Kredite. Der Zins im Einzelfall hängt von Beleihung, Bonität und Laufzeit ab.
+- id: zi-baukredite
+  titel: Neue Kredite für den Wohnungsbau
+  typ: linien
+  messgroesse: Neugeschäftsvolumen der Banken in Deutschland, Wohnungsbaukredite an private Haushalte je Monat
+  einheit: Mrd. €
+  skala: 0.001
+  dezimal: 1
+  zeit: monat
+  achse_null: true
+  quelle:
+    csv: bbk_baukredite.csv
+    name: Deutsche Bundesbank
+    titel: MFI-Zinsstatistik, Neugeschäftsvolumen Wohnungsbaukredite an private Haushalte (SUD231)
+    tabelle: BBIM1.M.DE.B.A2C.A.B.A.2250.EUR.N
+    url: https://www.bundesbank.de/de/statistiken/geld-und-kapitalmaerkte/zinssaetze-und-renditen/zinssaetze-und-volumina-fuer-wohnungsbaukredite-615036
+    stand: September 2026
+  reihen:
+    dim: reihe
+    labels:
+      VOL: Neue Wohnungsbaukredite
+  nicht_sagt: Enthalten sind auch Anschlussfinanzierungen und neu verhandelte Kredite. Die Zahl ist deshalb kein reines Maß für neue Käufe oder Neubauten.
+- id: zi-sparzinsen
+  titel: Zinsen für Spareinlagen und Inflation
+  typ: linien
+  messgroesse: Zinssätze der Banken in Deutschland für Einlagen privater Haushalte (Neugeschäft) und Inflationsrate (HVPI, Veränderung zum Vorjahresmonat)
+  einheit: '%'
+  dezimal: 2
+  veraenderung: pp
+  zeit: monat
+  quelle:
+  - name: EZB
+    tabelle: MIR
+    url: https://data.ecb.europa.eu/data/datasets/MIR
+    stand: September 2026
+    csv: zi_sparzinsen.csv
+    titel: Zinsstatistik der Banken (MFI), Einlagen privater Haushalte, Deutschland
+  - dataset: prc_hicp_minr
+    filter:
+      geo: DE
+      coicop18: TOTAL
+      unit: RCH_A
+      sinceTimePeriod: 2003-01
+    als: INFL
+  reihen:
+    dim: reihe
+    labels:
+      TAG: Täglich fällige Einlagen (z. B. Tagesgeld, Girokonto)
+      FEST1: Festgeld bis 1 Jahr
+      FEST2: Festgeld über 2 Jahre
+      SPAR: Spareinlagen, 3 Monate Kündigungsfrist
+      INFL: Inflationsrate
+  referenz: INFL
+  auswahl:
+  - TAG
+  - FEST1
+  - FEST2
+  hinweise:
+  - Durchschnitt über alle Banken und Konten. Einzelne Angebote, etwa für Neukunden, liegen deutlich höher. Täglich fällige Einlagen umfassen auch Girokonten ohne Verzinsung.
+  nicht_sagt: Liegt die Inflation über dem Zins, verliert Erspartes an Kaufkraft, auch wenn der Kontostand wächst.
+- id: zi-unternehmen
+  titel: Kreditzinsen für Unternehmen
+  typ: linien
+  messgroesse: Zinssätze der Banken für neue Kredite an nichtfinanzielle Unternehmen (Neugeschäft)
+  einheit: '%'
+  dezimal: 2
+  veraenderung: pp
+  zeit: monat
+  quelle:
+    name: EZB
+    tabelle: MIR
+    url: https://data.ecb.europa.eu/data/datasets/MIR
+    stand: September 2026
+    csv: zi_unternehmen.csv
+    titel: Zinsstatistik der Banken (MFI), Kredite an nichtfinanzielle Unternehmen
+  reihen:
+    dim: reihe
+    labels:
+      DE: Deutschland, alle neuen Kredite (Gesamtkosten)
+      EA: Euroraum, alle neuen Kredite (Gesamtkosten)
+      VAR: Deutschland, variabel oder bis 1 Jahr Zinsbindung
+      LANG: Deutschland, über 5 Jahre Zinsbindung
+  referenz: EA
+  auswahl:
+  - DE
+  - VAR
+  - LANG
+  hinweise:
+  - 'Gesamtkosten der Kreditaufnahme: gewichteter Durchschnitt über kurz- und langfristige Kredite (Indikator der EZB).'
+  nicht_sagt: Die Zahlen zeigen, zu welchen Zinsen Kredite vergeben wurden, nicht, wie viele Unternehmen keinen Kredit bekommen haben.
+kurz: Leitzins der EZB, Euribor, Rendite von Staatsanleihen, Pfandbriefzinsen, Bauzinsen, neue Wohnungsbaukredite, Sparzinsen und Kreditzinsen für Unternehmen.
+einleitung: Die EZB hat ihre Leitzinsen 2026 zweimal angehoben. Der Einlagensatz lag im {j:zi-leitzins:DFR} bei {w:zi-leitzins:DFR:L}, der Dreimonats-Euribor bei {w:zi-leitzins:M3:L}. Zehnjährige Bundesanleihen rentierten mit {w:zi-rendite:DE:L}. Baufinanzierungen mit mehr als zehn Jahren Zinsbindung kosteten im {j:zi-bauzins:P} effektiv {w:zi-bauzins:P:L}.
+kacheln:
+- label: EZB-Einlagensatz
+  wert: '{w:zi-leitzins:DFR:L}'
+  zusatz: '{j:zi-leitzins:DFR}, Hauptrefinanzierungssatz {w:zi-leitzins:MRO:L}'
+- label: Euribor 3 Monate
+  wert: '{w:zi-leitzins:M3:L}'
+  zusatz: '{j:zi-leitzins:M3}'
+- label: Rendite Bundesanleihen 10 Jahre
+  kurz: Bundesanleihe 10 Jahre
+  wert: '{w:zi-rendite:DE:L}'
+  zusatz: '{j:zi-rendite:DE}, Euroraum: {w:zi-rendite:EA:L}'
+- label: Bauzins über 10 Jahre
+  wert: '{w:zi-bauzins:P:L}'
+  zusatz: '{j:zi-bauzins:P}'
+abschnitte:
+- kapitel: Zinssätze
+  titel: Leitzins und Euribor
+  grafik: zi-leitzins
+  reiter: Leitzins und Euribor
+  varianten: [zi-rendite, zi-pfandbrief, zi-bauzins, zi-sparzinsen, zi-unternehmen]
+  toc: Zinssätze im Überblick
+  text: 'Der Einlagensatz der EZB, über den sie heute vor allem steuert, lag im {j:zi-leitzins:DFR} bei {w:zi-leitzins:DFR:L}, ein Jahr zuvor bei {w:zi-leitzins:DFR:L-12}. Die EZB hob ihre Leitzinsen im Juni und im September 2026 um jeweils 0,25 Prozentpunkte an und ließ sie am 29. Oktober 2026 unverändert. Der Dreimonats-Euribor, an dem sich variable Kredite orientieren, lag im {j:zi-leitzins:M3} bei {w:zi-leitzins:M3:L}.
+
+    '
+- kapitel: Staatsanleihen
+  titel: Rendite von Staatsanleihen
+  grafik: zi-rendite
+  reiter: Staatsanleihen
+  text: 'Zehnjährige Bundesanleihen rentierten im {j:zi-rendite:DE} mit {w:zi-rendite:DE:L}, ein Jahr zuvor mit {w:zi-rendite:DE:L-12}. Im Durchschnitt des Euroraums waren es {w:zi-rendite:EA:L}. Die Rendite der Bundesanleihen gilt als Richtwert für langfristige Zinsen in Deutschland, auch für Baufinanzierungen mit langer Zinsbindung.
+
+    '
+- kapitel: Refinanzierung
+  titel: Pfandbriefe und Bundeswertpapiere
+  grafik: zi-pfandbrief
+  reiter: Pfandbriefe
+  text: 'Hypothekenbanken refinanzieren Immobilienkredite zu einem großen Teil über Pfandbriefe. Für Darlehen mit fester Zinsbindung ist der Pfandbriefzins der passenden Laufzeit die Basis, die Bank schlägt ihre Marge auf. Im {j:zi-pfandbrief:PF10} lag er für zehn Jahre bei {w:zi-pfandbrief:PF10:L}, für fünf Jahre bei {w:zi-pfandbrief:PF5:L}. Bundeswertpapiere mit zehn Jahren Laufzeit standen bei {w:zi-pfandbrief:BU10:L}. Der Abstand ist der Aufschlag, den Anleger von Banken gegenüber dem Bund verlangen.
+
+    '
+- kapitel: Baufinanzierung
+  titel: Bauzinsen
+  grafik: zi-bauzins
+  reiter: Bauzinsen
+  text: 'Neue Wohnungsbaukredite kosteten im {j:zi-bauzins:GESAMT} im Durchschnitt effektiv {w:zi-bauzins:GESAMT:L} einschließlich Kosten, ein Jahr zuvor {w:zi-bauzins:GESAMT:L-12}. Den Tiefststand erreichten die Zinsen im {j:zi-bauzins:GESAMT:min} mit {w:zi-bauzins:GESAMT:min}.
+
+    '
+- kapitel: Baufinanzierung
+  titel: Neue Kredite
+  grafik: zi-baukredite
+  text: 'Im {j:zi-baukredite:VOL} vergaben die Banken neue Wohnungsbaukredite über {w:zi-baukredite:VOL:L} an private Haushalte, im Vorjahresmonat {w:zi-baukredite:VOL:L-12}.
+
+    '
+- kapitel: Sparen
+  titel: Sparzinsen und Inflation
+  grafik: zi-sparzinsen
+  reiter: Sparzinsen
+  text: 'Für täglich fällige Einlagen zahlten die Banken privaten Haushalten im {j:zi-sparzinsen:TAG} im Durchschnitt {w:zi-sparzinsen:TAG:L}, für Festgeld bis ein Jahr {w:zi-sparzinsen:FEST1:L}. Die Inflationsrate lag im {j:zi-sparzinsen:INFL} bei {w:zi-sparzinsen:INFL:L}. Die gestrichelte Linie zeigt sie zum Vergleich.
+
+    '
+- kapitel: Unternehmen
+  titel: Kreditzinsen für Unternehmen
+  grafik: zi-unternehmen
+  reiter: Unternehmenskredite
+  text: 'Neue Kredite kosteten Unternehmen in Deutschland im {j:zi-unternehmen:DE} insgesamt {w:zi-unternehmen:DE:L}, im Euroraum {w:zi-unternehmen:EA:L}. Ein Jahr zuvor waren es in Deutschland {w:zi-unternehmen:DE:L-12}.
+
+    '

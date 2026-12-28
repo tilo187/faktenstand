@@ -1,0 +1,589 @@
+slug: wohnen
+titel: Wohnen
+kurztitel: Wohnen
+grafiken:
+- id: wohn-hauspreise-vergleich
+  titel: Hauspreisindex im Ländervergleich
+  typ: facetten
+  messgroesse: Preise für Wohnimmobilien
+  einheit: Index 2015 = 100
+  dezimal: 1
+  geld:
+    basisjahr: 2015
+  quelle:
+    dataset: prc_hpi_a
+    filter:
+      geo: '@vergleichsgruppe'
+      purchase: TOTAL
+      unit: I15_A_AVG
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  hinweise:
+  - 'Real: Hauspreisindex geteilt durch den Verbraucherpreisindex (HVPI) des jeweiligen Gebiets, beide auf 2015 = 100 bezogen.'
+  nicht_sagt: Der Index misst die Preisentwicklung, nicht das Preisniveau. Ein Index von 150 in zwei Ländern heißt nicht, dass Wohnungen dort gleich viel kosten.
+  monatlich: wohn-hauspreise-quartal
+- id: wohn-mieten
+  titel: Mieten und Verbraucherpreise in Deutschland
+  typ: linien
+  messgroesse: Harmonisierter Verbraucherpreisindex, Teilindex tatsächliche Mietzahlungen und Gesamtindex
+  einheit: Index 2015 = 100
+  rebase: 2015
+  dezimal: 1
+  quelle:
+    dataset: prc_hicp_ainr
+    filter:
+      geo: DE
+      coicop18:
+      - CP041
+      - TOTAL
+      unit: INX_A_AVG
+  reihen:
+    dim: coicop18
+    labels:
+      CP041: Mieten (tatsächliche Mietzahlungen)
+      TOTAL: Verbraucherpreise insgesamt
+  nicht_sagt: Der Mietindex erfasst Bestandsmieten aller Haushalte, nicht Angebotsmieten bei Neuvermietung. Diese steigen in Großstädten deutlich schneller.
+- id: wohn-eigentumsquote-zeit
+  titel: Wohneigentumsquote
+  typ: facetten
+  messgroesse: Anteil der Bevölkerung im eigenen Wohneigentum
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    dataset: ilc_lvho02
+    filter:
+      geo: '@vergleichsgruppe'
+      tenure: OWN
+      hhcomp: TOTAL
+      rskpovth: TOTAL
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  rangliste: wohn-eigentumsquote
+  nicht_sagt: Die Quote sagt wenig über Wohlstand. In Deutschland ist Mieten durch einen großen, regulierten Mietmarkt verbreitet, in Ost- und Südeuropa wurden nach 1990 viele Wohnungen an die Bewohner verkauft.
+- id: wohn-kostenbelastung
+  vorbehalt: "Datenbruch 2020: Deutschland hat die Erhebung (EU-SILC) in den Mikrozensus eingegliedert. Werte vor und nach 2020 sind nur eingeschränkt vergleichbar."
+  titel: Überbelastung durch Wohnkosten
+  nicht_sagt: "Die Quote zählt Menschen, deren Wohnkosten über 40 % des Einkommens liegen. Wie viel nach den Wohnkosten bleibt, sagt sie nicht. Bei hohem Einkommen kann das auch bei 40 % viel sein."
+  typ: facetten
+  messgroesse: Anteil der Bevölkerung in Haushalten, die mehr als 40 % ihres verfügbaren Einkommens für Wohnen ausgeben
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    dataset: ilc_lvho07a
+    filter:
+      geo: '@vergleichsgruppe'
+      rskpovth: TOTAL
+      age: TOTAL
+      sex: T
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  hinweise:
+  - Deutschland hat die Erhebung (EU-SILC) 2020 umgestellt; Werte ab 2020 sind mit früheren Jahren nur eingeschränkt vergleichbar.
+  brueche:
+    DE: 2020
+- id: wohn-kostenbelastung-armut
+  vorbehalt: "Datenbruch 2020: Deutschland hat die Erhebung (EU-SILC) in den Mikrozensus eingegliedert. Werte vor und nach 2020 sind nur eingeschränkt vergleichbar."
+  titel: Wohnkostenbelastung nach Armutsgefährdung in Deutschland
+  nicht_sagt: "Die Linien zeigen Anteile je Gruppe, nicht die Zahl der Betroffenen. Die Gruppen sind unterschiedlich groß."
+  typ: linien
+  messgroesse: Anteil der Bevölkerung mit Wohnkosten über 40 % des verfügbaren Einkommens
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    dataset: ilc_lvho07a
+    filter:
+      geo: DE
+      rskpovth:
+      - TOTAL
+      - B_60
+      - A_60
+      age: TOTAL
+      sex: T
+      unit: PC
+  reihen:
+    dim: rskpovth
+    labels:
+      TOTAL: Bevölkerung insgesamt
+      B_60: Armutsgefährdete
+      A_60: Nicht armutsgefährdete
+  referenz: TOTAL
+  brueche:
+    TOTAL: 2020
+    B_60: 2020
+    A_60: 2020
+  hinweise:
+  - 'Armutsgefährdet: Einkommen unter 60 % des mittleren bedarfsgewichteten Einkommens (Median).'
+  - Erhebungsumstellung in Deutschland 2020.
+- id: wohn-ueberbelegung
+  titel: Überbelegung von Wohnungen in der EU
+  nicht_sagt: "Die EU-Definition zählt Räume, nicht Fläche. Eine große Wohnung mit wenigen Räumen kann als überbelegt gelten, eine kleine mit vielen Räumen nicht."
+  typ: balken
+  messgroesse: Anteil der Bevölkerung in überbelegten Wohnungen nach EU-Definition
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    dataset: ilc_lvho05a
+    filter:
+      geo: '@eu27+EU27_2020'
+      rskpovth: TOTAL
+      age: TOTAL
+      sex: T
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  hinweise:
+  - Überbelegt ist eine Wohnung, wenn sie weniger Räume hat als nach EU-Definition nötig (ein Raum für den Haushalt, einer je Paar, je Person ab 18, je zwei Kinder gleichen Geschlechts unter 18 usw.).
+- id: wohn-eigentumsquote
+  titel: Wohneigentumsquote in der EU
+  typ: balken
+  messgroesse: Anteil der Bevölkerung, die im eigenen Wohneigentum lebt
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    dataset: ilc_lvho02
+    filter:
+      geo: '@eu27+EU27_2020'
+      tenure: OWN
+      hhcomp: TOTAL
+      rskpovth: TOTAL
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Die Quote bezieht sich auf Personen, nicht auf Wohnungen oder Haushalte. Sie sagt nichts über Wohnqualität oder Vermögen aus.
+- id: wohn-hauspreise
+  titel: Hauspreisindex Deutschland und EU
+  typ: linien
+  messgroesse: Preise für Wohnimmobilien (Neubau und Bestand)
+  einheit: Index 2015 = 100
+  dezimal: 1
+  geld:
+    basisjahr: 2015
+  quelle:
+    dataset: prc_hpi_a
+    filter:
+      geo:
+      - DE
+      - EU27_2020
+      purchase: TOTAL
+      unit: I15_A_AVG
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  hinweise:
+  - 'Real: Hauspreisindex geteilt durch den Verbraucherpreisindex (HVPI) des jeweiligen Gebiets, beide auf 2015 = 100 bezogen.'
+  nicht_sagt: Der Index misst die Preisentwicklung, nicht das Preisniveau. Ein Index von 150 in zwei Ländern heißt nicht, dass Wohnungen dort gleich viel kosten.
+- id: wohn-bau
+  titel: Fertiggestellte und genehmigte Wohnungen
+  typ: linien
+  messgroesse: Wohnungen in Wohn- und Nichtwohngebäuden, Neubau und Baumaßnahmen an bestehenden Gebäuden, je Kalenderjahr
+  einheit: Tsd. Wohnungen
+  skala: 0.001
+  dezimal: 1
+  achse_null: true
+  quelle:
+    csv: wohn_bau.csv
+    name: Statistisches Bundesamt
+    titel: Baufertigstellungen und Baugenehmigungen im Hochbau
+    tabelle: GENESIS 31111, 31121
+    url: https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Bauen/Tabellen/baufertigstellungen.html
+    stand: Mai 2026, Genehmigungen September 2026
+  reihen:
+    dim: reihe
+    labels:
+      FERTIG: Fertiggestellte Wohnungen
+      GENEHM: Genehmigte Wohnungen
+  referenzlinien:
+  - wert: 400
+    text: 'Ziel der Bundesregierung 2021: 400.000 neue Wohnungen im Jahr'
+  monatlich: wohn-genehm-monat
+  hinweise:
+  - 'Fertigstellungen 2005 bis 2025: Pressemitteilung Nr. 174 vom 22. Mai 2026. Genehmigungen 2021 bis 2025: Tabelle Baugenehmigungen im Hochbau; 2010 bis 2020: Summe der Monatswerte aus der Destatis-Grafik „Genehmigte Wohnungen“. Die Monatssummen weichen von den endgültigen Jahresergebnissen um weniger als 0,1 % ab.'
+  - Das Ziel von 400.000 Wohnungen im Jahr stammt aus dem Koalitionsvertrag von 2021 und bezog sich auf Neubauwohnungen.
+  nicht_sagt: Eine Genehmigung ist noch kein Bau. Ende 2025 waren rund 760.700 genehmigte Wohnungen noch nicht fertig (Bauüberhang). Ein Teil davon wird nie gebaut.
+- id: wohn-genehm-monat
+  nicht_sagt: "Eine Genehmigung ist noch kein Bau, ein Teil der genehmigten Wohnungen wird nie gebaut. Die Monatswerte sind nicht saisonbereinigt und schwanken stark, ein einzelner Monat sagt wenig."
+  titel: Genehmigte Wohnungen je Monat
+  typ: linien
+  messgroesse: Genehmigte Wohnungen in Wohn- und Nichtwohngebäuden, Neubau und Bestand, Originalwerte
+  einheit: Tsd. Wohnungen
+  dezimal: 1
+  zeit: monat
+  achse_null: true
+  quelle:
+    csv: wohn_genehm_monat.csv
+    name: Statistisches Bundesamt
+    titel: Genehmigte Wohnungen
+    tabelle: GENESIS 31111
+    url: https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Bauen/_inhalt.html
+    stand: September 2026
+  reihen:
+    dim: reihe
+    labels:
+      GENEHM: Genehmigte Wohnungen
+- id: wohn-genehm-vergleich
+  titel: Baugenehmigungen für Wohnungen im Ländervergleich
+  typ: facetten
+  messgroesse: Genehmigte Wohnungen in Wohngebäuden (ohne Wohnheime) je 1.000 Einwohner
+  einheit: je 1.000 Einwohner
+  dezimal: 1
+  je_einwohner: 1000
+  skala: 1000
+  achse_null: true
+  quelle:
+    dataset: sts_cobp_a
+    filter:
+      geo: '@vergleichsgruppe'
+      indic_bt: BPRM_DW
+      cpa2_1: CPA_F41001_X_410014
+      s_adj: NSA
+      unit: THS
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  rangliste: wohn-genehm-eu
+  hinweise:
+  - Einwohnerzahl jeweils zum 1. Januar (Eurostat demo_gind).
+  nicht_sagt: Genehmigungen sagen nichts über den Bedarf. Wo die Bevölkerung schneller wächst oder der Bestand älter ist, braucht es mehr neue Wohnungen.
+- id: wohn-genehm-eu
+  nicht_sagt: "Eine Genehmigung ist noch kein Bau. Die Länder erfassen Genehmigungen unterschiedlich, der Vergleich zeigt deshalb nur die Größenordnung. Wie viele Wohnungen gebraucht werden, hängt vom Bevölkerungswachstum ab, das die Zahl nicht zeigt."
+  titel: Baugenehmigungen für Wohnungen in der EU
+  typ: balken
+  messgroesse: Genehmigte Wohnungen in Wohngebäuden (ohne Wohnheime) je 1.000 Einwohner
+  einheit: je 1.000 Einwohner
+  dezimal: 1
+  je_einwohner: 1000
+  skala: 1000
+  quelle:
+    dataset: sts_cobp_a
+    filter:
+      geo: '@eu27+EU27_2020'
+      indic_bt: BPRM_DW
+      cpa2_1: CPA_F41001_X_410014
+      s_adj: NSA
+      unit: THS
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: wohn-hauspreise-quartal
+  nicht_sagt: "Der Index misst die Preisentwicklung, nicht das Preisniveau. Einzelne Quartale beruhen auf wenigen Verkäufen und werden oft noch korrigiert. Regionale Unterschiede zwischen Stadt und Land verschwinden im Durchschnitt."
+  titel: Hauspreisindex je Quartal
+  typ: linien
+  messgroesse: Preise für Wohnimmobilien (Neubau und Bestand), Quartalswerte
+  einheit: Index 2015 = 100
+  dezimal: 1
+  zeit: quartal
+  quelle:
+    dataset: prc_hpi_q
+    filter:
+      geo: '@vergleichsgruppe'
+      purchase: TOTAL
+      unit: I15_Q
+      sinceTimePeriod: 2015-Q1
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: wohn-epx
+  titel: Hauspreise nach Segment (Europace-Hauspreisindex)
+  typ: linien
+  messgroesse: Preise für Eigentumswohnungen sowie neue und bestehende Ein- und Zweifamilienhäuser, hedonisch bereinigt, Monatswerte
+  einheit: Index August 2005 = 100
+  dezimal: 1
+  zeit: monat
+  quelle:
+    csv: eu_epx.csv
+    name: Europace AG
+    titel: Europace-Hauspreisindex EPX hedonic
+    tabelle: EPX hedonic
+    url: https://europace.de/epx-hedonic/
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: reihe
+    labels:
+      GES: Gesamtindex
+      WHG: Eigentumswohnungen
+      NEU: Neue Ein- und Zweifamilienhäuser
+      BEST: Bestehende Ein- und Zweifamilienhäuser
+  auswahl:
+  - GES
+  - WHG
+  - NEU
+  - BEST
+  hinweise:
+  - Der Index beruht auf Finanzierungsvorgängen privater Käufer über die Plattform Europace, rund 20 % aller privaten Immobilienfinanzierungen in Deutschland. Ein statistisches Verfahren (hedonische Regression) rechnet Unterschiede in Größe und Ausstattung heraus.
+  - Die Reihe erscheint rund zehn Tage nach Monatsende und liegt damit früher vor als der Hauspreisindex von Eurostat.
+  nicht_sagt: Der Index zeigt die Preisentwicklung der über Europace finanzierten Käufe, keine amtliche Statistik aller Verkäufe. Er misst keine Preisniveaus, und die Segmente sind nicht untereinander vergleichbar, weil jedes bei 100 beginnt.
+- id: wohn-zensus-miete
+  titel: Nettokaltmiete in den Kreisen
+  typ: balken
+  karte: true
+  zeit: perioden
+  messgroesse: "Durchschnittliche Nettokaltmiete je Quadratmeter Wohnfläche aller vermieteten Wohnungen, nach Kreisen und kreisfreien Städten"
+  einheit: '€/m²'
+  dezimal: 2
+  quelle:
+    csv: zensus_miete_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: Statistische Ämter des Bundes und der Länder, Zensus 2022
+    titel: "Wohnungskennzahlen: Durchschnittliche Nettokaltmiete"
+    tabelle: Zensusdatenbank 4000W-0004
+    url: https://ergebnisse.zensus2022.de/datenbank/online/
+    stand: Stichtag 15.05.2022
+  reihen:
+    dim: geo
+  referenz: DE
+  vorbehalt: "Stand Mai 2022. Seither sind Mieten und Preise gestiegen und viele Heizungen getauscht worden, die Karte zeigt eine Momentaufnahme."
+  hinweise:
+  - "Gezählt werden alle vermieteten Wohnungen, auch alte Mietverträge. Neuvertragsmieten, wie sie in Wohnungsanzeigen stehen, liegen in den Städten deutlich höher."
+  - "Nettokaltmiete heißt Miete ohne Heizkosten und Nebenkosten."
+  - "Der Zensus 2022 ist eine einmalige Erhebung zum Stichtag 15. Mai 2022, der nächste folgt 2031. Hanau gehört hier noch zum Main-Kinzig-Kreis."
+  - "Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile)."
+  nicht_sagt: "Die Durchschnittsmiete über alle Verträge sagt wenig darüber, was eine Wohnung heute bei einem Umzug kostet. Wer seit Jahrzehnten in derselben Wohnung lebt, zahlt oft viel weniger. Auch Lage, Größe und Zustand der Wohnungen unterscheiden sich zwischen den Kreisen."
+- id: wohn-zensus-leerstand
+  titel: Leerstand in den Kreisen
+  typ: balken
+  karte: true
+  zeit: perioden
+  messgroesse: "Anteil leer stehender Wohnungen an allen Wohnungen in Wohngebäuden, nach Kreisen und kreisfreien Städten"
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    csv: zensus_leerstand_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: Statistische Ämter des Bundes und der Länder, Zensus 2022
+    titel: "Wohnungskennzahlen: Leerstandsquote"
+    tabelle: Zensusdatenbank 4000W-0001
+    url: https://ergebnisse.zensus2022.de/datenbank/online/
+    stand: Stichtag 15.05.2022
+  reihen:
+    dim: geo
+  referenz: DE
+  vorbehalt: "Stand Mai 2022. Seither sind Mieten und Preise gestiegen und viele Heizungen getauscht worden, die Karte zeigt eine Momentaufnahme."
+  hinweise:
+  - "Als leer gilt eine Wohnung, die am Stichtag weder bewohnt noch vermietet war. Dazu zählen auch Wohnungen, die gerade renoviert werden, auf einen neuen Mieter warten oder nicht mehr bewohnbar sind."
+  - "Der Zensus 2022 ist eine einmalige Erhebung zum Stichtag 15. Mai 2022, der nächste folgt 2031. Hanau gehört hier noch zum Main-Kinzig-Kreis."
+  - "Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile)."
+  nicht_sagt: "Leer heißt nicht verfügbar. Ein großer Teil der leeren Wohnungen wird saniert, steht kurz zwischen zwei Mietern leer oder ist so verfallen, dass niemand einziehen kann. Wie viele Wohnungen sofort zu mieten wären, zeigt die Quote nicht."
+- id: wohn-zensus-eigentum
+  titel: Wohneigentum in den Kreisen
+  typ: balken
+  karte: true
+  zeit: perioden
+  messgroesse: "Anteil der von den Eigentümern selbst bewohnten Wohnungen an allen bewohnten Wohnungen, nach Kreisen und kreisfreien Städten"
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    csv: zensus_eigentum_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: Statistische Ämter des Bundes und der Länder, Zensus 2022
+    titel: "Wohnungskennzahlen: Eigentumsquote"
+    tabelle: Zensusdatenbank 4000W-0001
+    url: https://ergebnisse.zensus2022.de/datenbank/online/
+    stand: Stichtag 15.05.2022
+  reihen:
+    dim: geo
+  referenz: DE
+  vorbehalt: "Stand Mai 2022. Seither sind Mieten und Preise gestiegen und viele Heizungen getauscht worden, die Karte zeigt eine Momentaufnahme."
+  hinweise:
+  - "Eigentumsquote: Anteil der Wohnungen, in denen die Eigentümerin oder der Eigentümer selbst wohnt."
+  - "Der Zensus 2022 ist eine einmalige Erhebung zum Stichtag 15. Mai 2022, der nächste folgt 2031. Hanau gehört hier noch zum Main-Kinzig-Kreis."
+  - "Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile)."
+  nicht_sagt: "Die Quote zählt Wohnungen, nicht Menschen. Sie sagt nichts darüber, wer Wohnungen besitzt, die vermietet sind, und nichts über die Schulden, die auf dem Eigentum lasten. Auf dem Land wohnen mehr Menschen im eigenen Haus, weil dort Einfamilienhäuser überwiegen."
+- id: wohn-inkar-miete
+  titel: Angebotsmieten in den Kreisen
+  typ: balken
+  karte: true
+  zeit: perioden
+  messgroesse: "Durchschnittliche Nettokaltmiete je Quadratmeter in Inseraten für Wiedervermietungen, nach Kreisen und kreisfreien Städten"
+  einheit: '€/m²'
+  dezimal: 0
+  quelle:
+    csv: inkar_mieten_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: BBSR, INKAR
+    titel: "Angebotsmietpreise (Wiedervermietungsmieten inserierter Wohnungen), INKAR 2025, Datenlizenz Deutschland – Namensnennung 2.0"
+    tabelle: INKAR m_mietpr
+    url: https://www.inkar.de/
+    stand: INKAR 2025 (Veröffentlichung 15.08.2025)
+  reihen:
+    dim: geo
+  referenz: DE
+  vorbehalt: "INKAR weist die Mieten nur auf ganze Euro gerundet aus. Kreise mit 8,49 und 7,50 Euro erscheinen deshalb beide mit 8 Euro. Die Karte zeigt Unterschiede in groben Stufen."
+  hinweise:
+  - "Das BBSR wertet Wohnungsinserate aus Immobilienportalen und Zeitungen aus (Datenbasis IDN ImmoDaten GmbH). Gezählt werden unmöblierte Wohnungen in Bestand und Neubau bei Wiedervermietung, ohne Nebenkosten."
+  - "Mit den Zahlen für 2025 hat das BBSR die Auswahl der Inserate erweitert und die Reihe neu berechnet. Die hier gezeigten Werte stammen aus INKAR 2025 und folgen noch der alten Berechnung."
+  - "Gebietsstand 31.12.2023. Hanau gehört zum Main-Kinzig-Kreis. Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile)."
+  nicht_sagt: "Inserate zeigen, was Vermieter verlangen, nicht was am Ende vereinbart wird. Wohnungen von Genossenschaften und großen Wohnungsunternehmen, die oft über Wartelisten vergeben werden, fehlen weitgehend, sie sind meist günstiger. Was Mieter in laufenden Verträgen zahlen, zeigt der Reiter Nettokaltmiete (Zensus 2022)."
+- id: wohn-inkar-bauland
+  titel: Baulandpreise in den Kreisen
+  typ: balken
+  karte: true
+  messgroesse: Durchschnittlicher Kaufwert für baureifes Land in € je Quadratmeter, Mittel aus zwei Jahren, nach Kreisen und kreisfreien Städten
+  einheit: €/m²
+  dezimal: 0
+  quelle:
+    csv: wohn_inkar_bauland_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: BBSR, INKAR
+    titel: Statistik der Kaufwerte für Bauland des Bundes und der Länder, INKAR 2025, Datenlizenz Deutschland – Namensnennung 2.0
+    tabelle: INKAR d_KW_BL
+    url: https://www.inkar.de/
+    stand: INKAR 2025 (Veröffentlichung 15.08.2025)
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - 'Gezählt werden unbebaute Grundstücke im Baugebiet ab 100 Quadratmetern, ohne Nebenkosten wie Notar und Grunderwerbsteuer. Grau heißt: Die Zahl ist nicht veröffentlicht. Die Beträge sind nominal.'
+  - 'Gebietsstand 31.12.2023. Hanau gehört zum Main-Kinzig-Kreis. Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: Der Wert ist ein Durchschnitt der tatsächlich verkauften Grundstücke. Werden in einem Jahr mehr teure Lagen verkauft, steigt er, auch ohne dass ein einzelnes Grundstück teurer wird. Wo es nur wenige Verkäufe gibt, prägen einzelne Grundstücke den Wert.
+kurz: Hauspreise, Mieten, Wohneigentum, Wohnkostenbelastung, Überbelegung und Wohnungsbau im europäischen Vergleich.
+einleitung: Nur {w:wohn-eigentumsquote:DE:S} der Menschen in Deutschland leben in den eigenen vier Wänden. Damit liegt Deutschland unter den 27 EU-Staaten auf Platz {r:wohn-eigentumsquote:DE}. Die Preise für Wohnimmobilien sind seit 2015 nominal um {dabs:wohn-hauspreise:DE:2015:L:n} gestiegen, nach Abzug der Inflation um {dabs:wohn-hauspreise:DE:2015:L}.
+kacheln:
+- label: Wohneigentumsquote
+  wert: '{w:wohn-eigentumsquote:DE:S}'
+  zusatz: 'EU-27: {w:wohn-eigentumsquote:EU27_2020:S}'
+- label: Hauspreise real seit 2015
+  wert: '{d:wohn-hauspreise:DE:2015:L}'
+  zusatz: nominal {d:wohn-hauspreise:DE:2015:L:n}
+- label: Wohnkosten über 40 % des Einkommens
+  kurz: Wohnkosten über 40 %
+  wert: '{w:wohn-kostenbelastung:DE:L}'
+  zusatz: 'der Bevölkerung, EU-27: {w:wohn-kostenbelastung:EU27_2020:L}'
+abschnitte:
+- kapitel: Kaufen und Mieten
+  titel: Hauspreise
+  grafik: wohn-hauspreise-vergleich
+  text: 'Wohnimmobilien kosteten {j:wohn-hauspreise:DE} in Deutschland nominal {dabs:wohn-hauspreise:DE:2015:L:n} mehr als 2015. Nach Abzug der allgemeinen Teuerung bleibt ein Plus von {dabs:wohn-hauspreise:DE:2015:L}. Real lagen die Preise {j:wohn-hauspreise:DE:max} am höchsten. Seitdem sind sie um {dabs:wohn-hauspreise:DE:max:L} gefallen. In diese Zeit fallen der Zinsanstieg ab 2022 und die hohe Inflation.
+
+
+    Mit dem Schalter „nominal“ erscheinen die Preise ohne Inflationsbereinigung.
+
+
+    Real am stärksten gestiegen sind die Hauspreise seit 2015 {top:wohn-hauspreise-vergleich:2:ohne:in}. Deutschland liegt mit einem realen Index von {z:wohn-hauspreise-vergleich:DE:L} {wenn:wohn-hauspreise-vergleich:DE:EU27_2020:L:über|unter} dem EU-Wert von {z:wohn-hauspreise-vergleich:EU27_2020:L}.
+
+
+    Aktuell: Im {j:wohn-hauspreise-quartal:DE} lag der Hauspreisindex für Deutschland bei {z:wohn-hauspreise-quartal:DE:L}, im Vorjahresquartal bei {z:wohn-hauspreise-quartal:DE:L-4}. Die Ansicht „Quartale“ zeigt die letzten fünf Jahre.
+
+
+    Wie sich Bauzinsen und neue Kredite für den Wohnungsbau entwickeln, zeigt die Seite [Zinsen und Finanzierung](zinsen.html#zi-bauzins).
+
+    '
+- kapitel: Kaufen und Mieten
+  titel: Hauspreise im Monatsrhythmus
+  grafik: wohn-epx
+  text: 'Der Europace-Hauspreisindex lag im {j:wohn-epx:GES} bei {z:wohn-epx:GES:L} Punkten. Ein Jahr zuvor waren es {z:wohn-epx:GES:L-12}. Neue Ein- und Zweifamilienhäuser stehen bei {z:wohn-epx:NEU:L}, Eigentumswohnungen bei {z:wohn-epx:WHG:L}, bestehende Häuser bei {z:wohn-epx:BEST:L}.
+
+
+    Den bisherigen Höchststand erreichte der Gesamtindex im {j:wohn-epx:GES:max}. Seitdem liegt er {dabs:wohn-epx:GES:max:L} darunter. Bei neuen Ein- und Zweifamilienhäusern liegt der Index im {j:wohn-epx:NEU:max} am höchsten, bei Eigentumswohnungen im {j:wohn-epx:WHG:max}.
+
+
+    Die Zinsen, die Käufer für diese Finanzierungen zahlen, zeigt [Zinsen für Baufinanzierungen](zinsen.html#zi-bauzins).
+
+    '
+- kapitel: Kaufen und Mieten
+  titel: Mieten
+  grafik: wohn-mieten
+  text: 'Die Mieten, die Haushalte tatsächlich zahlen, sind von 2015 bis {j:wohn-mieten:#0} um {dabs:wohn-mieten:#0:2015:L} gestiegen, die Verbraucherpreise insgesamt um {dabs:wohn-mieten:#1:2015:L}. Bestandsmieten sind damit {wenn:wohn-mieten:#0:#1:L:schneller|langsamer} gestiegen als das allgemeine Preisniveau.
+
+
+    Der Index umfasst alle Mietverhältnisse, auch langjährige mit niedrigen Mieten. Angebotsmieten bei Neuvermietung erfasst er nicht.
+
+    '
+- kapitel: Wohneigentum
+  titel: Wohneigentum
+  grafik: wohn-eigentumsquote-zeit
+  text: 'In Deutschland lag die Quote {j:wohn-eigentumsquote-zeit:DE:max} bei {w:wohn-eigentumsquote-zeit:DE:max} und {j:wohn-eigentumsquote-zeit:DE} bei {w:wohn-eigentumsquote-zeit:DE:L}. Die Werte ab 2020 beruhen auf einer neuen Erhebung (Mikrozensus mit integriertem EU-SILC) und sind mit früheren Jahren nur eingeschränkt vergleichbar.
+
+
+    In keinem anderen EU-Staat wohnt ein so kleiner Teil der Bevölkerung im Eigentum wie in Deutschland ({w:wohn-eigentumsquote:DE:S}). Der EU-Durchschnitt liegt bei {w:wohn-eigentumsquote:EU27_2020:S}. Die höchsten Quoten haben {top:wohn-eigentumsquote:2:nom}, wo nach 1990 viele Mieter ihre Wohnungen kaufen konnten.
+
+
+    Die Ansicht „Rangliste“ zeigt alle EU-Staaten.'
+- kapitel: Wohnkosten und Wohnraum
+  titel: Belastung durch Wohnkosten
+  grafik: wohn-kostenbelastung
+  text: '{w:wohn-kostenbelastung:DE:L} der Menschen in Deutschland lebten {j:wohn-kostenbelastung:DE} in Haushalten, die mehr als 40 % ihres verfügbaren Einkommens für Wohnen ausgaben. Im EU-Durchschnitt waren es {w:wohn-kostenbelastung:EU27_2020:L}. Unter den Vergleichsländern ist der Anteil nur {ueber:wohn-kostenbelastung:DE:in} höher.
+
+    '
+- kapitel: Wohnkosten und Wohnraum
+  titel: Wohnkosten und Armutsgefährdung
+  grafik: wohn-kostenbelastung-armut
+  text: 'Die Belastung trifft vor allem Haushalte mit niedrigem Einkommen. Von den armutsgefährdeten Menschen lebten {j:wohn-kostenbelastung-armut:B_60} {w:wohn-kostenbelastung-armut:B_60:L} in Haushalten mit Wohnkosten über 40 % des Einkommens, von den übrigen {w:wohn-kostenbelastung-armut:A_60:L}.
+
+    '
+- kapitel: Wohnkosten und Wohnraum
+  titel: Überbelegung
+  grafik: wohn-ueberbelegung
+  text: '{w:wohn-ueberbelegung:DE:S} der Menschen in Deutschland lebten {j:wohn-ueberbelegung:DE:S} in einer Wohnung, die nach EU-Definition zu wenige Räume hat. Im EU-Durchschnitt waren es {w:wohn-ueberbelegung:EU27_2020:S}. 2005 lag der Anteil in Deutschland bei {w:wohn-ueberbelegung:DE:2005}.
+
+    '
+- kapitel: Neubau
+  titel: Fertigstellungen und Genehmigungen
+  grafik: wohn-bau
+  text: '{j:wohn-bau:FERTIG} wurden in Deutschland {z:wohn-bau:FERTIG:L} Tausend Wohnungen fertig, so wenige wie zuletzt 2012. 2020 waren es mit {z:wohn-bau:FERTIG:2020} Tausend die meisten seit Beginn der Reihe 2005. Das Ziel von 400.000 neuen Wohnungen im Jahr wurde in keinem Jahr erreicht.
+
+
+    Die Genehmigungen kündigen die Fertigstellungen der nächsten Jahre an. Sie fielen von {z:wohn-bau:GENEHM:2021} Tausend im Jahr 2021 auf {z:wohn-bau:GENEHM:2024} Tausend im Jahr 2024, als Zinsen und Baukosten stark gestiegen waren. {j:wohn-bau:GENEHM} lagen sie mit {z:wohn-bau:GENEHM:L} Tausend wieder etwas höher.
+
+
+    Die Ansicht „Monate“ zeigt die genehmigten Wohnungen je Monat der letzten fünf Jahre, zuletzt für {j:wohn-genehm-monat:GENEHM}.
+
+
+    In dieselbe Zeit fällt der starke Anstieg der Bauzinsen, siehe [Zinsen und Finanzierung](zinsen.html#zi-bauzins).
+
+    '
+- kapitel: Neubau
+  titel: Baugenehmigungen im Ländervergleich
+  grafik: wohn-genehm-vergleich
+  text: 'Je 1.000 Einwohner wurden in Deutschland {j:wohn-genehm-vergleich:DE} {z:wohn-genehm-vergleich:DE:L} Wohnungen in Wohngebäuden genehmigt, im EU-Durchschnitt {z:wohn-genehm-vergleich:EU27_2020:L}. Mehr genehmigten unter den Vergleichsländern {ueber:wohn-genehm-vergleich:DE:in}.
+
+
+    Die Ansicht „Rangliste“ zeigt alle EU-Staaten.'
+- kapitel: Wohnen in den Kreisen
+  titel: Mieten in den Kreisen
+  grafik: wohn-zensus-miete
+  reiter: Nettokaltmiete (Zensus 2022)
+  varianten:
+  - wohn-inkar-miete
+  - wohn-inkar-bauland
+  - wohn-zensus-leerstand
+  - wohn-zensus-eigentum
+  toc: Wohnen in den Kreisen
+  text: 'Im Mai 2022 zahlten Mieter in Deutschland im Schnitt {w:wohn-zensus-miete:DE:L} kalt, alte und neue Verträge zusammengerechnet. Am teuersten wohnten sie {top:wohn-zensus-miete:3:in}. Die niedrigsten Mieten gab es hier: {bottom:wohn-zensus-miete:3}. In der Stadt München kostet der Quadratmeter damit fast dreimal so viel wie im Vogtland.
+
+    '
+- kapitel: Wohnen in den Kreisen
+  titel: Angebotsmieten in den Kreisen
+  grafik: wohn-inkar-miete
+  reiter: Angebotsmieten (Inserate)
+  text: 'Wer eine Wohnung sucht, trifft auf höhere Preise, als Mieter in laufenden Verträgen zahlen. In Inseraten verlangten Vermieter {j:wohn-inkar-miete:DE} im Schnitt rund {w:wohn-inkar-miete:DE:L} kalt, im Jahr 2015 waren es noch {w:wohn-inkar-miete:DE:2015}. Die höchsten Angebotsmieten: {top:wohn-inkar-miete:3}.
+
+    '
+- kapitel: Wohnen in den Kreisen
+  titel: Baulandpreise in den Kreisen
+  grafik: wohn-inkar-bauland
+  reiter: Baulandpreise
+  text: 'Bauland kostete {j:wohn-inkar-bauland:DE} im Schnitt {w:wohn-inkar-bauland:DE:L}. Am teuersten war es hier: {top:wohn-inkar-bauland:3}. Am günstigsten war Bauland hier: {bottom:wohn-inkar-bauland:3}.'
+- kapitel: Wohnen in den Kreisen
+  titel: Leerstand in den Kreisen
+  grafik: wohn-zensus-leerstand
+  reiter: Leerstand
+  text: 'Bundesweit standen {w:wohn-zensus-leerstand:DE:L} der Wohnungen leer. Die höchsten Quoten hatten Kreise in Sachsen und Thüringen: {top:wohn-zensus-leerstand:3}. In den großen Städten war kaum etwas frei, am wenigsten {bottom:wohn-zensus-leerstand:3:in}.
+
+    '
+- kapitel: Wohnen in den Kreisen
+  titel: Wohneigentum in den Kreisen
+  grafik: wohn-zensus-eigentum
+  reiter: Wohneigentum
+  text: '{w:wohn-zensus-eigentum:DE:L} der bewohnten Wohnungen nutzten die Eigentümer selbst. Auf dem Land ist das die Regel, etwa {top:wohn-zensus-eigentum:3:in}. In den Großstädten wohnen die meisten zur Miete, am deutlichsten {bottom:wohn-zensus-eigentum:3:in}.
+
+    '

@@ -1,0 +1,942 @@
+slug: arbeit-und-einkommen
+titel: Arbeit und Einkommen
+kurztitel: Arbeit
+grafiken:
+- id: arb-alq-vergleich
+  titel: Arbeitslosenquote im Ländervergleich
+  typ: facetten
+  messgroesse: Erwerbslose in % der Erwerbspersonen, 15–74 Jahre (ILO-Konzept)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: une_rt_a
+    filter:
+      geo: '@vergleichsgruppe'
+      age: Y15-74
+      sex: T
+      unit: PC_ACT
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Die ILO-Erwerbslosenquote ist niedriger als die bekanntere Arbeitslosenquote der Bundesagentur für Arbeit. Sie zählt nur, wer aktiv sucht und sofort verfügbar ist, und ist dafür international vergleichbar.
+  monatlich: arb-alq-monat
+- id: arb-erwerbstaetigenquote
+  titel: Erwerbstätigenquote im Ländervergleich
+  typ: facetten
+  messgroesse: Erwerbstätige in % der Bevölkerung von 20 bis 64 Jahren
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    dataset: lfsi_emp_a
+    filter:
+      geo: '@vergleichsgruppe'
+      age: Y20-64
+      sex: T
+      unit: PC_POP
+      indic_em: EMP_LFS
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Erwerbstätig ist, wer mindestens eine Stunde pro Woche arbeitet. Die Quote unterscheidet nicht zwischen Teilzeit und Vollzeit.
+- id: arb-sektoren
+  titel: Erwerbstätige nach Wirtschaftsbereichen
+  nicht_sagt: "Die Grafik zählt Personen, nicht Arbeitsstunden. Eine Teilzeitstelle zählt wie eine Vollzeitstelle. Der Anteil eines Bereichs an den Stunden fällt deshalb oft anders aus als an den Erwerbstätigen."
+  typ: flaeche
+  messgroesse: Erwerbstätige im Inland
+  einheit: Mio.
+  skala: 0.001
+  dezimal: 1
+  quelle:
+    dataset: nama_10_a10_e
+    filter:
+      geo: DE
+      unit: THS_PER
+      na_item: EMP_DC
+  reihen:
+    dim: nace_r2
+    gruppen:
+      Öffentliche Dienstleister, Erziehung, Gesundheit:
+      - O-Q
+      Handel, Verkehr, Gastgewerbe:
+      - G-I
+      Unternehmensdienstleister, IT, Finanzen, Immobilien:
+      - J
+      - K
+      - L
+      - M_N
+      Produzierendes Gewerbe ohne Bau:
+      - B-E
+      Baugewerbe:
+      - F
+      Sonstige Dienstleister:
+      - R-U
+      Land- und Forstwirtschaft, Fischerei:
+      - A
+- id: arb-mindestlohn
+  titel: Gesetzlicher Mindestlohn in der EU
+  typ: balken
+  messgroesse: Monatlicher Bruttomindestlohn
+  einheit: € je Monat
+  dezimal: 0
+  zeit: halbjahr_letztes
+  quelle:
+    dataset: earn_mw_cur
+    filter:
+      geo: '@eu27'
+      currency: EUR
+  reihen:
+    dim: geo
+  hinweise:
+  - 'Stand: jeweils letztes verfügbares Halbjahr. Länder ohne gesetzlichen Mindestlohn (z. B. Dänemark, Italien, Österreich, Finnland, Schweden) fehlen.'
+  - Monatswerte für Vollzeit; bei Ländern mit 14 Monatsgehältern auf 12 Monate umgerechnet.
+  nicht_sagt: Nominale Euro-Werte ohne Kaufkraftbereinigung. In Ländern mit niedrigem Preisniveau reicht derselbe Betrag weiter.
+- id: gl-paygap
+  ergaenzung:
+  - csv: erg_gl-paygap.csv
+    name: Destatis
+    titel: Gender Pay Gap 2025 und 2026, berechnet aus den Bruttostundenverdiensten
+    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_438_621.html
+    stand: 16.12.2026
+    tabelle: Pressemitteilungen Nr. 453 (16.12.2025) und Nr. 438 (16.12.2026)
+    hinweis: Die Werte 2025 und 2026 sind aus den von Destatis veröffentlichten Bruttostundenverdiensten berechnet. Destatis nennt gerundet 16 % und 15 %. Die Vergleichsländer enden bei 2024.
+  titel: Verdienstabstand zwischen Frauen und Männern
+  typ: facetten
+  messgroesse: Unterschied der durchschnittlichen Bruttostundenverdienste von Frauen und Männern in % des Verdiensts der Männer (unbereinigt)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: sdg_05_20
+    filter:
+      geo: '@vergleichsgruppe'
+      nace_r2: B-S_X_O
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Der unbereinigte Wert vergleicht alle Frauen mit allen Männern. Er enthält Unterschiede bei Beruf, Branche, Arbeitszeit und Erwerbsunterbrechungen. Der bereinigte Abstand für gleiche Tätigkeit ist deutlich kleiner; ihn veröffentlicht Destatis gesondert.
+- id: gl-erwerbsluecke
+  titel: Unterschied in der Erwerbstätigkeit
+  nicht_sagt: "Die Quoten zählen Personen, nicht Arbeitsstunden. Weil Frauen häufiger in Teilzeit arbeiten, ist der Unterschied bei den geleisteten Stunden größer als hier gezeigt."
+  typ: facetten
+  messgroesse: Erwerbstätigenquote der Männer minus Erwerbstätigenquote der Frauen, 20 bis 64 Jahre, in Prozentpunkten
+  einheit: Prozentpunkte
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: sdg_05_30
+    filter:
+      geo: '@vergleichsgruppe'
+      wstatus: EMP
+      age: Y20-64
+      unit: PC_PNT
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: gl-teilzeit
+  titel: Teilzeitquote von Frauen und Männern in Deutschland
+  typ: linien
+  messgroesse: Anteil der Teilzeitbeschäftigten an allen Erwerbstätigen von 20 bis 64 Jahren
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  start: 1991
+  quelle:
+    dataset: lfsa_eppga
+    filter:
+      geo: DE
+      unit: PC
+      age: Y20-64
+      sex:
+      - F
+      - M
+  reihen:
+    dim: sex
+    labels:
+      F: Frauen
+      M: Männer
+  nicht_sagt: Die Statistik unterscheidet nicht, ob Teilzeit gewünscht ist. Wie viele mehr arbeiten möchten, zeigt die Unterbeschäftigung, die hier nicht abgebildet ist.
+- id: gl-teilzeit-eu
+  titel: Teilzeitquote von Frauen in der EU
+  nicht_sagt: "Die Quote zählt Personen, nicht Stunden. Teilzeit kann in einem Land 30 und in einem anderen 15 Wochenstunden bedeuten. Ob die Teilzeit gewollt ist, zeigt die Grafik nicht."
+  typ: balken
+  messgroesse: Anteil der Teilzeitbeschäftigten an allen erwerbstätigen Frauen von 20 bis 64 Jahren
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    dataset: lfsa_eppga
+    filter:
+      geo: '@eu27+EU27_2020'
+      unit: PC
+      age: Y20-64
+      sex: F
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: gl-fuehrung
+  titel: Frauenanteil in Führungspositionen
+  typ: facetten
+  messgroesse: Anteil der Frauen an den Erwerbstätigen in Führungspositionen (ISCO-Berufshauptgruppe 1)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  start: 2011
+  quote:
+    dim: sex
+    zaehler: F
+    nenner: T
+  quelle:
+    dataset: lfsa_egais
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: THS_PER
+      age: Y15-74
+      wstatus: EMP
+      isco08: OC1
+      sex:
+      - F
+      - T
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Als Führungskraft zählt, wer laut Berufsangabe leitet, auch in kleinen Betrieben. Für Vorstände und Aufsichtsräte großer Unternehmen gibt es eigene Quoten und Statistiken.
+- id: gl-sorge
+  titel: Wegen Betreuungsaufgaben nicht erwerbstätig
+  nicht_sagt: "Gezählt wird, wer Betreuungsaufgaben als Grund für die fehlende Erwerbstätigkeit nennt. Wer trotz Betreuung in Teilzeit arbeitet, taucht hier nicht auf."
+  typ: linien
+  messgroesse: Anteil der 20- bis 64-Jährigen in Deutschland, die wegen der Betreuung von Kindern oder pflegebedürftigen Erwachsenen nicht erwerbstätig sind, in % der Bevölkerung
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: sdg_05_40
+    filter:
+      geo: DE
+      reason: FAM_CARE
+      age: Y20-64
+      unit: PC_POP
+      sex:
+      - F
+      - M
+  reihen:
+    dim: sex
+    labels:
+      F: Frauen
+      M: Männer
+- id: arb-alq-laender
+  titel: Arbeitslosenquote der Bundesländer
+  nicht_sagt: "Die Quote folgt dem ILO-Konzept der Arbeitskräfteerhebung. Sie weicht von der Arbeitslosenquote der Bundesagentur für Arbeit ab, die nur bei den Agenturen und Jobcentern gemeldete Personen zählt."
+  typ: facetten
+  messgroesse: Erwerbslose in % der Erwerbspersonen, 15–74 Jahre (ILO-Konzept, Arbeitskräfteerhebung)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: lfst_r_lfu3rt
+    filter:
+      geo: '@bundeslaender+DE'
+      age: Y15-74
+      sex: T
+      isced11: TOTAL
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: DE
+  start: 2005
+  hinweise:
+  - Kleine Länder beruhen auf kleinen Stichproben; Schwankungen von Jahr zu Jahr sind dort teils statistisches Rauschen.
+- id: arb-bip-laender
+  titel: Bruttoinlandsprodukt je Einwohner nach Bundesland
+  typ: facetten
+  messgroesse: BIP je Einwohner
+  einheit: €
+  dezimal: 0
+  geld: {}
+  quelle:
+    csv: reg_bip_laender.csv
+    name: Statistische Ämter des Bundes und der Länder
+    titel: Volkswirtschaftliche Gesamtrechnungen der Länder, Bruttoinlandsprodukt (nominal) und durchschnittliche Bevölkerung (GENESIS-Online)
+    tabelle: 82111-0010, 12411-0042
+    url: https://www-genesis.destatis.de/datenbank/online/statistic/82111/table/82111-0010
+    stand: Abruf 16.11.2026
+  reihen:
+    dim: geo
+    labels:
+      DE1: Baden-Württemberg
+      DE2: Bayern
+      DE3: Berlin
+      DE4: Brandenburg
+      DE5: Bremen
+      DE6: Hamburg
+      DE7: Hessen
+      DE8: Mecklenburg-Vorpommern
+      DE9: Niedersachsen
+      DEA: Nordrhein-Westfalen
+      DEB: Rheinland-Pfalz
+      DEC: Saarland
+      DED: Sachsen
+      DEE: Sachsen-Anhalt
+      DEF: Schleswig-Holstein
+      DEG: Thüringen
+      DE: Deutschland
+  referenz: DE
+  hinweise:
+  - 'Real: in Preisen des Preisjahres, deflationiert mit dem Verbraucherpreisindex (HVPI) Deutschlands. Regionale Preisunterschiede sind nicht berücksichtigt.'
+  - Berechnet als BIP in jeweiligen Preisen geteilt durch die durchschnittliche Bevölkerung des Jahres. Die Werte weichen leicht von den Eurostat-Angaben ab, weil die Bevölkerungsbasis nicht identisch ist.
+  nicht_sagt: In Stadtstaaten arbeiten viele Pendler aus dem Umland. Ihr Beitrag zum BIP zählt in der Stadt, sie selbst aber als Einwohner im Umland. Das hebt das BIP je Einwohner von Hamburg und Bremen.
+- id: arb-einkommen-laender
+  titel: Verfügbares Einkommen der privaten Haushalte je Einwohner
+  nicht_sagt: "Die Werte gelten je Einwohner nach Wohnort, nicht je Haushalt. Unterschiede bei Mieten und Preisen zwischen den Ländern sind nicht herausgerechnet, die Kaufkraft kann deshalb anders ausfallen als das Einkommen."
+  typ: facetten
+  messgroesse: Verfügbares Einkommen (netto) der privaten Haushalte je Einwohner
+  einheit: €
+  dezimal: 0
+  geld: {}
+  quelle:
+    csv: reg_einkommen_laender.csv
+    name: Statistische Ämter des Bundes und der Länder
+    titel: Volkswirtschaftliche Gesamtrechnungen der Länder, verfügbares Einkommen der privaten Haushalte (Regionaldatenbank Deutschland)
+    tabelle: 82000-07-01-4-B
+    url: https://www.regionalstatistik.de/genesis/online?operation=table&code=82000-07-01-4-B
+    stand: Abruf 16.11.2026
+  reihen:
+    dim: geo
+    labels:
+      DE1: Baden-Württemberg
+      DE2: Bayern
+      DE3: Berlin
+      DE4: Brandenburg
+      DE5: Bremen
+      DE6: Hamburg
+      DE7: Hessen
+      DE8: Mecklenburg-Vorpommern
+      DE9: Niedersachsen
+      DEA: Nordrhein-Westfalen
+      DEB: Rheinland-Pfalz
+      DEC: Saarland
+      DED: Sachsen
+      DEE: Sachsen-Anhalt
+      DEF: Schleswig-Holstein
+      DEG: Thüringen
+      DE: Deutschland
+  referenz: DE
+  hinweise:
+  - 'Verfügbares Einkommen: Einkommen nach Steuern, Sozialbeiträgen und erhaltenen Sozialleistungen, ohne Sachleistungen des Staates.'
+  - 'Werte der Länder und Deutschlands: Summe des verfügbaren Einkommens aller Kreise geteilt durch die Summe der Einwohner, die die Statistik je Kreis zugrunde legt. Eurostat veröffentlicht dieselbe Größe mit älterem Rechenstand; die Werte weichen deshalb um einige Prozent ab.'
+- id: arb-alq
+  titel: Arbeitslosenquote Deutschland und EU
+  typ: linien
+  messgroesse: Erwerbslose in % der Erwerbspersonen, 15–74 Jahre (ILO-Konzept)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: une_rt_a
+    filter:
+      geo:
+      - DE
+      - EU27_2020
+      age: Y15-74
+      sex: T
+      unit: PC_ACT
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Die ILO-Erwerbslosenquote ist niedriger als die bekanntere Arbeitslosenquote der Bundesagentur für Arbeit. Sie zählt nur, wer aktiv sucht und sofort verfügbar ist, und ist dafür international vergleichbar.
+- id: arb-alq-monat
+  nicht_sagt: "Monatswerte beruhen auf einer Stichprobe und werden oft nachträglich korrigiert. Ein einzelner Monat sagt wenig, erst mehrere Monate zeigen eine Richtung. Die Quote zählt nur, wer aktiv sucht und sofort verfügbar ist, und liegt deshalb unter der Arbeitslosenquote der Bundesagentur für Arbeit."
+  titel: Erwerbslosenquote monatlich
+  typ: linien
+  messgroesse: Erwerbslose in % der Erwerbspersonen, 15–74 Jahre (ILO-Konzept), saisonbereinigt
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  zeit: monat
+  achse_null: true
+  quelle:
+    dataset: une_rt_m
+    filter:
+      geo: '@vergleichsgruppe'
+      s_adj: SA
+      age: TOTAL
+      sex: T
+      unit: PC_ACT
+      sinceTimePeriod: 2015-01
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: arb-reallohn
+  titel: Reallöhne, Nominallöhne und Verbraucherpreise
+  typ: linien
+  messgroesse: Veränderung gegenüber dem Vorjahr (Reallohnindex, Nominallohnindex, Verbraucherpreisindex)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: arb_reallohn.csv
+    name: Statistisches Bundesamt
+    titel: Reallohnindex und Nominallohnindex
+    tabelle: GENESIS 62361
+    url: https://www.destatis.de/DE/Themen/Arbeit/Verdienste/Realloehne-Nominalloehne/_inhalt.html
+    stand: Februar 2026, Quartale August 2026
+  reihen:
+    dim: reihe
+    labels:
+      REAL: Reallöhne
+      NOMINAL: Nominallöhne
+      VPI: Verbraucherpreise
+  referenzlinien:
+  - wert: 0
+    text: keine Veränderung
+  monatlich: arb-reallohn-quartal
+  hinweise:
+  - 'Nominallohnindex: Bruttomonatsverdienste einschließlich Sonderzahlungen der vollzeit-, teilzeit- und geringfügig Beschäftigten. Reallohnindex: Nominallohnindex bereinigt um den Verbraucherpreisindex (VPI).'
+  - Nach Destatis lag der Reallohnindex 2025 mit 100 fast wieder auf dem Niveau von 2019 (100,5). Die Verluste der Jahre 2020 bis 2022 sind damit fast ausgeglichen.
+  nicht_sagt: Der Index misst die durchschnittliche Entwicklung. Er sagt nichts darüber, wie sich die Löhne einzelner Gruppen oder Branchen entwickelt haben.
+- id: arb-reallohn-quartal
+  nicht_sagt: "Quartalswerte schwanken stärker als Jahreswerte, etwa durch Einmalzahlungen wie die Inflationsausgleichsprämie oder Tariferhöhungen in einzelnen Monaten. Der Index zeigt den Durchschnitt, nicht die Entwicklung einzelner Gruppen oder Branchen."
+  titel: Reallöhne je Quartal
+  typ: linien
+  messgroesse: Veränderung gegenüber dem Vorjahresquartal
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  zeit: quartal
+  quelle:
+    csv: arb_reallohn_q.csv
+    name: Statistisches Bundesamt
+    titel: Reallohnindex und Nominallohnindex, Quartale
+    tabelle: GENESIS 62361
+    url: https://www.destatis.de/DE/Themen/Arbeit/Verdienste/Realloehne-Nominalloehne/_inhalt.html
+    stand: August 2026
+  reihen:
+    dim: reihe
+    labels:
+      REAL: Reallöhne
+      NOMINAL: Nominallöhne
+      VPI: Verbraucherpreise
+  referenzlinien:
+  - wert: 0
+    text: keine Veränderung
+- id: arb-verdienst-vergleich
+  titel: Durchschnittsverdienst im Ländervergleich
+  typ: facetten
+  messgroesse: Durchschnittlicher Bruttojahresverdienst je Arbeitnehmer, auf Vollzeit umgerechnet
+  einheit: €
+  dezimal: 0
+  geld: {}
+  quelle:
+    dataset: nama_10_fte
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: EUR
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  start: 2005
+  hinweise:
+  - 'Real: in Preisen des Preisjahres, deflationiert mit dem Verbraucherpreisindex (HVPI) des jeweiligen Landes.'
+  - Teilzeitstellen sind auf Vollzeit hochgerechnet. Der Wert entspricht dem Arbeitnehmerentgelt ohne Sozialbeiträge der Arbeitgeber.
+  nicht_sagt: Die Euro-Werte sind nicht um Preisunterschiede zwischen den Ländern bereinigt. In Ländern mit niedrigem Preisniveau kauft man für denselben Verdienst mehr.
+- id: arb-stellen
+  titel: Arbeitslose und gemeldete offene Stellen
+  typ: linien
+  messgroesse: Registrierte Arbeitslose und bei der Bundesagentur für Arbeit gemeldete Arbeitsstellen, saison- und kalenderbereinigt
+  einheit: Tsd.
+  dezimal: 0
+  zeit: monat
+  achse_null: true
+  quelle:
+    csv: bbk_arbeitsmarkt.csv
+    name: Deutsche Bundesbank
+    titel: 'Saisonbereinigte Wirtschaftszahlen, Arbeitsmarkt (Ursprungswerte: Bundesagentur für Arbeit)'
+    tabelle: BBDL1 UNE.UBA000, VAC.VBA000
+    url: https://www.bundesbank.de/de/statistiken/konjunktur-und-preise/arbeitsmarkt
+    stand: Oktober 2026
+  reihen:
+    dim: reihe
+    labels:
+      UNE: Arbeitslose
+      VAC: Gemeldete offene Stellen
+  hinweise:
+  - Gemeldete Arbeitsstellen ohne geförderte Stellen und ohne Saisonstellen, einschließlich Stellen mit Arbeitsort im Ausland. Arbeitslose nach § 16 SGB III, Rechtskreise SGB III und SGB II.
+  nicht_sagt: Die Bundesagentur zählt nur Stellen, die Betriebe ihr melden. Die tatsächliche Zahl offener Stellen ist höher, das IAB ermittelt sie mit einer eigenen Betriebsbefragung. Arbeitslose nach Zählung der Bundesagentur sind eine andere Größe als Erwerbslose nach ILO-Konzept in der Grafik oben.
+- id: arb-g7-alq
+  titel: Erwerbslosigkeit in den G7-Staaten
+  typ: linien
+  messgroesse: Erwerbslosenquote nach ILO-Konzept (harmonisiert von der OECD), Personen ab 15 Jahren, saisonbereinigt
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  zeit: monat
+  achse_null: true
+  quelle:
+    oecd:
+      flow: OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0
+      key: G7+USA+JPN+GBR+CAN+DEU+FRA+ITA..._Z.Y._T.Y_GE15..M
+      start: 2015-01
+    titel: Infra-annual labour statistics, monthly unemployment rates
+    url: https://data-explorer.oecd.org/
+  reihen:
+    dim: geo
+    labels:
+      G7: G7 insgesamt
+      DE: Deutschland
+      US: USA
+      JP: Japan
+      UK: Vereinigtes Königreich
+      FR: Frankreich
+      IT: Italien
+      CA: Kanada
+  referenz: G7
+  auswahl:
+  - DE
+  - US
+  - JP
+  nicht_sagt: Die OECD rechnet nach dem ILO-Konzept. Die Werte weichen deshalb von der Arbeitslosenquote der Bundesagentur für Arbeit ab. Für das Vereinigte Königreich liegen die Werte mit einigen Monaten Verzug vor.
+- id: arb-einkommen-kreise
+  titel: 'Einkommen in Kreisen und kreisfreien Städten: die zehn höchsten und niedrigsten Werte'
+  typ: balken
+  messgroesse: Verfügbares Einkommen der privaten Haushalte je Einwohner, 400 Kreise und kreisfreie Städte
+  einheit: €
+  dezimal: 0
+  quelle:
+    csv: reg_einkommen_kreise.csv
+    name: Statistische Ämter des Bundes und der Länder
+    titel: Volkswirtschaftliche Gesamtrechnungen der Länder, verfügbares Einkommen der privaten Haushalte (Regionaldatenbank Deutschland)
+    tabelle: 82000-07-01-4-B
+    url: https://www.regionalstatistik.de/genesis/online?operation=table&code=82000-07-01-4-B
+    stand: Abruf 16.11.2026
+  reihen:
+    dim: reihe
+  referenz: Deutschland
+  hinweise:
+  - Gezeigt werden die zehn Kreise mit dem höchsten und die zehn mit dem niedrigsten Wert sowie Deutschland insgesamt. Lkr. = Landkreis, ohne Zusatz kreisfreie Stadt oder Stadtkreis.
+  nicht_sagt: 'Das Einkommen wird am Wohnort gezählt. Preise und Mieten sind nicht berücksichtigt: 40.000 € in München kaufen weniger als in Gelsenkirchen. In kleinen Kreisen können wenige sehr hohe Einkommen den Durchschnitt deutlich heben.'
+- id: arb-g7-erwerb
+  titel: Erwerbstätigkeit in den G7-Staaten
+  typ: linien
+  messgroesse: Erwerbstätigenquote der 15- bis 64-Jährigen (Anteil der Erwerbstätigen an der Bevölkerung dieses Alters), saisonbereinigt
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  zeit: quartal
+  quelle:
+    oecd:
+      flow: OECD.SDD.TPS,DSD_LFS@DF_IALFS_EMP_WAP_Q,1.0
+      key: G7+USA+JPN+GBR+CAN+DEU+FRA+ITA.EMP_WAP.PT_WAP_SUB._Z.Y._T.Y15T64._Z.Q
+      start: 2010-Q1
+    titel: Infra-annual labour statistics, employment rate
+    url: https://data-explorer.oecd.org/
+  reihen:
+    dim: geo
+    labels:
+      G7: G7 insgesamt
+      DE: Deutschland
+      US: USA
+      JP: Japan
+      UK: Vereinigtes Königreich
+      FR: Frankreich
+      IT: Italien
+      CA: Kanada
+  referenz: G7
+  auswahl:
+  - DE
+  - US
+  - JP
+  nicht_sagt: Die Quote zählt jede Erwerbstätigkeit ab einer Stunde pro Woche, Teilzeit und Minijobs eingeschlossen. Sie sagt nichts über die geleisteten Arbeitsstunden.
+- id: arb-bip-kreise
+  titel: Wirtschaftskraft der Kreise
+  typ: balken
+  karte: true
+  messgroesse: Bruttoinlandsprodukt je Einwohner nach Kreisen und kreisfreien Städten (NUTS 3)
+  einheit: €
+  dezimal: 0
+  quelle:
+    csv: reg_bip_kreise.csv
+    namen: reg_bip_kreise_namen.csv
+    name: Statistische Ämter des Bundes und der Länder
+    titel: Volkswirtschaftliche Gesamtrechnungen der Länder, Bruttoinlandsprodukt je Einwohner nach Kreisen (Regionaldatenbank Deutschland)
+    tabelle: 82000-01-01-4
+    url: https://www.regionalstatistik.de/genesis/online?operation=table&code=82000-01-01-4
+    stand: Abruf 16.11.2026
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - 'Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile). Das BIP der Kreise wird nur in jeweiligen Preisen berechnet, ohne Preisbereinigung.'
+  nicht_sagt: Das BIP zählt am Arbeitsort. Kreise mit großen Arbeitgebern und vielen Einpendlern, etwa Wolfsburg oder Städte mit großem Umland, erscheinen reicher als ihre Einwohner sind. Für das Einkommen der Bewohner siehe die Grafik zum verfügbaren Einkommen.
+- id: arb-einkommen-karte
+  titel: Einkommen der Haushalte in den Kreisen
+  typ: balken
+  karte: true
+  messgroesse: Verfügbares Einkommen der privaten Haushalte je Einwohner nach Kreisen und kreisfreien Städten (NUTS 3)
+  einheit: €
+  dezimal: 0
+  quelle:
+    csv: reg_einkommen_kreise_karte.csv
+    namen: reg_bip_kreise_namen.csv
+    name: Statistische Ämter des Bundes und der Länder
+    titel: Volkswirtschaftliche Gesamtrechnungen der Länder, verfügbares Einkommen der privaten Haushalte (Regionaldatenbank Deutschland)
+    tabelle: 82000-07-01-4-B
+    url: https://www.regionalstatistik.de/genesis/online?operation=table&code=82000-07-01-4-B
+    stand: Abruf 16.11.2026
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - 'Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile). Werte in jeweiligen Preisen, ohne Preisbereinigung.'
+  nicht_sagt: Das Einkommen wird am Wohnort gezählt. Es enthält Löhne, Gewinne, Vermögenseinkommen und Sozialleistungen, abzüglich Steuern und Sozialbeiträge. Es sagt nichts über die Kaufkraft vor Ort, weil Mieten und Preise zwischen den Kreisen stark abweichen.
+- id: arb-alq-karte
+  titel: Arbeitslosenquote in den Kreisen
+  typ: balken
+  karte: true
+  messgroesse: Arbeitslosenquote bezogen auf alle zivilen Erwerbspersonen, Jahresdurchschnitt, nach Kreisen und kreisfreien Städten (NUTS 3)
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    csv: reg_alq_kreise.csv
+    namen: reg_bip_kreise_namen.csv
+    name: Statistische Ämter des Bundes und der Länder
+    titel: Arbeitsmarktstatistik der Bundesagentur für Arbeit, Arbeitslose und Arbeitslosenquoten (Regionaldatenbank Deutschland)
+    tabelle: 13211-02-05-4
+    url: https://www.regionalstatistik.de/genesis/online?operation=table&code=13211-02-05-4
+    stand: Abruf 16.11.2026
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - 'Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: Die Quote zählt registrierte Arbeitslose. Wer in Maßnahmen ist, krank gemeldet oder sich nicht gemeldet hat, fehlt. Sie sagt auch nichts über die Qualität der Jobs vor Ort. Pendler zählen am Wohnort.
+- id: arb-krankenstand
+  vorbehalt: "Datenbruch 2022: Seit der elektronischen Krankmeldung erreicht jede Krankschreibung die Krankenkasse, vorher gingen Bescheinigungen verloren. Ein Teil des Anstiegs ab 2022 geht auf die vollständigere Zählung zurück, Werte davor und danach sind nur eingeschränkt vergleichbar."
+  titel: Krankenstand der Arbeitnehmer
+  typ: linien
+  messgroesse: Durchschnittliche Fehltage wegen Arbeitsunfähigkeit je Arbeitnehmerin und Arbeitnehmer im Jahr
+  einheit: Tage
+  dezimal: 1
+  achse_null: true
+  quelle:
+    csv: arb_krankenstand.csv
+    name: Statistisches Bundesamt, IAB
+    titel: Indikatoren zur Qualität der Arbeit, Krankenstand (Arbeitszeitrechnung des IAB)
+    url: https://www.destatis.de/DE/Themen/Arbeit/Arbeitsmarkt/Indikatoren-Qualitaet-Arbeit/Dimension-2/krankenstand.html
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: geo
+    labels:
+      DE: Deutschland
+  brueche:
+    DE: 2022
+  bruch_text: elektronische Krankmeldung
+  hinweise:
+  - Die Zahlen stammen aus der Arbeitszeitrechnung des Instituts für Arbeitsmarkt- und Berufsforschung (IAB), veröffentlicht vom Statistischen Bundesamt. Sie umfassen alle Arbeitnehmerinnen und Arbeitnehmer, auch Beamte und privat Versicherte.
+  - Seit 2022 melden die Arztpraxen Krankschreibungen elektronisch an die Krankenkassen, seit 2023 rufen die Arbeitgeber sie dort ab. Vorher erreichten nicht alle Bescheinigungen die Kasse. Ein Teil des Anstiegs 2022 geht deshalb auf die vollständigere Erfassung zurück.
+  - Die Statistiken der Krankenkassen zählen Krankschreibungen in der Regel erst ab dem dritten Tag und kommen deshalb zu anderen Werten.
+  nicht_sagt: Der Krankenstand zeigt, wie viele Tage Beschäftigte gefehlt haben, nicht warum. Ob mehr Menschen krank sind, ob sie sich eher krankmelden oder ob Fehltage früher nur nicht gezählt wurden, trennt die Zahl nicht.
+- id: arb-stunden
+  titel: Arbeitsstunden je Erwerbstätigen
+  typ: linien
+  messgroesse: Tatsächlich geleistete Arbeitsstunden je Erwerbstätigen im Jahr (Voll- und Teilzeit, Arbeitnehmer und Selbstständige)
+  einheit: Stunden
+  dezimal: 0
+  start: 2000
+  quelle:
+    oecd:
+      flow: OECD.ELS.SAE,DSD_HW@DF_AVG_ANN_HRS_WKD,1.0
+      key: DEU+FRA+USA+GBR+ITA+JPN+NLD+DNK+POL+OECD........_T....
+      start: 2000
+    name: OECD
+    titel: Average annual hours actually worked per worker
+    url: https://data-explorer.oecd.org/
+  reihen:
+    dim: geo
+    labels:
+      DE: Deutschland
+      FR: Frankreich
+      US: USA
+      UK: Vereinigtes Königreich
+      IT: Italien
+      JP: Japan
+      NLD: Niederlande
+      DNK: Dänemark
+      POL: Polen
+      OECD: OECD insgesamt
+  referenz: OECD
+  auswahl:
+  - DE
+  - FR
+  - US
+  - NLD
+  - POL
+  - OECD
+  vorbehalt: Die Werte enthalten Teilzeitkräfte. Die OECD weist darauf hin, dass sie für Vergleiche über die Zeit gedacht sind. Für einen Vergleich der Höhe zwischen Ländern sind sie nur eingeschränkt geeignet, weil die Länder unterschiedlich messen.
+  hinweise:
+  - Gezählt werden alle tatsächlich geleisteten Stunden, also einschließlich Überstunden und abzüglich Urlaub, Feiertagen und Krankheit. Die Stunden werden durch alle Erwerbstätigen geteilt, Teilzeitkräfte eingeschlossen.
+  nicht_sagt: Wenige Stunden je Erwerbstätigen heißen nicht, dass ein Land wenig arbeitet. Arbeiten viele Menschen in Teilzeit, sinkt der Durchschnitt, obwohl insgesamt mehr Menschen arbeiten. Für die gesamte Arbeitsleistung zählt auch, wie viele Menschen erwerbstätig sind.
+- id: arb-stunden-vollzeit
+  titel: Wochenarbeitszeit in Vollzeit im Ländervergleich
+  typ: facetten
+  messgroesse: Normalerweise geleistete Wochenarbeitsstunden von Arbeitnehmerinnen und Arbeitnehmern in Vollzeit, 15 bis 64 Jahre, Haupttätigkeit
+  einheit: Stunden
+  dezimal: 1
+  veraenderung: abs
+  start: 2008
+  quelle:
+    dataset: lfsa_ewhun2
+    filter:
+      geo: '@vergleichsgruppe'
+      wstatus: SAL
+      worktime: FT
+      nace_r2: TOTAL
+      age: Y15-64
+      sex: T
+      unit: HR
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  vorbehalt: "Datenbruch 2020 in Deutschland: Die Arbeitskräfteerhebung ist seither Teil des neu gestalteten Mikrozensus. Werte vor und nach 2020 sind nur eingeschränkt vergleichbar."
+  hinweise:
+  - Die Werte stammen aus der Arbeitskräfteerhebung der EU, einer Befragung von Haushalten. Die Befragten geben an, wie viele Stunden sie in einer normalen Woche arbeiten, einschließlich regelmäßiger Überstunden.
+  - Ob jemand in Vollzeit oder Teilzeit arbeitet, schätzen die Befragten selbst ein. Die Grenze liegt deshalb nicht in allen Ländern bei derselben Stundenzahl.
+  - Diese Grafik ergänzt die OECD-Jahresarbeitszeit. Sie lässt Teilzeitkräfte und Selbstständige weg und eignet sich deshalb besser für einen Vergleich zwischen Ländern.
+  nicht_sagt: Die Wochenstunden sagen nichts über Urlaub und Feiertage. Wer in Vollzeit 40 Stunden die Woche arbeitet, aber sechs Wochen Urlaub hat, arbeitet im Jahr weniger als jemand mit 39 Stunden und drei Wochen Urlaub. Wie produktiv die Stunden sind, zeigt die Zahl ebenfalls nicht.
+- id: arb-inkar-lohn
+  titel: Löhne in den Kreisen
+  typ: balken
+  karte: true
+  messgroesse: Mittlerer Bruttomonatslohn (Median) der sozialversicherungspflichtig Vollzeitbeschäftigten am Arbeitsort, nach Kreisen und kreisfreien Städten
+  einheit: € je Monat
+  dezimal: 0
+  quelle:
+    csv: arb_inkar_lohn_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: BBSR, INKAR
+    titel: Statistik der Bundesagentur für Arbeit, INKAR 2025, Datenlizenz Deutschland – Namensnennung 2.0
+    tabelle: INKAR m_ek
+    url: https://www.inkar.de/
+    stand: INKAR 2025 (Veröffentlichung 15.08.2025)
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - 'Der Median ist der Wert in der Mitte: Die eine Hälfte verdient mehr, die andere weniger. Die Beträge sind nominal, also nicht um die Inflation bereinigt.'
+  - 'Gebietsstand 31.12.2023. Hanau gehört zum Main-Kinzig-Kreis. Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: Der Lohn zählt dort, wo gearbeitet wird. Wer in die Stadt pendelt, hebt den Wert der Stadt, nicht den des Wohnorts. Teilzeit, Minijobs, Beamte und Selbstständige fehlen, ebenso die Unterschiede bei Mieten und Preisen.
+kurz: Erwerbslosigkeit und Erwerbstätigkeit, Reallöhne, Mindestlohn, Frauen und Männer im Beruf, Wirtschaftskraft und Einkommen der Bundesländer.
+einleitung: Im {j:arb-alq-monat:DE} waren in Deutschland {w:arb-alq-monat:DE:L} der Erwerbspersonen erwerbslos (saisonbereinigt, ILO-Konzept), ein Jahr zuvor {w:arb-alq-monat:DE:L-12}. Im Jahresdurchschnitt {j:arb-alq:DE} lag die Quote bei {w:arb-alq:DE:L}, im EU-Durchschnitt bei {w:arb-alq:EU27_2020:L}. Von den 20- bis 64-Jährigen arbeiteten {w:arb-erwerbstaetigenquote:DE:L}. Zwischen den Bundesländern liegen bei Wirtschaftskraft und Einkommen große Unterschiede. Frauen verdienten {j:gl-paygap:DE} je Stunde {w:gl-paygap:DE:L} weniger als Männer, auch weil knapp die Hälfte der erwerbstätigen Frauen ({w:gl-teilzeit:F:L}) in Teilzeit arbeitet.
+kacheln:
+- label: Erwerbslosenquote
+  wert: '{w:arb-alq-monat:DE:L}'
+  zusatz: '{j:arb-alq-monat:DE}, EU-27: {w:arb-alq-monat:EU27_2020:L}'
+- label: Erwerbstätigenquote
+  wert: '{w:arb-erwerbstaetigenquote:DE:L}'
+  zusatz: der 20- bis 64-Jährigen
+- label: Verdienstabstand (unbereinigt)
+  kurz: Verdienstabstand
+  wert: '{w:gl-paygap:DE:L}'
+  zusatz: '{j:gl-paygap:DE}, EU-27: {w:gl-paygap:EU27_2020:L} ({j:gl-paygap:EU27_2020})'
+- label: BIP je Einwohner
+  wert: '{w:arb-bip-laender:DE:L}'
+  zusatz: '{j:arb-bip-laender:DE}, real in Preisen von {preisjahr}'
+abschnitte:
+- kapitel: Arbeitsmarkt
+  titel: Erwerbslosigkeit
+  grafik: arb-alq-vergleich
+  text: '{j:arb-alq:DE} lag die Erwerbslosenquote in Deutschland bei {w:arb-alq:DE:L}, in der EU bei {w:arb-alq:EU27_2020:L}. Den niedrigsten Wert seit 2009 erreichte Deutschland {j:arb-alq:DE:min} mit {w:arb-alq:DE:min}.
+
+
+    Die Quote folgt dem Konzept der Internationalen Arbeitsorganisation (ILO). Sie ist niedriger als die monatlich gemeldete Arbeitslosenquote der Bundesagentur für Arbeit, weil sie nur Menschen zählt, die aktiv suchen und sofort verfügbar sind.
+
+
+    Unter den Vergleichsländern hatten {j:arb-alq-vergleich:DE} nur {unter:arb-alq-vergleich:DE} eine niedrigere Erwerbslosenquote als Deutschland. Am höchsten war sie {top:arb-alq-vergleich:2:in}.
+
+
+    Aktuell: Im {j:arb-alq-monat:DE} lag die Erwerbslosenquote saisonbereinigt bei {w:arb-alq-monat:DE:L}, ein Jahr zuvor bei {w:arb-alq-monat:DE:L-12}. Die Ansicht „Monate“ zeigt die letzten fünf Jahre.'
+- kapitel: Arbeitsmarkt
+  titel: Arbeitslose und offene Stellen
+  grafik: arb-stellen
+  text: 'Im {j:arb-stellen:VAC} waren bei der Bundesagentur für Arbeit saisonbereinigt {z:arb-stellen:VAC:L} Tsd. offene Stellen gemeldet, ein Jahr zuvor {z:arb-stellen:VAC:L-12} Tsd. Die Zahl der registrierten Arbeitslosen lag bei {z:arb-stellen:UNE:L} Tsd., ein Jahr zuvor bei {z:arb-stellen:UNE:L-12} Tsd.
+
+    '
+- titel: Erwerbslosigkeit in den G7-Staaten
+  grafik: arb-g7-alq
+  text: 'Im {j:arb-g7-alq:DE} lag die Erwerbslosenquote in Deutschland nach Abgrenzung der OECD bei {w:arb-g7-alq:DE:L}, in den G7-Staaten insgesamt bei {w:arb-g7-alq:G7:L}. Unter den sieben großen Industriestaaten war sie im {j:arb-g7-alq:DE:S} am höchsten {top:arb-g7-alq:1:in} und am niedrigsten {bottom:arb-g7-alq:1:in}.
+
+    '
+  kapitel: Arbeitsmarkt
+- titel: Erwerbstätigkeit in den G7-Staaten
+  grafik: arb-g7-erwerb
+  text: 'Im {j:arb-g7-erwerb:DE} waren in Deutschland {w:arb-g7-erwerb:DE:L} der 15- bis 64-Jährigen erwerbstätig, in den G7-Staaten insgesamt {w:arb-g7-erwerb:G7:L}. Die höchste Quote unter den sieben Staaten hatte im {j:arb-g7-erwerb:DE:S} {top:arb-g7-erwerb:1:nom}, die niedrigste {bottom:arb-g7-erwerb:1:nom}.
+
+    '
+  kapitel: Arbeitsmarkt
+- kapitel: Arbeitsmarkt
+  titel: Erwerbstätigkeit
+  grafik: arb-erwerbstaetigenquote
+  text: '{w:arb-erwerbstaetigenquote:DE:L} der 20- bis 64-Jährigen in Deutschland waren {j:arb-erwerbstaetigenquote:DE} erwerbstätig, {pabs:arb-erwerbstaetigenquote:DE:2009:L} mehr als 2009. Unter den Vergleichsländern lag die Quote nur {ueber:arb-erwerbstaetigenquote:DE:in} höher. Der EU-Durchschnitt betrug {w:arb-erwerbstaetigenquote:EU27_2020:L}.
+
+    '
+- kapitel: Arbeitsmarkt
+  titel: Wirtschaftsbereiche
+  grafik: arb-sektoren
+  text: '{j:arb-sektoren:#0} arbeiteten {w:arb-sektoren:#0:L} Menschen bei öffentlichen Dienstleistern, in Erziehung und Gesundheit, 1991 waren es {w:arb-sektoren:#0:1991}. Das Produzierende Gewerbe ohne Bau beschäftigte {w:arb-sektoren:#3:L}, nach {w:arb-sektoren:#3:1991} im Jahr 1991. Insgesamt waren {summe:arb-sektoren:L} Menschen in Deutschland erwerbstätig.
+
+
+    Mit dem Schalter „Anteile in %“ zeigt die Grafik die Struktur statt der Zahl.
+
+    '
+- kapitel: Arbeitsmarkt
+  titel: Mindestlohn in der EU
+  grafik: arb-mindestlohn
+  text: 'Im {j:arb-mindestlohn:DE:S} betrug der gesetzliche Mindestlohn in Deutschland {w:arb-mindestlohn:DE:S} brutto im Monat. Unter den {n:arb-mindestlohn} EU-Staaten mit gesetzlichem Mindestlohn lag Deutschland damit auf Platz {r:arb-mindestlohn:DE}. Am höchsten war er {top:arb-mindestlohn:1:in}, am niedrigsten {bottom:arb-mindestlohn:1:in}.
+
+    '
+- kapitel: Arbeitsmarkt
+  titel: Krankenstand
+  grafik: arb-krankenstand
+  text: 'Im Jahr {j:arb-krankenstand:DE} fehlten Arbeitnehmerinnen und Arbeitnehmer im Schnitt {z:arb-krankenstand:DE:L} Tage wegen Krankheit. Das sind rund drei Arbeitswochen. Lange lag der Wert deutlich niedriger, zwischen 2003 und 2021 nie über {z:arb-krankenstand:DE:2021} Tagen. Den Sprung im Jahr 2022 erklärt zum Teil die elektronische Krankmeldung: Seither landet jede Krankschreibung bei der Krankenkasse, auch die, deren gelber Zettel früher nie ankam.
+
+    '
+- kapitel: Arbeitsmarkt
+  titel: Arbeitsstunden
+  grafik: arb-stunden
+  reiter: Je Erwerbstätigen (OECD)
+  varianten:
+  - arb-stunden-vollzeit
+  toc: Arbeitszeit
+  text: 'Ein Erwerbstätiger in Deutschland hat {j:arb-stunden:DE} im Schnitt {z:arb-stunden:DE:L} Stunden gearbeitet, im Jahr 2000 waren es noch {z:arb-stunden:DE:2000}. Ein wichtiger Grund für den Rückgang: Heute arbeiten viel mehr Menschen in Teilzeit, die meisten davon Frauen. Jede zusätzliche Teilzeitstelle senkt den Durchschnitt, obwohl sie Arbeit hinzufügt. Wie lange Vollzeitkräfte arbeiten, zeigt der zweite Reiter im Vergleich mit anderen EU-Ländern.
+
+    '
+- kapitel: Arbeitsmarkt
+  titel: Wochenarbeitszeit in Vollzeit
+  grafik: arb-stunden-vollzeit
+  reiter: Vollzeit im Ländervergleich
+  text: 'Rechnet man die Teilzeit heraus, ändert sich das Bild. Wer {j:arb-stunden-vollzeit:DE} in Deutschland in Vollzeit angestellt war, arbeitete normalerweise {z:arb-stunden-vollzeit:DE:L} Stunden in der Woche, im EU-Durchschnitt {z:arb-stunden-vollzeit:EU27_2020:L} Stunden. Länger arbeiteten Vollzeitkräfte unter den Vergleichsländern {ueber:arb-stunden-vollzeit:DE:in}. Der niedrige Jahreswert je Erwerbstätigen kommt also vor allem daher, dass in Deutschland besonders viele Menschen in Teilzeit arbeiten.
+
+    '
+- kapitel: Löhne
+  titel: Reallöhne
+  grafik: arb-reallohn
+  text: 'Die Nominallöhne stiegen {j:arb-reallohn:NOMINAL} um {z:arb-reallohn:NOMINAL:L} %, die Verbraucherpreise um {z:arb-reallohn:VPI:L} %. Real blieb damit ein Plus von {z:arb-reallohn:REAL:L} %. 2022 änderten sich die Reallöhne um {z:arb-reallohn:REAL:2022} %, weil die Preise mit {z:arb-reallohn:VPI:2022} % viel schneller stiegen als die Löhne.
+
+
+    Die Ansicht „Quartale“ zeigt die Entwicklung gegenüber dem Vorjahresquartal, zuletzt für das {j:arb-reallohn-quartal:REAL}: Reallöhne {z:arb-reallohn-quartal:REAL:L} %.'
+- kapitel: Löhne
+  titel: Verdienste im Ländervergleich
+  grafik: arb-verdienst-vergleich
+  text: 'Auf Vollzeit umgerechnet verdienten Arbeitnehmer in Deutschland {j:arb-verdienst-vergleich:DE} im Durchschnitt {w:arb-verdienst-vergleich:DE:L:n} brutto im Jahr, im EU-Durchschnitt {w:arb-verdienst-vergleich:EU27_2020:L:n}. Mehr verdienten unter den Vergleichsländern {ueber:arb-verdienst-vergleich:DE:in}.
+
+
+    Mit dem Schalter „real“ erscheinen die Verdienste in Preisen von {preisjahr}.'
+- kapitel: Löhne
+  titel: Löhne in den Kreisen
+  grafik: arb-inkar-lohn
+  text: 'Eine Vollzeitstelle brachte {j:arb-inkar-lohn:DE} in der Mitte {w:arb-inkar-lohn:DE:L} brutto im Monat. Am höchsten lag der Lohn hier: {top:arb-inkar-lohn:3}. Am niedrigsten war er hier: {bottom:arb-inkar-lohn:3}.'
+- kapitel: Frauen und Männer
+  titel: Verdienstabstand
+  grafik: gl-paygap
+  reiter: Verdienstabstand
+  varianten: [gl-erwerbsluecke, gl-fuehrung]
+  toc: Frauen und Männer im Vergleich
+  text: 'Der durchschnittliche Bruttostundenverdienst von Frauen lag in Deutschland {j:gl-paygap:DE} um {w:gl-paygap:DE:L} unter dem der Männer. Im EU-Durchschnitt waren es {j:gl-paygap:EU27_2020} {w:gl-paygap:EU27_2020:L}, in Deutschland im selben Jahr {w:gl-paygap:DE:S}. Größer war der Abstand {j:gl-paygap:DE:S} unter den Vergleichsländern {ueber:gl-paygap:DE:in}. Die Zahl ist unbereinigt und berücksichtigt keine Unterschiede bei Beruf und Arbeitszeit.
+
+    '
+- kapitel: Frauen und Männer
+  titel: Erwerbstätigkeit
+  grafik: gl-erwerbsluecke
+  reiter: Erwerbstätigkeit
+  text: 'Die Erwerbstätigenquote der Männer lag in Deutschland {j:gl-erwerbsluecke:DE} um {z:gl-erwerbsluecke:DE:L} Prozentpunkte über der der Frauen, im EU-Durchschnitt um {z:gl-erwerbsluecke:EU27_2020:L} Prozentpunkte.
+
+    '
+- kapitel: Frauen und Männer
+  titel: Teilzeit
+  grafik: gl-teilzeit
+  text: '{w:gl-teilzeit:F:L} der erwerbstätigen Frauen zwischen 20 und 64 Jahren arbeiteten {j:gl-teilzeit:F} in Teilzeit, bei den Männern waren es {w:gl-teilzeit:M:L}.
+
+    '
+- kapitel: Frauen und Männer
+  titel: Teilzeit im EU-Vergleich
+  grafik: gl-teilzeit-eu
+  text: 'Mit einer Teilzeitquote von {w:gl-teilzeit-eu:DE:S} bei Frauen lag Deutschland {j:gl-teilzeit-eu:DE:S} auf Platz {r:gl-teilzeit-eu:DE} der {n:gl-teilzeit-eu} EU-Staaten. Höher war der Anteil nur {top:gl-teilzeit-eu:2:in}.
+
+    '
+- kapitel: Frauen und Männer
+  titel: Führungspositionen
+  grafik: gl-fuehrung
+  reiter: Führungspositionen
+  text: '{w:gl-fuehrung:DE:L} der Erwerbstätigen in Führungspositionen in Deutschland waren {j:gl-fuehrung:DE} Frauen, im EU-Durchschnitt {w:gl-fuehrung:EU27_2020:L}. Höher lag der Anteil unter den Vergleichsländern {ueber:gl-fuehrung:DE:in}.
+
+    '
+- kapitel: Frauen und Männer
+  titel: Betreuung
+  grafik: gl-sorge
+  text: '{w:gl-sorge:F:L} der Frauen zwischen 20 und 64 Jahren in Deutschland waren {j:gl-sorge:F} wegen der Betreuung von Kindern oder pflegebedürftigen Angehörigen nicht erwerbstätig, bei den Männern {w:gl-sorge:M:L}.
+
+    '
+- kapitel: Bundesländer
+  titel: Erwerbslosigkeit in den Bundesländern
+  grafik: arb-alq-laender
+  reiter: Erwerbslosigkeit
+  varianten: [arb-bip-laender, arb-einkommen-laender]
+  toc: Bundesländer im Vergleich
+  text: 'Die Spanne zwischen den Ländern ist groß: Am höchsten war die Quote {j:arb-alq-laender:DE} {top:arb-alq-laender:2:in}, am niedrigsten {bottom:arb-alq-laender:2:in}. 2005 lag sie in Deutschland noch bei {w:arb-alq-laender:DE:2005}.
+
+    '
+- kapitel: Bundesländer
+  titel: Wirtschaftskraft der Bundesländer
+  grafik: arb-bip-laender
+  reiter: Wirtschaftskraft
+  text: 'Je Einwohner erwirtschaftete Deutschland {j:arb-bip-laender:DE} ein Bruttoinlandsprodukt von {w:arb-bip-laender:DE:L} (real, in Preisen von {preisjahr}), {dabs:arb-bip-laender:DE:2000:L} mehr als 2000. An der Spitze stehen {top:arb-bip-laender:2}, am Ende {bottom:arb-bip-laender:2}.
+
+    '
+- kapitel: Bundesländer
+  titel: Einkommen der Haushalte
+  grafik: arb-einkommen-laender
+  reiter: Einkommen
+  text: 'Das verfügbare Einkommen der privaten Haushalte lag {j:arb-einkommen-laender:DE} bei {w:arb-einkommen-laender:DE:L} je Einwohner (real, in Preisen von {preisjahr}). Am höchsten war es {top:arb-einkommen-laender:2:in}, am niedrigsten {bottom:arb-einkommen-laender:2:in}.
+
+
+    Die Abstände sind kleiner als beim BIP. Steuern, Sozialleistungen und Pendler gleichen einen Teil der Unterschiede aus: Wer in Hamburg arbeitet und in Schleswig-Holstein wohnt, zählt beim Einkommen in Schleswig-Holstein.
+
+    '
+- kapitel: Bundesländer
+  titel: Einkommen in den Kreisen
+  grafik: arb-einkommen-kreise
+  reiter: "Einkommen: Spitze und Schluss"
+  varianten: [arb-bip-kreise, arb-einkommen-karte, arb-alq-karte]
+  toc: Kreise im Vergleich
+  text: 'Zwischen den Kreisen liegen die Einkommen weiter auseinander als zwischen den Ländern. Am meisten hatten die Haushalte {j:arb-einkommen-kreise:Deutschland} je Einwohner {top:arb-einkommen-kreise:1:in} zur Verfügung, am wenigsten {bottom:arb-einkommen-kreise:1:in}. Der Durchschnitt für Deutschland lag bei {w:arb-einkommen-kreise:Deutschland:L}.
+
+    '
+- titel: Wirtschaftskraft der Kreise
+  grafik: arb-bip-kreise
+  reiter: Wirtschaftskraft
+  text: 'Zwischen den Kreisen liegt die Wirtschaftsleistung je Einwohner weit auseinander. {j:arb-bip-kreise:DE:S} war sie am höchsten {top:arb-bip-kreise:1:in} und am niedrigsten {bottom:arb-bip-kreise:1:in}. Im Durchschnitt Deutschlands lag sie bei {w:arb-bip-kreise:DE:S}. Fahren Sie mit der Maus über die Karte, um den Wert eines Kreises zu sehen.
+
+    '
+  kapitel: Bundesländer
+- titel: Einkommen auf der Karte
+  grafik: arb-einkommen-karte
+  reiter: "Einkommen: Karte"
+  kapitel: Bundesländer
+  text: 'Die Karte zeigt das Einkommen nach Wohnort. {j:arb-einkommen-karte:DE:S} lag es im Durchschnitt bei {w:arb-einkommen-karte:DE:S} je Einwohner, am höchsten {top:arb-einkommen-karte:1:in} und am niedrigsten {bottom:arb-einkommen-karte:1:in}. Die Spanne ist kleiner als beim BIP, weil Pendler dort wohnen, wo ihr Einkommen zählt, und Sozialleistungen Unterschiede ausgleichen.
+
+    '
+- titel: Arbeitslosigkeit auf der Karte
+  grafik: arb-alq-karte
+  reiter: "Arbeitslosigkeit: Karte"
+  text: '{j:arb-alq-karte:DE:S} lag die Arbeitslosenquote in Deutschland bei {w:arb-alq-karte:DE:S}. Am höchsten war sie {top:arb-alq-karte:1:in}, am niedrigsten {bottom:arb-alq-karte:1:in}. Fahren Sie mit der Maus über die Karte, um den Wert eines Kreises zu sehen.
+
+    '
+  kapitel: Bundesländer

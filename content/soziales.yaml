@@ -1,0 +1,735 @@
+slug: soziales
+titel: Soziale Sicherung
+kurztitel: Soziales
+grafiken:
+- id: arm-vergleich
+  vorbehalt: "Datenbruch 2020: Deutschland hat die Erhebung (EU-SILC) in den Mikrozensus eingegliedert. Werte vor und nach 2020 sind nur eingeschränkt vergleichbar."
+  titel: Armutsgefährdungsquote im Ländervergleich
+  typ: facetten
+  messgroesse: Anteil der Bevölkerung unter 60 % des mittleren Einkommens
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: ilc_li02
+    filter:
+      geo: '@vergleichsgruppe'
+      statinfo: MED_EI
+      rskpovth: B_60
+      unit: PC
+      age: TOTAL
+      sex: T
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  brueche:
+    DE: 2020
+  start: 2005
+  hinweise:
+  - Einkommen bedarfsgewichtet (Äquivalenzeinkommen). Bezugsjahr der Erhebung; die Einkommen stammen aus dem Vorjahr.
+  - Deutschland hat die Erhebung 2020 umgestellt (Mikrozensus mit integriertem EU-SILC). Werte davor und danach sind nur eingeschränkt vergleichbar.
+  nicht_sagt: 'Die Quote misst relative Armut: wer deutlich weniger hat als die Mitte. Steigen alle Einkommen gleich stark, ändert sie sich nicht. Sie sagt nichts über Vermögen.'
+- id: arm-alter
+  vorbehalt: "Datenbruch 2020: Deutschland hat die Erhebung (EU-SILC) in den Mikrozensus eingegliedert. Werte vor und nach 2020 sind nur eingeschränkt vergleichbar."
+  titel: Armutsgefährdung nach Alter in Deutschland
+  nicht_sagt: "Die Schwelle liegt bei 60 % des mittleren Einkommens und ist damit relativ. Sie ist kein Maß für Not. Vermögen fließt nicht ein."
+  typ: linien
+  messgroesse: Armutsgefährdungsquote nach Altersgruppen
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  start: 2005
+  quelle:
+    dataset: ilc_li02
+    filter:
+      geo: DE
+      statinfo: MED_EI
+      rskpovth: B_60
+      unit: PC
+      age:
+      - TOTAL
+      - Y_LT18
+      - Y18-64
+      - Y_GE65
+      sex: T
+  reihen:
+    dim: age
+    labels:
+      TOTAL: Bevölkerung insgesamt
+      Y_LT18: Kinder und Jugendliche unter 18
+      Y18-64: 18 bis 64 Jahre
+      Y_GE65: 65 Jahre und älter
+  referenz: TOTAL
+  brueche:
+    TOTAL: 2020
+    Y_LT18: 2020
+    Y18-64: 2020
+    Y_GE65: 2020
+  bruch_text: Erhebungsumstellung
+- id: arm-transfers
+  vorbehalt: "Datenbruch 2020: Deutschland hat die Erhebung (EU-SILC) in den Mikrozensus eingegliedert. Werte vor und nach 2020 sind nur eingeschränkt vergleichbar."
+  titel: Armutsgefährdung vor und nach Sozialleistungen
+  nicht_sagt: "Der Abstand der Linien zeigt, wie stark Sozialleistungen die Quote senken. Ob die Leistungen ausreichen, zeigt er nicht. Ob Renten als Sozialleistung zählen, ändert das Bild stark."
+  typ: linien
+  messgroesse: Armutsgefährdungsquote in Deutschland, berechnet mit Einkommen vor und nach staatlichen Sozialleistungen
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  start: 2005
+  quelle:
+  - dataset: ilc_li09
+    filter:
+      geo: DE
+      statinfo: MED_EI
+      rskpovth: B_60
+      unit: PC
+      age: TOTAL
+      sex: T
+    als: VOR_ALLEN
+  - dataset: ilc_li10
+    filter:
+      geo: DE
+      statinfo: MED_EI
+      rskpovth: B_60
+      unit: PC
+      age: TOTAL
+      sex: T
+    als: VOR_OHNE_RENTE
+  - dataset: ilc_li02
+    filter:
+      geo: DE
+      statinfo: MED_EI
+      rskpovth: B_60
+      unit: PC
+      age: TOTAL
+      sex: T
+    als: NACH
+  reihen:
+    dim: reihe
+    gruppen:
+      Vor allen Sozialleistungen (auch ohne Renten):
+      - VOR_ALLEN
+      Vor Sozialleistungen, Renten eingerechnet:
+      - VOR_OHNE_RENTE
+      Nach Sozialleistungen:
+      - NACH
+  brueche:
+    Vor allen Sozialleistungen (auch ohne Renten): 2020
+    Vor Sozialleistungen, Renten eingerechnet: 2020
+    Nach Sozialleistungen: 2020
+  bruch_text: Erhebungsumstellung
+  hinweise:
+  - 'Sozialleistungen: unter anderem Arbeitslosengeld, Bürgergeld, Kindergeld, Wohngeld, Elterngeld. Renten und Pensionen zählen in der obersten Linie ebenfalls als Sozialleistung, in der mittleren als Einkommen.'
+- id: arm-gini
+  vorbehalt: "Datenbruch 2020: Deutschland hat die Erhebung (EU-SILC) in den Mikrozensus eingegliedert. Werte vor und nach 2020 sind nur eingeschränkt vergleichbar."
+  titel: Einkommensungleichheit im Ländervergleich
+  typ: facetten
+  messgroesse: Gini-Koeffizient des verfügbaren Äquivalenzeinkommens (0 = alle gleich, 100 = eine Person hat alles)
+  einheit: Gini
+  dezimal: 1
+  start: 2005
+  quelle:
+    dataset: ilc_di12
+    filter:
+      geo: '@vergleichsgruppe'
+      age: TOTAL
+      statinfo: GINI_HND
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  brueche:
+    DE: 2020
+  nicht_sagt: Der Gini-Koeffizient misst die Verteilung der Einkommen. Vermögen sind in Deutschland deutlich ungleicher verteilt als Einkommen und werden hier nicht erfasst.
+- id: arm-s80s20
+  vorbehalt: "Datenbruch 2020: Deutschland hat die Erhebung (EU-SILC) in den Mikrozensus eingegliedert. Werte vor und nach 2020 sind nur eingeschränkt vergleichbar."
+  titel: Einkommen des obersten und untersten Fünftels
+  nicht_sagt: "Das Verhältnis kann gleich bleiben, obwohl alle mehr verdienen. Es erfasst nur Einkommen, kein Vermögen. Sehr hohe Einkommen sind in Haushaltsbefragungen schlecht abgebildet."
+  typ: linien
+  messgroesse: Verhältnis des Gesamteinkommens der reichsten 20 % zu dem der ärmsten 20 % (S80/S20)
+  einheit: Verhältnis
+  dezimal: 2
+  start: 2005
+  quelle:
+    dataset: ilc_di11
+    filter:
+      geo:
+      - DE
+      - EU27_2020
+      age: TOTAL
+      sex: T
+      unit: RAT
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  brueche:
+    DE: 2020
+- id: arm-entbehrung
+  titel: Erhebliche materielle und soziale Entbehrung in der EU
+  nicht_sagt: "Die Liste der 13 Merkmale gilt für alle Länder, auch wenn etwa ein Auto je nach Wohnort unterschiedlich nötig ist. Gezählt wird, wer sich etwas nicht leisten kann, nicht wer darauf verzichtet."
+  typ: balken
+  messgroesse: Anteil der Bevölkerung, die sich mindestens 7 von 13 alltäglichen Dingen nicht leisten kann
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    dataset: ilc_mdsd11
+    filter:
+      geo: '@eu27+EU27_2020'
+      age: TOTAL
+      sex: T
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  hinweise:
+  - 'Zu den 13 Merkmalen zählen unter anderem: die Wohnung angemessen heizen, unerwartete Ausgaben bestreiten, eine Woche Urlaub im Jahr, abgenutzte Möbel ersetzen, ein Auto, ein Internetanschluss.'
+- id: re-ausgaben
+  titel: Rentenausgaben im Ländervergleich
+  nicht_sagt: "Ausgaben in Prozent des BIP sagen nichts über die Höhe der einzelnen Rente. Sie steigen mit dem Anteil Älterer und sinken, wenn die Wirtschaft schneller wächst als die Ausgaben."
+  typ: facetten
+  messgroesse: Ausgaben für Renten und Pensionen aller Systeme in % des BIP
+  einheit: '% des BIP'
+  dezimal: 1
+  veraenderung: pp
+  start: 2000
+  quelle:
+    dataset: spr_exp_pens
+    filter:
+      geo: '@vergleichsgruppe'
+      spdepb: TOTAL
+      spdepm: TOTAL
+      unit: PC_GDP
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  hinweise:
+  - Umfasst Alters-, Hinterbliebenen-, Erwerbsminderungs- und Vorruhestandsrenten aus gesetzlichen, betrieblichen und öffentlichen Systemen (ESSOSS).
+- id: re-ersatzrate
+  vorbehalt: "Datenbruch 2020: Deutschland hat die Erhebung (EU-SILC) in den Mikrozensus eingegliedert. Werte vor und nach 2020 sind nur eingeschränkt vergleichbar."
+  titel: Renten im Verhältnis zu Erwerbseinkommen
+  typ: facetten
+  messgroesse: Mittlere Bruttorente der 65- bis 74-Jährigen in % des mittleren Bruttoerwerbseinkommens der 50- bis 59-Jährigen
+  einheit: '%'
+  dezimal: 0
+  veraenderung: pp
+  skala: 100
+  quelle:
+    dataset: ilc_pnp3
+    filter:
+      geo: '@vergleichsgruppe'
+      sex: T
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  brueche:
+    DE: 2020
+  nicht_sagt: Die Quote vergleicht Renten heutiger Rentner mit Löhnen heutiger Beschäftigter. Sie ist nicht das gesetzliche Rentenniveau der Deutschen Rentenversicherung und berücksichtigt keine Vermögen oder Wohneigentum.
+- id: re-erwerb5564
+  titel: Erwerbstätigkeit der 55- bis 64-Jährigen
+  nicht_sagt: "Die Quote zählt Erwerbstätige, auch mit wenigen Wochenstunden. Sie sagt nichts über das tatsächliche Rentenzugangsalter und nichts darüber, ob der Ruhestand gewollt ist."
+  typ: facetten
+  messgroesse: Erwerbstätige in % der Bevölkerung von 55 bis 64 Jahren
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    dataset: lfsi_emp_a
+    filter:
+      geo: '@vergleichsgruppe'
+      age: Y55-64
+      sex: T
+      unit: PC_POP
+      indic_em: EMP_LFS
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: re-lebenserwartung65
+  ergaenzung:
+  - csv: erg_re-lebenserwartung65.csv
+    name: Destatis
+    titel: Sterbetafel 2025 (Einzeljahr)
+    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/07/PD26_236_12621.html
+    stand: 07.07.2026
+    tabelle: Pressemitteilung Nr. 236
+    hinweis: ''
+  titel: Fernere Lebenserwartung mit 65 Jahren
+  nicht_sagt: "Der Wert ist ein Durchschnitt über alle. Einkommensgruppen und Geschlechter weichen deutlich ab. Er rechnet die Sterblichkeit eines Jahres hoch, wer heute 65 ist, kann länger oder kürzer leben."
+  typ: linien
+  messgroesse: Durchschnittlich verbleibende Lebensjahre im Alter von 65 Jahren in Deutschland
+  einheit: Jahre
+  dezimal: 1
+  start: 1991
+  quelle:
+    dataset: demo_mlexpec
+    filter:
+      geo: DE
+      sex:
+      - F
+      - M
+      age: Y65
+      unit: YR
+  reihen:
+    dim: sex
+    labels:
+      F: Frauen
+      M: Männer
+- id: re-altenquotient
+  titel: Altenquotient im Ländervergleich
+  typ: facetten
+  messgroesse: Menschen ab 65 Jahren je 100 Menschen von 15 bis 64 Jahren
+  einheit: je 100
+  dezimal: 1
+  start: 1991
+  quelle:
+    dataset: demo_pjanind
+    filter:
+      geo: '@vergleichsgruppe'
+      indic_de: OLDDEP1
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Der Quotient zählt alle 15- bis 64-Jährigen, auch wer nicht arbeitet, und alle ab 65, auch wer noch arbeitet. Für die Rentenkasse zählt das Verhältnis von Beitragszahlern zu Rentnern, das davon abweichen kann.
+- id: re-altenquotient-prognose
+  titel: Altenquotient bis 2100 (Vorausberechnung)
+  typ: linien
+  messgroesse: Menschen ab 65 Jahren je 100 Menschen von 15 bis 64 Jahren, Basisvariante der Eurostat-Bevölkerungsvorausberechnung 2023
+  einheit: je 100
+  dezimal: 1
+  quelle:
+    dataset: proj_23ndbi
+    filter:
+      geo:
+      - DE
+      - EU27_2020
+      indic_de: OLDDEP1
+      projection: BSL
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: 'Eine Vorausberechnung ist keine Prognose: Sie zeigt, was geschieht, wenn Geburten, Lebenserwartung und Zuwanderung den Annahmen folgen.'
+- id: arm-quote
+  vorbehalt: "Datenbruch 2020: Deutschland hat die Erhebung (EU-SILC) in den Mikrozensus eingegliedert. Werte vor und nach 2020 sind nur eingeschränkt vergleichbar."
+  titel: Armutsgefährdungsquote Deutschland und EU
+  typ: linien
+  messgroesse: Anteil der Bevölkerung mit einem Einkommen unter 60 % des mittleren Einkommens (nach Sozialleistungen)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  start: 2005
+  quelle:
+    dataset: ilc_li02
+    filter:
+      geo:
+      - DE
+      - EU27_2020
+      statinfo: MED_EI
+      rskpovth: B_60
+      unit: PC
+      age: TOTAL
+      sex: T
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  brueche:
+    DE: 2020
+  hinweise:
+  - Einkommen bedarfsgewichtet (Äquivalenzeinkommen). Bezugsjahr der Erhebung; die Einkommen stammen aus dem Vorjahr.
+  - Deutschland hat die Erhebung 2020 umgestellt (Mikrozensus mit integriertem EU-SILC). Werte davor und danach sind nur eingeschränkt vergleichbar.
+  nicht_sagt: 'Die Quote misst relative Armut: wer deutlich weniger hat als die Mitte. Steigen alle Einkommen gleich stark, ändert sie sich nicht. Sie sagt nichts über Vermögen.'
+- id: re-beitragssatz
+  titel: Beitragssatz der gesetzlichen Rentenversicherung
+  typ: linien
+  messgroesse: Beitragssatz der allgemeinen Rentenversicherung in % des beitragspflichtigen Bruttoentgelts (Arbeitgeber und Beschäftigte zusammen)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: re_beitragssatz.csv
+    name: Bundesamt für Soziale Sicherung; Bundesregierung
+    titel: Beitragssätze ab 1957; Rentenversicherungsbericht 2026, mittlere Variante
+    url: https://www.bundesamtsozialesicherung.de/fileadmin/redaktion/Rentenversicherung/Beitraege/Beitragssaetze_ab_1957.pdf
+    stand: November 2026
+  reihen:
+    dim: reihe
+    labels:
+      IST: Beitragssatz
+      PROGNOSE: Vorausberechnung der Bundesregierung
+  auswahl:
+  - IST
+  - PROGNOSE
+  hinweise:
+  - Bei Änderungen im Laufe eines Jahres (1991, 1999) ist der Satz angegeben, der den größten Teil des Jahres galt.
+  - 'Vorausberechnung aus dem Rentenversicherungsbericht 2026 (mittlere Variante): 18,6 % bis 2027, 19,8 % 2028 und 2029, 19,9 % 2030 und 21,0 % 2040. Die Jahre 2031 bis 2039 sind linear verbunden.'
+  - Nach geltendem Recht soll das Sicherungsniveau vor Steuern bis 2031 nicht unter 48 % fallen (Haltelinie).
+  nicht_sagt: Der Beitragssatz deckt nur einen Teil der Rentenausgaben. Hinzu kommen Zuschüsse aus dem Bundeshaushalt, die in dieser Grafik fehlen.
+- id: soz-mindest-laender
+  titel: Mindestsicherungsquote nach Bundesland
+  typ: balken
+  messgroesse: Empfängerinnen und Empfänger sozialer Mindestsicherungsleistungen in % der Bevölkerung, Jahresende
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    csv: soz_mindest_laender.csv
+    name: Statistische Ämter des Bundes und der Länder
+    titel: Soziale Mindestsicherung, Mindestsicherungsquote
+    tabelle: Sozialberichterstattung B 1.1
+    url: https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Soziales/Mindestsicherung/_inhalt.html
+    stand: Oktober 2026
+  reihen:
+    dim: geo
+    labels:
+      DE1: Baden-Württemberg
+      DE2: Bayern
+      DE3: Berlin
+      DE4: Brandenburg
+      DE5: Bremen
+      DE6: Hamburg
+      DE7: Hessen
+      DE8: Mecklenburg-Vorpommern
+      DE9: Niedersachsen
+      DEA: Nordrhein-Westfalen
+      DEB: Rheinland-Pfalz
+      DEC: Saarland
+      DED: Sachsen
+      DEE: Sachsen-Anhalt
+      DEF: Schleswig-Holstein
+      DEG: Thüringen
+      DE: Deutschland
+  hinweise:
+  - Zur Mindestsicherung zählen Bürgergeld (Regelleistungen nach SGB II), Grundsicherung im Alter und bei Erwerbsminderung, Hilfe zum Lebensunterhalt nach SGB XII und Regelleistungen nach dem Asylbewerberleistungsgesetz. Bevölkerung auf Grundlage des Zensus 2022.
+  - Die Leistungen nach SGB II machten 2025 74 % aller Mindestsicherungsleistungen aus, die Grundsicherung nach SGB XII 18 %.
+  nicht_sagt: Die Quote zählt nur Menschen, die Leistungen tatsächlich beziehen. Wer Anspruch hätte, aber keinen Antrag stellt, fehlt.
+- id: soz-sparquote
+  titel: Sparquote der privaten Haushalte
+  typ: facetten
+  messgroesse: Bruttoersparnis der privaten Haushalte in % ihres verfügbaren Bruttoeinkommens
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: nasa_10_ki
+    filter:
+      geo: '@vergleichsgruppe'
+      na_item: SRG_S14_S15
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Die Quote ist ein Durchschnitt über alle Haushalte. Viele Haushalte mit niedrigem Einkommen sparen wenig oder nichts.
+  start: 2000
+- id: soz-finanzvermoegen
+  titel: Geldvermögen der privaten Haushalte
+  typ: facetten
+  messgroesse: Finanzielles Reinvermögen der privaten Haushalte (Geldvermögen abzüglich Schulden) je Einwohner
+  einheit: €
+  dezimal: 0
+  quelle:
+    dataset: nasa_10_f_bs
+    filter:
+      geo: '@vergleichsgruppe'
+      sector: S14_S15
+      co_nco: NCO
+      na_item: BF90
+      finpos: LIAB
+      unit: MIO_EUR
+  je_einwohner: 1000000
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  hinweise:
+  - 'Je Einwohner: geteilt durch die Bevölkerung am 1. Januar (Eurostat demo_gind). Einschließlich privater Organisationen ohne Erwerbszweck.'
+  nicht_sagt: 'Immobilien und Betriebsvermögen fehlen, damit auch der größte Teil des Vermögens vieler Haushalte. Der Durchschnitt sagt nichts über die Verteilung: Ein großer Teil des Geldvermögens liegt bei wenigen Haushalten.'
+- id: soz-sv-beitraege
+  titel: Beitragssätze der Sozialversicherung
+  typ: flaeche
+  messgroesse: Beitragssätze der vier Zweige der Sozialversicherung in % des Bruttoarbeitsentgelts (Arbeitgeber und Beschäftigte zusammen), die Summe ist der Gesamtsozialversicherungsbeitragssatz
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    csv: soz_sv_beitraege.csv
+    name: Bundesministerium für Arbeit und Soziales; Bundesministerium für Gesundheit; Deutsche Rentenversicherung
+    titel: Beitragssätze in den Zweigen der Sozialversicherung 1995 bis 2025 (Zusammenstellung sozialpolitik-aktuell.de, Abb. II.8); 2026 ergänzt nach geltenden Beitragssätzen
+    url: https://www.sozialpolitik-aktuell.de/files/sozialpolitik-aktuell/_Politikfelder/Finanzierung/Datensammlung/PDF-Dateien/abbII8.pdf
+    stand: Januar 2026 (Zusammenstellung), 2026 ergänzt im November 2026
+  reihen:
+    dim: reihe
+    labels:
+      RV: Rentenversicherung
+      KV: Krankenversicherung (mit durchschnittlichem Zusatzbeitrag)
+      PV: Pflegeversicherung (ohne Zuschlag für Kinderlose)
+      AV: Arbeitslosenversicherung
+  hinweise:
+  - 'Krankenversicherung: bis 2008 durchschnittlicher Beitragssatz, ab 2005 einschließlich Sonderbeitrag von 0,9 %, ab 2015 einschließlich des durchschnittlichen Zusatzbeitrags. Für 2026 gelten 14,6 % allgemeiner Beitragssatz und 2,9 % durchschnittlicher Zusatzbeitrag.'
+  - 'Pflegeversicherung: ohne den Zuschlag für Kinderlose (ab 2005 0,25 %, ab 2022 0,35 %, ab 2023 0,6 %).'
+  - Die Rentenversicherung steht bei 18,6 % seit 2018, die Arbeitslosenversicherung bei 2,6 % seit 2023.
+  nicht_sagt: Die Sätze zählen Arbeitgeber- und Arbeitnehmeranteil zusammen und gelten nur bis zur Beitragsbemessungsgrenze. Auf Einkommen darüber sinkt die prozentuale Belastung. Steuern zeigt die Grafik nicht.
+- id: soz-gkv-zusatzbeitrag
+  titel: Zusatzbeitrag zur gesetzlichen Krankenversicherung
+  typ: linien
+  messgroesse: Durchschnittlicher Zusatzbeitragssatz nach § 242a SGB V in % der beitragspflichtigen Einnahmen, vom Bundesgesundheitsministerium für das jeweilige Jahr festgelegt
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: soz_gkv_zusatzbeitrag.csv
+    name: Bundesministerium für Gesundheit
+    titel: Durchschnittlicher Zusatzbeitragssatz; Beiträge und Tarife
+    url: https://www.bundesgesundheitsministerium.de/beitraege-und-tarife.html
+    stand: Festlegung für 2027 vom Oktober 2026
+  reihen:
+    dim: reihe
+    labels:
+      ZB: Durchschnittlicher Zusatzbeitragssatz
+  hinweise:
+  - Seit 2015 erhebt jede Kasse neben dem allgemeinen Beitragssatz von 14,6 % einen eigenen Zusatzbeitrag. Arbeitgeber und Mitglieder tragen ihn je zur Hälfte.
+  - Der festgelegte Durchschnitt ist eine Rechengröße. Nach Berechnungen des IGES-Instituts erhoben die Kassen Anfang 2026 im Mittel 3,13 %.
+  nicht_sagt: Der Wert ist eine Rechengröße des Ministeriums und kein gemessener Durchschnitt. Er sagt nichts über die Ausgaben je Versichertem und nicht, warum der Satz steigt.
+- id: soz-buergergeld-zeit
+  titel: Menschen in der Grundsicherung für Arbeitsuchende
+  typ: flaeche
+  messgroesse: 'Regelleistungsberechtigte in der Grundsicherung für Arbeitsuchende (SGB II) im Jahresdurchschnitt: Arbeitslosengeld II und Sozialgeld, seit 2023 Bürgergeld'
+  einheit: Mio.
+  dezimal: 1
+  quelle:
+    csv: soz_buergergeld_zeit.csv
+    name: Bundesagentur für Arbeit
+    titel: Strukturen der Grundsicherung SGB II, Zeitreihe Jahreszahlen ab 2005 (Zusammenstellung sozialpolitik-aktuell.de, Abb. III.56)
+    url: https://www.sozialpolitik-aktuell.de/files/sozialpolitik-aktuell/_Politikfelder/Sozialstaat/Datensammlung/PDF-Dateien/abbIII56.pdf
+    stand: Juni 2026
+  reihen:
+    dim: reihe
+    labels:
+      ELB: Erwerbsfähige Leistungsberechtigte
+      NELB: Nicht erwerbsfähige Leistungsberechtigte (überwiegend Kinder unter 15)
+  hinweise:
+  - Die Leistung hieß bis 2022 Arbeitslosengeld II („Hartz IV“) und Sozialgeld, von 2023 bis Juni 2026 Bürgergeld und heißt seit dem 1. Juli 2026 Grundsicherungsgeld.
+  - Die Werte sind auf 0,1 Millionen gerundet, die Summe der beiden Gruppen kann deshalb um 0,1 abweichen. 2005 war das erste Jahr der Leistung.
+  - Nicht erwerbsfähig sind vor allem Kinder unter 15 Jahren.
+  nicht_sagt: Die Zahl zählt Menschen mit Anspruch auf Regelleistung, nicht Arbeitslose. Viele Erwerbsfähige im Bezug arbeiten, sind in Ausbildung oder betreuen Kinder oder Angehörige. Die registrierte Arbeitslosigkeit ist deutlich niedriger.
+- id: soz-inkar-kinder
+  titel: Kinder in der Grundsicherung nach Kreisen
+  typ: balken
+  karte: true
+  messgroesse: Nicht erwerbsfähige Leistungsberechtigte unter 15 Jahren in der Grundsicherung für Arbeitsuchende (SGB II) je 100 Kinder unter 15 Jahren, nach Kreisen und kreisfreien Städten
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: soz_inkar_kinder_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: BBSR, INKAR
+    titel: Statistik der Grundsicherung für Arbeitsuchende der Bundesagentur für Arbeit, INKAR 2025, Datenlizenz Deutschland – Namensnennung 2.0
+    tabelle: INKAR q_newfBGu15_bev
+    url: https://www.inkar.de/
+    stand: INKAR 2025 (Veröffentlichung 15.08.2025)
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - Die Reihe beginnt 2016, weil die Statistik damals umgestellt wurde. Ab Juni 2022 kamen Geflüchtete aus der Ukraine hinzu.
+  - 'Gebietsstand 31.12.2023. Hanau gehört zum Main-Kinzig-Kreis. Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: Der Bezug von Grundsicherung ist nicht dasselbe wie Armut. Familien, die Anspruch haben, aber keinen Antrag stellen, fehlen. Familien knapp über der Grenze, die Wohngeld oder Kinderzuschlag bekommen, zählen ebenfalls nicht mit.
+- id: re-rentenniveau
+  vorbehalt: 'Der Sprung 2021 ist vor allem ein statistischer Effekt: Die Daten zu den beitragspflichtigen Löhnen wurden damals revidiert. Ab 2022 ist er herausgerechnet.'
+  titel: Rentenniveau
+  typ: linien
+  messgroesse: 'Sicherungsniveau vor Steuern: Standardrente nach 45 Beitragsjahren mit Durchschnittslohn in % des Durchschnittslohns, beide nach Abzug der Sozialabgaben und vor Steuern'
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: re_rentenniveau.csv
+    name: Bundesregierung; Deutsche Rentenversicherung
+    titel: Rentenversicherungsbericht 2026 (Bundestagsdrucksache 21/9300), Übersicht B 2.4, mittlere Variante; 1991 bis 2007 Deutsche Rentenversicherung nach Wissenschaftliche Dienste des Bundestags (WD 6 - 033/23)
+    url: https://dserver.bundestag.de/btd/21/093/2109300.pdf
+    stand: November 2026
+  reihen:
+    dim: reihe
+    labels:
+      IST: Rentenniveau
+      PROGNOSE: Vorausberechnung der Bundesregierung
+  auswahl:
+  - IST
+  - PROGNOSE
+  brueche:
+    IST: 2021
+  bruch_text: Revision der Lohndaten
+  ohne_label:
+  - IST
+  referenzlinien:
+  - wert: 48
+    text: 'Haltelinie bis 2031: 48 %'
+  hinweise:
+  - Vorausberechnung nach dem Rentenversicherungsbericht 2026, mittlere Variante. Je nach Entwicklung von Löhnen und Beschäftigung liegt das Rentenniveau 2040 zwischen 46,1 und 46,8 %.
+  nicht_sagt: Das Rentenniveau beschreibt eine Modellrente nach 45 Jahren Arbeit zum Durchschnittslohn. Es sagt nicht, wie viel Prozent des letzten Lohns jemand als Rente bekommt. Sinkt es, fallen die Renten nicht in Euro, sie steigen nur langsamer als die Löhne.
+kurz: Armutsgefährdung, Wirkung der Sozialleistungen, Einkommensungleichheit, Mindestsicherung und Bürgergeld seit 2005, Rentenausgaben, Beitragssatz und Rentenniveau, Altenquotient bis 2100, Sozialabgaben und Krankenkassen-Zusatzbeitrag.
+einleitung: '{w:arm-quote:DE:L} der Menschen in Deutschland galten {j:arm-quote:DE} als armutsgefährdet, im EU-Durchschnitt {w:arm-quote:EU27_2020:L}. Am höchsten ist die Quote bei Menschen ab 65 Jahren. Für Renten und Pensionen gab Deutschland {j:re-ausgaben:DE} {w:re-ausgaben:DE:L} aus. Auf 100 Menschen im erwerbsfähigen Alter kamen {j:re-altenquotient:DE} {z:re-altenquotient:DE:L} Menschen ab 65 Jahren, nach der Vorausberechnung von Eurostat werden es 2050 {z:re-altenquotient-prognose:DE:2050} sein.'
+kacheln:
+- label: Armutsgefährdungsquote
+  wert: '{w:arm-quote:DE:L}'
+  zusatz: '{j:arm-quote:DE}, EU-27: {w:arm-quote:EU27_2020:L}'
+- label: Ab 65 Jahren
+  wert: '{w:arm-alter:Y_GE65:L}'
+  zusatz: 'Kinder unter 18: {w:arm-alter:Y_LT18:L}'
+- label: Rentenausgaben
+  wert: '{w:re-ausgaben:DE:L}'
+  zusatz: '{j:re-ausgaben:DE}, EU-27: {w:re-ausgaben:EU27_2020:L}'
+- label: Altenquotient
+  wert: '{z:re-altenquotient:DE:L}'
+  einheit: ab 65 je 100 im Alter 15–64
+  zusatz: ab 65 je 100 im Alter 15–64, {j:re-altenquotient:DE}
+abschnitte:
+- kapitel: Armut
+  titel: Armutsgefährdung
+  grafik: arm-vergleich
+  text: 'Als armutsgefährdet gilt, wer weniger als 60 % des mittleren bedarfsgewichteten Einkommens zur Verfügung hat. {j:arm-quote:DE} traf das auf {w:arm-quote:DE:L} der Menschen in Deutschland zu, 2005 waren es {w:arm-quote:DE:2005}. Im EU-Durchschnitt lag die Quote bei {w:arm-quote:EU27_2020:L}.
+
+
+    Die Erhebung wurde 2020 umgestellt. Sprünge um dieses Jahr gehen teilweise auf die neue Methode zurück.
+
+
+    Unter den Vergleichsländern war die Armutsgefährdung {j:arm-vergleich:DE} {top:arm-vergleich:2:in} am höchsten, {bottom:arm-vergleich:2:in} am niedrigsten. Deutschland lag mit {w:arm-vergleich:DE:L} nahe am EU-Durchschnitt von {w:arm-vergleich:EU27_2020:L}.'
+- kapitel: Armut
+  titel: Armutsgefährdung nach Alter
+  grafik: arm-alter
+  text: 'Menschen ab 65 Jahren sind in Deutschland häufiger armutsgefährdet als der Durchschnitt: {w:arm-alter:Y_GE65:L} im Jahr {j:arm-alter:Y_GE65}, 2005 waren es {w:arm-alter:Y_GE65:2005}. Bei Kindern und Jugendlichen lag die Quote bei {w:arm-alter:Y_LT18:L}, bei den 18- bis 64-Jährigen bei {w:arm-alter:Y18-64:L}.
+
+    '
+- kapitel: Armut
+  titel: Wirkung der Sozialleistungen
+  grafik: arm-transfers
+  text: 'Ohne staatliche Sozialleistungen und Renten hätten {j:arm-transfers:#0} {w:arm-transfers:#0:L} der Menschen in Deutschland unter der Armutsgefährdungsschwelle gelegen. Zählt man die Renten als Einkommen, wären es {w:arm-transfers:#1:L}. Nach allen Sozialleistungen blieben {w:arm-transfers:#2:L}.
+
+
+    Die Rechnung hält die Schwelle fest und ändert nur das Einkommen. Sie zeigt, wie viel die Leistungen bewirken, nicht was ohne sie tatsächlich geschähe.
+
+    '
+- kapitel: Ungleichheit
+  titel: Einkommensungleichheit
+  grafik: arm-gini
+  text: 'Der Gini-Koeffizient misst, wie gleich die verfügbaren Einkommen verteilt sind. In Deutschland lag er {j:arm-gini:DE} bei {z:arm-gini:DE:L}, im EU-Durchschnitt bei {z:arm-gini:EU27_2020:L}. Gleicher verteilt waren die Einkommen {unter:arm-gini:DE:in}.
+
+    '
+- kapitel: Ungleichheit
+  titel: Oberstes und unterstes Fünftel
+  grafik: arm-s80s20
+  text: 'Das reichste Fünftel der Bevölkerung in Deutschland hatte {j:arm-s80s20:DE} zusammen {z:arm-s80s20:DE:L}-mal so viel Einkommen wie das ärmste Fünftel. Im EU-Durchschnitt war es das {z:arm-s80s20:EU27_2020:L}-Fache.
+
+    '
+- kapitel: Ungleichheit
+  titel: Materielle Entbehrung
+  grafik: arm-entbehrung
+  text: '{w:arm-entbehrung:DE:S} der Menschen in Deutschland konnten sich {j:arm-entbehrung:DE:S} mindestens sieben von dreizehn alltäglichen Dingen nicht leisten, etwa eine angemessen geheizte Wohnung oder eine Woche Urlaub. Im EU-Durchschnitt waren es {w:arm-entbehrung:EU27_2020:S}, am höchsten lag der Anteil {top:arm-entbehrung:1:in}.
+
+    '
+- kapitel: Mindestsicherung
+  titel: Mindestsicherung und Bürgergeld
+  grafik: soz-mindest-laender
+  text: 'Zum Jahresende 2025 erhielten knapp 7,0 Millionen Menschen in Deutschland Leistungen der sozialen Mindestsicherung, {w:soz-mindest-laender:DE:L} der Bevölkerung. Ein Jahr zuvor waren es 8,7 %. Am höchsten ist der Anteil {top:soz-mindest-laender:2:in}, am niedrigsten {bottom:soz-mindest-laender:1:in}.
+
+
+    Den größten Teil macht das Bürgergeld aus. Im Jahresdurchschnitt 2025 bezogen es nach Angaben der Bundesregierung rund 5,32 Millionen Menschen, davon 3,90 Millionen erwerbsfähige Leistungsberechtigte. Die übrigen sind vor allem Kinder unter 15 Jahren. Rund 810.000 Menschen erhielten Bürgergeld zusätzlich zu einem Arbeitseinkommen.'
+- kapitel: Mindestsicherung
+  titel: Entwicklung seit 2005
+  grafik: soz-buergergeld-zeit
+  text: 'Im Jahresdurchschnitt 2025 lebten {summe:soz-buergergeld-zeit:2025} Menschen in der Grundsicherung für Arbeitsuchende, davon {w:soz-buergergeld-zeit:ELB:2025} erwerbsfähig. Den Höchststand erreichte die Leistung 2006 mit {summe:soz-buergergeld-zeit:2006}, den niedrigsten Wert 2022 mit {summe:soz-buergergeld-zeit:2022}.
+
+
+    Die Zahl der Erwerbsfähigen sank von {w:soz-buergergeld-zeit:ELB:2006} im Jahr 2006 auf {w:soz-buergergeld-zeit:ELB:2022} im Jahr 2022. Danach stieg sie mit der Aufnahme von Geflüchteten aus der Ukraine wieder, 2023 auf {w:soz-buergergeld-zeit:ELB:2023}.
+
+    '
+- kapitel: Mindestsicherung
+  titel: Kinder in der Grundsicherung
+  grafik: soz-inkar-kinder
+  text: '{w:soz-inkar-kinder:DE:L} der Kinder unter 15 Jahren lebten {j:soz-inkar-kinder:DE} von Grundsicherung. Am höchsten war der Anteil hier: {top:soz-inkar-kinder:3}. Am niedrigsten war er hier: {bottom:soz-inkar-kinder:3}.'
+- kapitel: Sparen und Vermögen
+  titel: Sparquote
+  grafik: soz-sparquote
+  text: 'Private Haushalte in Deutschland sparten {j:soz-sparquote:DE} {w:soz-sparquote:DE:L} ihres verfügbaren Einkommens, im EU-Durchschnitt {w:soz-sparquote:EU27_2020:L}. Am höchsten war die Quote unter den Vergleichsländern {top:soz-sparquote:1:in}.
+
+    '
+- kapitel: Sparen und Vermögen
+  titel: Geldvermögen
+  grafik: soz-finanzvermoegen
+  text: 'Das Geldvermögen der privaten Haushalte abzüglich ihrer Schulden lag {j:soz-finanzvermoegen:DE} in Deutschland bei {w:soz-finanzvermoegen:DE:L} je Einwohner, im EU-Durchschnitt bei {w:soz-finanzvermoegen:EU27_2020:L}.
+
+    '
+- kapitel: Rente
+  titel: Rentenausgaben
+  grafik: re-ausgaben
+  text: 'Für Renten und Pensionen aller Systeme gab Deutschland {j:re-ausgaben:DE} {w:re-ausgaben:DE:L} aus, die EU im Durchschnitt {w:re-ausgaben:EU27_2020:L}. Höher lagen die Ausgaben unter den Vergleichsländern {ueber:re-ausgaben:DE:in}.
+
+    '
+- kapitel: Rente
+  titel: Beitragssatz
+  grafik: re-beitragssatz
+  reiter: Rentenversicherung
+  text: 'Seit 2018 liegt der Beitragssatz zur Rentenversicherung bei {w:re-beitragssatz:IST:L}. Am höchsten war er 1997 und 1998 mit {w:re-beitragssatz:IST:1997}. Nach der Vorausberechnung der Bundesregierung bleibt er bis 2027 stabil und steigt 2028 auf {w:re-beitragssatz:PROGNOSE:2028}. Bis 2040 erwartet die Bundesregierung {w:re-beitragssatz:PROGNOSE:2040}.
+
+
+    Der Anstieg folgt aus dem Altenquotienten: Wenn die geburtenstarken Jahrgänge in Rente gehen, kommen auf jeden Beitragszahler mehr Rentnerinnen und Rentner. Gleichzeitig soll das Sicherungsniveau vor Steuern bis 2031 nicht unter 48 % fallen.'
+- kapitel: Rente
+  titel: Rentenniveau
+  grafik: re-rentenniveau
+  text: 'Wer 45 Jahre lang zum Durchschnittslohn gearbeitet hat, bekam {j:re-rentenniveau:IST} eine Rente in Höhe von {w:re-rentenniveau:IST:L} des Durchschnittslohns, beides nach Sozialabgaben und vor Steuern. {j:re-rentenniveau:IST:1991} waren es {w:re-rentenniveau:IST:1991}.
+
+
+    Bis 2031 darf das Rentenniveau nach geltendem Recht nicht unter 48 % fallen. Danach sinkt es nach der Vorausberechnung der Bundesregierung langsam, bis 2040 auf {w:re-rentenniveau:PROGNOSE:2040}.'
+- kapitel: Rente
+  titel: Renten im Verhältnis zu Erwerbseinkommen
+  grafik: re-ersatzrate
+  text: 'Die mittlere Bruttorente der 65- bis 74-Jährigen erreichte {j:re-ersatzrate:DE} in Deutschland {w:re-ersatzrate:DE:L} des mittleren Bruttoerwerbseinkommens der 50- bis 59-Jährigen, im EU-Durchschnitt {w:re-ersatzrate:EU27_2020:L}. Höher lag das Verhältnis unter den Vergleichsländern {ueber:re-ersatzrate:DE:in}.
+
+    '
+- kapitel: Rente
+  titel: Erwerbstätigkeit Älterer
+  grafik: re-erwerb5564
+  text: '{w:re-erwerb5564:DE:L} der 55- bis 64-Jährigen waren {j:re-erwerb5564:DE} erwerbstätig, 2009 waren es {w:re-erwerb5564:DE:2009}. Höher lag die Quote unter den Vergleichsländern {ueber:re-erwerb5564:DE:in}.
+
+    '
+- kapitel: Rente
+  titel: Lebenserwartung mit 65
+  grafik: re-lebenserwartung65
+  text: 'Eine 65-jährige Frau konnte in Deutschland {j:re-lebenserwartung65:F} mit weiteren {z:re-lebenserwartung65:F:L} Lebensjahren rechnen, ein 65-jähriger Mann mit {z:re-lebenserwartung65:M:L}. 1991 waren es {z:re-lebenserwartung65:F:1991} und {z:re-lebenserwartung65:M:1991} Jahre. Längere Lebenserwartung bedeutet bei gleichem Rentenalter längere Rentenbezugszeiten.
+
+    '
+- kapitel: Finanzierungsbasis der Rente
+  titel: Altenquotient
+  grafik: re-altenquotient
+  text: '{j:re-altenquotient:DE} kamen in Deutschland {z:re-altenquotient:DE:L} Menschen ab 65 Jahren auf 100 Menschen zwischen 15 und 64, im EU-Durchschnitt {z:re-altenquotient:EU27_2020:L}. Höher lag der Wert unter den Vergleichsländern {ueber:re-altenquotient:DE:in}.
+
+    '
+- kapitel: Finanzierungsbasis der Rente
+  titel: Altenquotient bis 2100
+  grafik: re-altenquotient-prognose
+  text: 'Nach der Basisvariante der Eurostat-Vorausberechnung von 2023 steigt der Altenquotient in Deutschland bis 2040 auf {z:re-altenquotient-prognose:DE:2040} und bis 2070 auf {z:re-altenquotient-prognose:DE:2070}. Am stärksten steigt der Wert bis Mitte der 2030er Jahre, wenn die geburtenstarken Jahrgänge das Rentenalter erreichen.
+
+    '
+
+- kapitel: Sozialabgaben
+  titel: Gesamtbeitrag zur Sozialversicherung
+  grafik: soz-sv-beitraege
+  reiter: Gesamtbeitrag
+  varianten: [soz-gkv-zusatzbeitrag, re-beitragssatz]
+  toc: Beiträge zur Sozialversicherung
+  text: 'Der Gesamtsozialversicherungsbeitragssatz liegt 2026 bei {summe:soz-sv-beitraege:2026}, 1995 waren es {summe:soz-sv-beitraege:1995}. Davon entfallen {w:soz-sv-beitraege:RV:2026} auf die Rentenversicherung und {w:soz-sv-beitraege:KV:2026} auf die Krankenversicherung einschließlich durchschnittlichem Zusatzbeitrag. Arbeitslosen- und Pflegeversicherung kommen auf {w:soz-sv-beitraege:AV:2026} und {w:soz-sv-beitraege:PV:2026}.
+
+
+    Der Rentenbeitrag ist seit 2018 unverändert. Den Anstieg seit 2019 tragen vor allem Kranken- und Pflegeversicherung: Die Krankenversicherung stieg von {w:soz-sv-beitraege:KV:2019} auf {w:soz-sv-beitraege:KV:2026}, die Pflegeversicherung von 3,05 % auf {w:soz-sv-beitraege:PV:2026}.
+
+    '
+- kapitel: Sozialabgaben
+  titel: Zusatzbeitrag der Krankenkassen
+  grafik: soz-gkv-zusatzbeitrag
+  reiter: Krankenkassen-Zusatzbeitrag
+  text: 'Der allgemeine Beitragssatz zur gesetzlichen Krankenversicherung liegt seit 2015 bei 14,6 %. Dazu kommt der Zusatzbeitrag der Kasse. Das Bundesgesundheitsministerium legt jedes Jahr einen Durchschnitt fest: {w:soz-gkv-zusatzbeitrag:ZB:2015} für 2015, {w:soz-gkv-zusatzbeitrag:ZB:2026} für 2026 und {w:soz-gkv-zusatzbeitrag:ZB:2027} für 2027.
+
+
+    Den stärksten Sprung gab es 2025: Der Durchschnitt stieg gegenüber 2024 um {pabs:soz-gkv-zusatzbeitrag:ZB:2024:2025}.
+
+    '

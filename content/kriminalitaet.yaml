@@ -1,0 +1,288 @@
+slug: kriminalitaet
+titel: Kriminalität und Sicherheit
+kurztitel: Sicherheit
+grafiken:
+- id: kr-faelle
+  vorbehalt: "Datenbruch 2024: Seit April 2024 sind Besitz und Anbau von Cannabis teilweise legal. Viele Delikte fallen damit weg, Werte ab 2024 sind nur eingeschränkt mit früheren vergleichbar."
+  titel: Polizeilich erfasste Straftaten
+  typ: linien
+  messgroesse: Von der Polizei erfasste Straftaten (Hellfeld), ohne Staatsschutz- und Verkehrsdelikte
+  einheit: Mio.
+  skala: 1.0e-06
+  dezimal: 2
+  quelle:
+    csv: pks_faelle.csv
+    name: BMI/IMK
+    titel: Polizeiliche Kriminalstatistik 2025, Ausgewählte Zahlen im Überblick
+    tabelle: Tab. 7.1-T01, 7.2-T01
+    stand: April 2026
+  reihen:
+    dim: reihe
+    labels:
+      INSG: Straftaten insgesamt
+      OHNE_AUSL: ohne ausländerrechtliche Verstöße
+  ereignisse:
+  - 2020
+  brueche:
+    INSG: 2024
+    OHNE_AUSL: 2024
+  bruch_text: Cannabisgesetz ab 1.4.2024
+  hinweise:
+  - Ausländerrechtliche Verstöße (z. B. unerlaubte Einreise oder unerlaubter Aufenthalt) können nur Nichtdeutsche begehen. Deshalb weist die PKS beide Reihen aus.
+  - Seit dem 1. April 2024 sind Besitz und Anbau von Cannabis teilweise legal. Die Fallzahlen ab 2024 sind deshalb mit früheren Jahren nur eingeschränkt vergleichbar.
+  nicht_sagt: Die PKS zählt nur Taten, die der Polizei bekannt werden. Wie viele Taten tatsächlich geschehen, zeigen Opferbefragungen wie „Sicherheit und Kriminalität in Deutschland“ (SKiD). Steigende Zahlen können auch auf mehr Anzeigen oder mehr Kontrollen zurückgehen.
+- id: kr-aq
+  vorbehalt: "Datenbruch 2024: Cannabisdelikte waren fast immer aufgeklärt, weil die Polizei sie bei Kontrollen selbst entdeckt. Seit der Teillegalisierung im April 2024 fallen viele davon weg, das senkt die Aufklärungsquote, ohne dass die Polizei schlechter ermittelt."
+  titel: Aufklärungsquote
+  typ: linien
+  messgroesse: Anteil der aufgeklärten an den erfassten Fällen
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: pks_aq.csv
+    name: BMI/IMK
+    titel: Polizeiliche Kriminalstatistik 2025, Ausgewählte Zahlen im Überblick
+    tabelle: Tab. 7.1-T01, 7.2-T01
+    stand: April 2026
+  reihen:
+    dim: reihe
+    labels:
+      INSG: Straftaten insgesamt
+      OHNE_AUSL: ohne ausländerrechtliche Verstöße
+  brueche:
+    INSG: 2024
+    OHNE_AUSL: 2024
+  bruch_text: Cannabisgesetz
+  nicht_sagt: 'Aufgeklärt heißt: Es gibt eine namentlich bekannte tatverdächtige Person. Ob sie verurteilt wird, sagt die Quote nicht.'
+- id: kr-veraenderung
+  titel: Entwicklung ausgewählter Straftatengruppen
+  nicht_sagt: "Die Polizeiliche Kriminalstatistik zählt angezeigte oder von der Polizei erkannte Taten. Mehr erfasste Fälle können auch mehr Anzeigen oder mehr Kontrollen bedeuten."
+  typ: balken
+  messgroesse: Veränderung der erfassten Fälle in %
+  einheit: '%'
+  dezimal: 1
+  zeit: perioden
+  quelle:
+    csv: pks_veraenderung.csv
+    name: BMI/IMK
+    titel: Polizeiliche Kriminalstatistik 2025, Ausgewählte Zahlen im Überblick
+    tabelle: Tab. 3.1-T01
+    stand: April 2026
+  reihen:
+    dim: reihe
+    labels:
+      NPS: Neue psychoaktive Stoffe
+      JUGPORN: Jugendpornografische Inhalte
+      LEISTB: Leistungsbetrug
+      CBKARTE: Computerbetrug mit Kartendaten
+      URHEBER: Urheberrechtsverstöße
+      VERGEW: Vergewaltigung, schwere sexuelle Übergriffe
+      BELSEX: Sexuelle Beleidigung
+      MORD: Mord, Totschlag, Tötung auf Verlangen
+      WED: Wohnungseinbruch
+      WAFFG: Verstöße gegen das Waffengesetz
+      AUFENTH: Aufenthalts-, Asyl-, Freizügigkeitsrecht
+      RAUSCH: Rauschgiftkriminalität
+      AUSSP: Ausspähen, Abfangen von Daten
+      BETRUG: Betrug
+      STRASSE: Straßenkriminalität
+      RAUB: Raub
+      DIEBST: Diebstahl insgesamt
+  hinweise:
+  - 'Auswahl der PKS: Straftatengruppen mit einer Veränderung von mindestens 5 % und mehr als 1.000 Fällen gegenüber dem Vorjahr. 2019 dient als letztes Jahr vor der Pandemie zum Vergleich.'
+  - 'Rauschgiftkriminalität: Rückgang vor allem durch die Teillegalisierung von Cannabis.'
+- id: kr-gewalt
+  titel: Gewaltkriminalität
+  nicht_sagt: "Die Zahlen beruhen auf Anzeigen und Kontrollen. Ob die Gewalt zugenommen hat oder häufiger angezeigt wird, lässt sich daraus nicht ablesen. Absolute Fallzahlen steigen auch mit der Bevölkerung."
+  typ: balken
+  messgroesse: Erfasste Fälle der Gewaltkriminalität und ausgewählter enthaltener Delikte
+  einheit: Fälle
+  dezimal: 0
+  zeit: perioden
+  sortierung: keine
+  quelle:
+    csv: pks_gewalt.csv
+    name: BMI/IMK
+    titel: Polizeiliche Kriminalstatistik 2025, Ausgewählte Zahlen im Überblick
+    tabelle: Tab. 4.4-T01a und Text Kap. 4.4.1
+    stand: April 2026
+  reihen:
+    dim: reihe
+    labels:
+      GEWALT: Gewaltkriminalität insgesamt
+      GEFKV: Gefährliche und schwere Körperverletzung
+      RAUB: Raub
+      VERGEW: Vergewaltigung, schwere sexuelle Übergriffe
+      MORD: Mord, Totschlag, Tötung auf Verlangen
+  hinweise:
+  - Gewaltkriminalität umfasst Mord, Totschlag, Vergewaltigung und schwere sexuelle Übergriffe, Raub, Körperverletzung mit Todesfolge, gefährliche und schwere Körperverletzung, erpresserischen Menschenraub, Geiselnahme und Angriffe auf den Luft- und Seeverkehr. Einfache Körperverletzung zählt nicht dazu.
+  - Für die gefährliche und schwere Körperverletzung nennt der Bericht keinen Wert für 2019.
+  - Bei Raubdelikten wurden laut Dunkelfeldstudie SKiD 2024 nur etwa 40 % der Opfererlebnisse der Polizei bekannt.
+- id: kr-tv
+  titel: Tatverdächtige nach Staatsangehörigkeit
+  typ: flaeche
+  messgroesse: Ermittelte Tatverdächtige bei Straftaten insgesamt ohne ausländerrechtliche Verstöße
+  einheit: Mio.
+  skala: 1.0e-06
+  dezimal: 2
+  quelle:
+    csv: pks_tv.csv
+    name: BMI/IMK
+    titel: Polizeiliche Kriminalstatistik 2025, Ausgewählte Zahlen im Überblick
+    tabelle: Tab. 7.5-T02
+    stand: April 2026
+  reihen:
+    dim: reihe
+    gruppen:
+      Deutsche Tatverdächtige:
+      - DT
+      Nichtdeutsche Tatverdächtige:
+      - NDT
+  hinweise:
+  - Nichtdeutsche Tatverdächtige umfassen auch Personen ohne Wohnsitz in Deutschland, etwa Durchreisende, Touristen oder Grenzpendler.
+  - Eine Person zählt in einem Jahr nur einmal, auch bei mehreren Taten.
+  nicht_sagt: Tatverdächtig heißt nicht verurteilt. Unterschiede zwischen Gruppen hängen auch von Alter, Geschlecht, Wohnort, sozialer Lage und Anzeigeverhalten ab, die PKS rechnet diese Einflüsse nicht heraus.
+- id: kr-tvbz
+  titel: Tatverdächtige bei Gewaltkriminalität je 100.000 Einwohner
+  typ: balken
+  messgroesse: Tatverdächtigenbelastungszahl (TVBZ) Gewaltkriminalität nach Altersgruppe und Staatsangehörigkeit, nur in Deutschland ansässige Tatverdächtige ab 8 Jahren
+  einheit: je 100.000
+  dezimal: 0
+  zeit: perioden
+  sortierung: keine
+  farben:
+    DT_: var(--s1)
+    NDT_: var(--s2)
+  legende:
+  - label: Deutsche
+    color: var(--s1)
+  - label: Nichtdeutsche
+    color: var(--s2)
+  quelle:
+    csv: pks_tvbz_gewalt.csv
+    name: BMI/IMK
+    titel: Polizeiliche Kriminalstatistik 2025, Ausgewählte Zahlen im Überblick
+    tabelle: Tab. 6.5-T03
+    stand: April 2026
+  reihen:
+    dim: reihe
+    labels:
+      DT_INSG: Insgesamt, deutsch
+      NDT_INSG: Insgesamt, nichtdeutsch
+      DT_KIND: Kinder 8–13, deutsch
+      NDT_KIND: Kinder 8–13, nichtdeutsch
+      DT_JUG: Jugendliche 14–17, deutsch
+      NDT_JUG: Jugendliche 14–17, nichtdeutsch
+      DT_HER: Heranwachsende 18–20, deutsch
+      NDT_HER: Heranwachsende 18–20, nichtdeutsch
+      DT_ERW: Erwachsene ab 21, deutsch
+      NDT_ERW: Erwachsene ab 21, nichtdeutsch
+  hinweise:
+  - 'TVBZ: in Deutschland ansässige Tatverdächtige ab 8 Jahren je 100.000 Einwohner der jeweiligen Gruppe ab 8 Jahren. Personen ohne Wohnsitz in Deutschland sind nicht enthalten.'
+  nicht_sagt: Die Zahl vergleicht Gruppen, die sich in Alter, Geschlecht, Wohnort und sozialer Lage unterscheiden, ohne diese Unterschiede herauszurechnen. Tatverdächtig heißt nicht verurteilt.
+- id: kr-toetung-eu
+  titel: Vorsätzliche Tötungsdelikte in der EU
+  nicht_sagt: "Die Raten beruhen auf der Registrierung der Polizei nach nationalen Verfahren. In kleinen Ländern bewirken wenige Fälle große Ausschläge."
+  typ: balken
+  messgroesse: Von der Polizei registrierte vorsätzliche Tötungen je 100.000 Einwohner
+  einheit: je 100.000
+  dezimal: 2
+  quelle:
+    dataset: crim_off_cat
+    filter:
+      geo: '@eu27'
+      iccs: ICCS0101
+      unit: P_HTHAB
+  reihen:
+    dim: geo
+  hinweise:
+  - Internationale Klassifikation (ICCS), vollendete Taten. Weicht von der PKS-Abgrenzung „Mord, Totschlag und Tötung auf Verlangen“ ab, die auch Versuche zählt.
+- id: kr-gefangene-eu
+  titel: Gefangene in der EU
+  typ: balken
+  messgroesse: Personen im Strafvollzug und in Untersuchungshaft je 100.000 Einwohner
+  einheit: je 100.000
+  dezimal: 0
+  quelle:
+    dataset: crim_pris_cap
+    filter:
+      geo: '@eu27'
+      indic_cr: PRIS_ACT_CAP
+      unit: P_HTHAB
+  reihen:
+    dim: geo
+  nicht_sagt: Die Quote hängt von Strafrecht, Strafmaß und Untersuchungshaft ab und sagt wenig über die Kriminalität eines Landes.
+kurz: Erfasste Straftaten, Aufklärungsquote, Gewaltkriminalität, Tatverdächtige und Vergleich mit der EU.
+einleitung: 'Die Polizei erfasste {j:kr-faelle:INSG} in Deutschland {w:kr-faelle:INSG:L} Straftaten, {dabs:kr-faelle:INSG:2024:L} weniger als im Vorjahr. Ein Teil des Rückgangs geht auf die Teillegalisierung von Cannabis zurück. Die Gewaltkriminalität sank auf {z:kr-gewalt:GEWALT:2025} Fälle, lag aber {dabs:kr-gewalt:GEWALT:2019:2025} über 2019. Alle Zahlen beschreiben das Hellfeld: Taten, die der Polizei bekannt werden.'
+kacheln:
+- label: Erfasste Straftaten
+  wert: '{w:kr-faelle:INSG:L}'
+  zusatz: '{j:kr-faelle:INSG}, Vorjahr {w:kr-faelle:INSG:2024}'
+- label: Aufklärungsquote
+  wert: '{w:kr-aq:INSG:L}'
+  zusatz: '{j:kr-aq:INSG}, 2011: {w:kr-aq:INSG:2011}'
+- label: Gewaltkriminalität
+  wert: '{z:kr-gewalt:GEWALT:2025} Fälle'
+  zusatz: '2019: {z:kr-gewalt:GEWALT:2019}'
+abschnitte:
+- kapitel: Straftaten
+  titel: Erfasste Straftaten
+  grafik: kr-faelle
+  text: '{j:kr-faelle:INSG} registrierte die Polizei {w:kr-faelle:INSG:L} Straftaten, 2011 waren es {w:kr-faelle:INSG:2011}. Den niedrigsten Stand im Zeitraum gab es {j:kr-faelle:INSG:min} mit {w:kr-faelle:INSG:min}, als die Pandemie das öffentliche Leben einschränkte. Ohne ausländerrechtliche Verstöße, die nur Nichtdeutsche begehen können, waren es {j:kr-faelle:OHNE_AUSL} {w:kr-faelle:OHNE_AUSL:L}.
+
+
+    Seit April 2024 sind Besitz und Anbau von Cannabis teilweise erlaubt. Die Zahlen ab 2024 sind deshalb mit den Vorjahren nur eingeschränkt vergleichbar.
+
+    '
+- kapitel: Straftaten
+  titel: Aufklärungsquote
+  grafik: kr-aq
+  text: '{w:kr-aq:INSG:L} der erfassten Fälle galten {j:kr-aq:INSG} als aufgeklärt, 2011 waren es {w:kr-aq:INSG:2011}. Den Höchststand erreichte die Quote {j:kr-aq:INSG:max} mit {w:kr-aq:INSG:max}.
+
+    '
+- kapitel: Straftaten
+  titel: Ausgewählte Straftatengruppen
+  grafik: kr-veraenderung
+  text: 'Gegenüber 2024 stiegen unter anderem Vergewaltigungen und schwere sexuelle Übergriffe ({z:kr-veraenderung:VERGEW:2025 ggü. 2024} %), Wohnungseinbrüche ({z:kr-veraenderung:WED:2025 ggü. 2024} %) sowie Mord, Totschlag und Tötung auf Verlangen ({z:kr-veraenderung:MORD:2025 ggü. 2024} %). Deutlich zurück gingen Rauschgiftdelikte ({z:kr-veraenderung:RAUSCH:2025 ggü. 2024} %) und Verstöße gegen das Aufenthalts- und Asylrecht ({z:kr-veraenderung:AUFENTH:2025 ggü. 2024} %).
+
+
+    Mit der Periodenauswahl lässt sich der Vergleich mit 2019, dem letzten Jahr vor der Pandemie, anzeigen. Die stärksten Anstiege gegenüber 2019 gab es bei jugendpornografischen Inhalten und Computerbetrug mit Kartendaten.
+
+    '
+- kapitel: Gewalt und Tatverdächtige
+  titel: Gewaltkriminalität
+  grafik: kr-gewalt
+  text: '{z:kr-gewalt:GEWALT:2025} Fälle von Gewaltkriminalität erfasste die Polizei {j:kr-gewalt:GEWALT}, {dabs:kr-gewalt:GEWALT:2024:2025} weniger als im Vorjahr und {dabs:kr-gewalt:GEWALT:2019:2025} mehr als 2019. Den größten Teil machen gefährliche und schwere Körperverletzungen aus ({z:kr-gewalt:GEFKV:2025} Fälle). Mord, Totschlag und Tötung auf Verlangen, einschließlich Versuchen, wurden {z:kr-gewalt:MORD:2025}-mal erfasst.
+
+    '
+- kapitel: Gewalt und Tatverdächtige
+  titel: Tatverdächtige nach Staatsangehörigkeit
+  grafik: kr-tv
+  text: 'Bei Straftaten ohne ausländerrechtliche Verstöße ermittelte die Polizei {j:kr-tv:#0} {summe:kr-tv:L} Tatverdächtige. {w:kr-tv:#0:L} hatten die deutsche Staatsangehörigkeit, {w:kr-tv:#1:L} nicht. Der Anteil Nichtdeutscher lag damit bei {anteil:kr-tv:#1:L}. Zum Vergleich: Am 1. Januar {j:mig-staatsangehoerigkeit:#0} hatten {summe:mig-staatsangehoerigkeit:L} Menschen in Deutschland eine ausländische Staatsangehörigkeit.
+
+
+    Die beiden Zahlen sind nur eingeschränkt vergleichbar: Zu den nichtdeutschen Tatverdächtigen zählen auch Menschen ohne Wohnsitz in Deutschland. Die folgende Grafik rechnet deshalb nur mit ansässigen Tatverdächtigen.
+
+    '
+- kapitel: Gewalt und Tatverdächtige
+  titel: Belastung nach Alter und Staatsangehörigkeit
+  grafik: kr-tvbz
+  text: 'Je 100.000 Einwohner ab 8 Jahren wurden {j:kr-tvbz:DT_INSG} {z:kr-tvbz:DT_INSG:2025} deutsche und {z:kr-tvbz:NDT_INSG:2025} nichtdeutsche Personen einer Gewalttat verdächtigt. In beiden Gruppen ist die Belastung bei Jugendlichen und Heranwachsenden am höchsten.
+
+
+    Die PKS bezeichnet die Unterschiede als erheblich und erklärt sie mit mehreren Faktoren: Einstellungen, die Gewalt rechtfertigen, belastende Erfahrungen und Lebensbedingungen, etwa im Zusammenhang mit Flucht, und einem höheren Anteil junger Männer in der Bevölkerung ohne deutsche Staatsangehörigkeit (PKS 2025, Kapitel 6.4).
+
+    '
+- kapitel: EU-Vergleich
+  titel: Tötungsdelikte im EU-Vergleich
+  grafik: kr-toetung-eu
+  text: 'Nach internationaler Abgrenzung registrierte die Polizei in Deutschland {j:kr-toetung-eu:DE:S} {z:kr-toetung-eu:DE:S} vollendete vorsätzliche Tötungen je 100.000 Einwohner. Unter den {n:kr-toetung-eu} EU-Staaten mit Daten lag Deutschland auf Platz {r:kr-toetung-eu:DE}, am höchsten war der Wert {top:kr-toetung-eu:1:in}.
+
+    '
+- kapitel: EU-Vergleich
+  titel: Gefangene im EU-Vergleich
+  grafik: kr-gefangene-eu
+  text: 'Je 100.000 Einwohner saßen in Deutschland {j:kr-gefangene-eu:DE:S} {z:kr-gefangene-eu:DE:S} Menschen in Haft. Die höchsten Werte hatten {top:kr-gefangene-eu:3:ohne:nom}.
+
+    '

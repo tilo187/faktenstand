@@ -1,0 +1,645 @@
+slug: bevoelkerung
+titel: Bevölkerung und Migration
+kurztitel: Bevölkerung
+grafiken:
+- id: bev-insgesamt
+  vorbehalt: "Bis 1990 nur früheres Bundesgebiet. Nach den Zensus 2011 und 2022 wurde die Bevölkerungszahl korrigiert, diese Sprünge sind keine echte Veränderung."
+  titel: Bevölkerung Deutschlands
+  nicht_sagt: "Die Linie zeigt den Bestand. Ob Geburten, Sterbefälle oder Zu- und Abwanderung die Änderung treiben, zeigen andere Grafiken auf dieser Seite."
+  typ: linien
+  messgroesse: Einwohnerinnen und Einwohner am 1. Januar
+  einheit: Mio.
+  skala: 1.0e-06
+  dezimal: 1
+  quelle:
+    dataset: demo_gind
+    filter:
+      geo: DE
+      indic_de: JAN
+  reihen:
+    dim: geo
+  brueche:
+    DE: 1991
+  bruch_text: ab 1991 vereintes Deutschland
+  hinweise:
+  - 'Gebietsstand: bis 1990 früheres Bundesgebiet (ohne DDR), ab 1991 Deutschland. Die Linie ist deshalb zwischen 1990 und 1991 unterbrochen.'
+  - Die Fortschreibung wurde nach den Zensus-Erhebungen 2011 und 2022 korrigiert (wirksam zum 1. Januar 2011 bzw. 2023). Diese Sprünge sind Korrekturen der Zählung, keine Bevölkerungsveränderung.
+- id: bev-komponenten
+  titel: Natürlicher Saldo und Wanderungssaldo
+  typ: linien
+  messgroesse: Lebendgeborene minus Sterbefälle sowie Zuwanderung minus Abwanderung
+  einheit: Tsd.
+  skala: 0.001
+  dezimal: 0
+  achse_null: true
+  start: 1991
+  quelle:
+  - dataset: demo_gind
+    filter:
+      geo: DE
+      indic_de: NATGROW
+    als: NAT
+  - dataset: migr_imm1ctz
+    filter:
+      geo: DE
+      citizen: TOTAL
+      age: TOTAL
+      sex: T
+      agedef: COMPLET
+      unit: NR
+    als: IMM
+  - dataset: migr_emi1ctz
+    filter:
+      geo: DE
+      citizen: TOTAL
+      age: TOTAL
+      sex: T
+      agedef: COMPLET
+      unit: NR
+    als: EMI
+  reihen:
+    dim: reihe
+    gruppen:
+      Natürlicher Saldo:
+      - NAT
+      Wanderungssaldo:
+      - IMM
+      - -EMI
+  hinweise:
+  - 'Wanderungen nach UN-Definition: gezählt wird, wer mindestens zwölf Monate im Land bleibt oder es für mindestens zwölf Monate verlässt. Die Wanderungsstatistik von Destatis zählt dagegen alle An- und Abmeldungen und weist deshalb höhere Zu- und Fortzüge aus.'
+  - Wanderungssaldo bei Eurostat für Deutschland erst ab 2009 verfügbar.
+  nicht_sagt: Ein positiver Wanderungssaldo sagt nichts über die Zusammensetzung der Zuwanderung (Arbeit, Familie, Flucht, Studium).
+- id: bev-laender
+  titel: Bevölkerungsentwicklung der Bundesländer
+  nicht_sagt: "Der Index zeigt Wachstum in Prozent. Ein gleich hohes Plus bedeutet in Bremen weit weniger Menschen als in Nordrhein-Westfalen. Ob Geburten, Zuwanderung oder Umzüge zwischen den Ländern dahinterstehen, zeigt die Grafik nicht."
+  typ: facetten
+  messgroesse: Bevölkerung am 1. Januar, Index
+  einheit: Index 2000 = 100
+  index_basis: 2000
+  einheit_absolut: Mio.
+  skala_absolut: 1.0e-06
+  dezimal_absolut: 2
+  dezimal: 1
+  quelle:
+    dataset: demo_r_d2jan
+    filter:
+      geo: '@bundeslaender+DE'
+      sex: T
+      age: TOTAL
+      unit: NR
+  reihen:
+    dim: geo
+  referenz: DE
+  start: 2000
+  hinweise:
+  - Index statt absoluter Zahl, weil die Länder sehr unterschiedlich groß sind (Bremen rund 0,7 Mio., Nordrhein-Westfalen rund 18 Mio.). Die absoluten Werte stehen in der Tabelle und im CSV.
+- id: bev-geburten-sterbefaelle
+  vorbehalt: "Bis 1990 nur früheres Bundesgebiet, ab 1991 vereintes Deutschland."
+  titel: Lebendgeborene und Sterbefälle
+  nicht_sagt: "Die Differenz beider Linien ist nur ein Teil der Bevölkerungsentwicklung. Zu- und Abwanderung kommen hinzu und haben in vielen Jahren stärker gewirkt."
+  typ: linien
+  messgroesse: Anzahl je Kalenderjahr
+  einheit: Tsd.
+  skala: 0.001
+  dezimal: 0
+  quelle:
+    dataset: demo_gind
+    filter:
+      geo: DE
+      indic_de:
+      - LBIRTH
+      - DEATH
+  reihen:
+    dim: indic_de
+    labels:
+      LBIRTH: Lebendgeborene
+      DEATH: Sterbefälle
+  brueche:
+    LBIRTH: 1991
+    DEATH: 1991
+  bruch_text: ab 1991 vereintes Deutschland
+  hinweise:
+  - 'Gebietsstand: bis 1990 früheres Bundesgebiet (ohne DDR), ab 1991 Deutschland.'
+  - Für einzelne Jahre vor 1991 weist Eurostat keine Sterbefälle aus; die Linie hat dort Lücken.
+- id: bev-fertilitaet
+  ergaenzung:
+  - csv: erg_bev-fertilitaet.csv
+    name: Destatis
+    titel: Zusammengefasste Geburtenziffer 2025
+    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/07/PD26_230_12.html
+    stand: 01.07.2026
+    tabelle: Pressemitteilung Nr. 230
+    hinweis: Für 2024 nennt Destatis 1,35, Eurostat 1,36. Die Vergleichsländer enden bei 2024.
+  titel: Zusammengefasste Geburtenziffer im Ländervergleich
+  typ: facetten
+  messgroesse: Kinder je Frau
+  einheit: Kinder je Frau
+  dezimal: 2
+  quelle:
+    dataset: demo_find
+    filter:
+      geo: '@vergleichsgruppe'
+      indic_de: TOTFERRT
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  referenzlinien:
+  - wert: 2.1
+    text: Bestandserhaltungsniveau rund 2,1
+  start: 2000
+  nicht_sagt: Die Geburtenziffer eines Jahres beschreibt, wie viele Kinder eine Frau bekäme, wenn die Verhältnisse dieses Jahres ihr Leben lang gälten. Verschiebt sich das Alter bei der Geburt, sinkt die Ziffer vorübergehend, auch wenn am Ende gleich viele Kinder geboren werden.
+- id: bev-lebenserwartung
+  titel: Lebenserwartung bei Geburt im Ländervergleich
+  typ: facetten
+  messgroesse: Lebenserwartung bei Geburt, Frauen und Männer zusammen
+  einheit: Jahre
+  dezimal: 1
+  quelle:
+    dataset: demo_mlexpec
+    filter:
+      geo: '@vergleichsgruppe'
+      sex: T
+      age: Y_LT1
+      unit: YR
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  start: 2000
+  nicht_sagt: 'Die Lebenserwartung bei Geburt ist eine Momentaufnahme: Sie unterstellt, dass die heutigen Sterberaten ein Leben lang gelten. Künftiger medizinischer Fortschritt ist nicht eingerechnet.'
+- id: bev-65plus
+  titel: Anteil der Menschen ab 65 Jahren
+  nicht_sagt: "Der Anteil steigt auch dann, wenn die Zahl der Älteren gleich bleibt und die jüngeren Jahrgänge schrumpfen. Er sagt nichts über Gesundheit oder Erwerbstätigkeit der Älteren."
+  typ: facetten
+  messgroesse: Anteil der Bevölkerung ab 65 Jahren am 1. Januar
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    dataset: demo_pjanind
+    filter:
+      geo: '@vergleichsgruppe'
+      indic_de: PC_Y65_MAX
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  start: 1991
+- id: bev-medianalter
+  titel: Medianalter in der EU
+  typ: balken
+  messgroesse: Medianalter der Bevölkerung am 1. Januar
+  einheit: Jahre
+  dezimal: 1
+  quelle:
+    dataset: demo_pjanind
+    filter:
+      geo: '@eu27+EU27_2020'
+      indic_de: MEDAGEPOP
+  reihen:
+    dim: geo
+  start: 1991
+  referenz: EU27_2020
+  nicht_sagt: 'Das Medianalter teilt die Bevölkerung in zwei gleich große Hälften. Es reagiert träge: Auch hohe Zuwanderung junger Menschen verschiebt es nur langsam.'
+- id: mig-auslandsgeboren-vergleich
+  titel: Im Ausland geborene Bevölkerung im Ländervergleich
+  typ: facetten
+  messgroesse: Im Ausland geborene Personen in % der Bevölkerung
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: migr_pop3ctb
+    filter:
+      geo: '@vergleichsgruppe'
+      c_birth:
+      - FOR
+      - TOTAL
+      age: TOTAL
+      sex: T
+      unit: NR
+  quote:
+    dim: c_birth
+    zaehler: FOR
+    nenner: TOTAL
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: 'Im Ausland geboren heißt nicht ausländisch: Viele sind eingebürgert, darunter Spätaussiedler. Umgekehrt sind in Deutschland geborene Kinder ausländischer Eltern hier nicht erfasst.'
+- id: mig-staatsangehoerigkeit
+  titel: Ausländische Staatsangehörige in Deutschland
+  typ: flaeche
+  messgroesse: Personen mit ausländischer Staatsangehörigkeit am 1. Januar
+  einheit: Mio.
+  skala: 1.0e-06
+  dezimal: 1
+  quelle:
+    dataset: migr_pop1ctz
+    filter:
+      geo: DE
+      citizen:
+      - EU27_2020_FOR
+      - NEU27_2020_FOR
+      age: TOTAL
+      sex: T
+      unit: NR
+  reihen:
+    dim: citizen
+    gruppen:
+      Staatsangehörige anderer EU-Staaten:
+      - EU27_2020_FOR
+      Staatsangehörige von Nicht-EU-Staaten:
+      - NEU27_2020_FOR
+  nicht_sagt: Die Staatsangehörigkeit sagt nichts über den Geburtsort. Eingebürgerte Zugewanderte zählen als Deutsche, in Deutschland geborene Kinder ausländischer Eltern teils als Ausländer.
+- id: mig-asyl
+  titel: Asylerstanträge in Deutschland
+  typ: linien
+  messgroesse: Erstanträge auf internationalen Schutz je Kalenderjahr
+  einheit: Tsd.
+  skala: 0.001
+  dezimal: 0
+  achse_null: true
+  quelle:
+    dataset: migr_asyappctza
+    filter:
+      geo: DE
+      citizen: TOTAL
+      applicant: FRST
+      sex: T
+      age: TOTAL
+      unit: PER
+  reihen:
+    dim: geo
+  hinweise:
+  - Kriegsflüchtlinge aus der Ukraine stellen in der Regel keinen Asylantrag. Sie erhalten vorübergehenden Schutz nach der EU-Richtlinie 2001/55/EG und sind hier nicht enthalten.
+  monatlich: mig-asyl-monat
+  nicht_sagt: Die Zahl zählt Anträge. Wie viele Antragsteller Schutz erhalten, zeigt die Schutzquote. Ausreisen, Abschiebungen und den Verbleib der Menschen erfasst sie nicht.
+- id: mig-asyl-eu
+  titel: Asylerstanträge je Einwohner in der EU
+  typ: balken
+  messgroesse: Erstanträge auf internationalen Schutz je 1.000 Einwohner
+  einheit: je 1.000 Einwohner
+  dezimal: 1
+  je_einwohner: 1000
+  quelle:
+    dataset: migr_asyappctza
+    filter:
+      geo: '@eu27+EU27_2020'
+      citizen: TOTAL
+      applicant: FRST
+      sex: T
+      age: TOTAL
+      unit: PER
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Die Rangliste bezieht die Anträge auf die Einwohnerzahl. In absoluten Zahlen ergibt sich eine andere Reihenfolge, weil große Länder mehr Anträge erhalten.
+- id: mig-schutzquote
+  titel: Anteil positiver Asylentscheidungen
+  typ: linien
+  messgroesse: Positive Entscheidungen in % aller erstinstanzlichen Entscheidungen über Asylanträge
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: migr_asydcfsta
+    filter:
+      geo:
+      - DE
+      - EU27_2020
+      citizen: TOTAL
+      sex: T
+      age: TOTAL
+      decision:
+      - POS
+      - TOTAL
+      unit: PER
+  quote:
+    dim: decision
+    zaehler: POS
+    nenner: TOTAL
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Die Quote hängt stark davon ab, aus welchen Ländern die Antragsteller kommen. Erfolgreiche Klagen gegen Ablehnungen sind nicht enthalten, die bereinigte Schutzquote liegt deshalb höher.
+- id: mig-einbuergerung
+  ergaenzung:
+  - csv: erg_mig-einbuergerung.csv
+    name: Destatis
+    titel: Einbürgerungen 2025, vorläufig
+    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/06/PD26_186_125.html
+    stand: 03.06.2026
+    tabelle: Pressemitteilung Nr. 186
+    hinweis: Für 2024 nennt Destatis 292.000, Eurostat 288.670.
+  titel: Einbürgerungen in Deutschland
+  typ: linien
+  messgroesse: Erwerb der deutschen Staatsangehörigkeit je Kalenderjahr
+  einheit: Tsd.
+  skala: 0.001
+  dezimal: 0
+  achse_null: true
+  quelle:
+    dataset: migr_acq
+    filter:
+      geo: DE
+      citizen: TOTAL
+      agedef: COMPLET
+      age: TOTAL
+      sex: T
+      unit: NR
+  reihen:
+    dim: geo
+  nicht_sagt: Ein Teil des Anstiegs geht auf die Reform des Staatsangehörigkeitsrechts vom Juni 2024 zurück. Sie verkürzte die Mindestaufenthaltsdauer und erlaubt seither generell die doppelte Staatsangehörigkeit.
+- id: mig-erwerbstaetigkeit
+  vorbehalt: "Datenbruch 2020: Deutschland hat die Arbeitskräfteerhebung in den neu gestalteten Mikrozensus eingegliedert. Werte vor und nach 2020 sind nur eingeschränkt vergleichbar."
+  titel: Erwerbstätigenquote nach Staatsangehörigkeit
+  typ: linien
+  messgroesse: Erwerbstätige in % der Bevölkerung von 20 bis 64 Jahren in Deutschland
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  start: 2005
+  quelle:
+    dataset: lfsa_ergan
+    filter:
+      geo: DE
+      citizen:
+      - NAT
+      - EU27_2020_FOR
+      - NEU27_2020_FOR
+      age: Y20-64
+      sex: T
+      unit: PC
+  reihen:
+    dim: citizen
+    labels:
+      NAT: Deutsche Staatsangehörige
+      EU27_2020_FOR: Staatsangehörige anderer EU-Staaten
+      NEU27_2020_FOR: Staatsangehörige von Nicht-EU-Staaten
+  brueche:
+    NAT: 2020
+    EU27_2020_FOR: 2020
+    NEU27_2020_FOR: 2020
+  bruch_text: Erhebungsumstellung
+  nicht_sagt: Die Quote unterscheidet weder nach Aufenthaltsdauer noch nach Fluchtgrund. Wer erst kurz im Land ist, darf häufig noch nicht arbeiten oder besucht Sprachkurse.
+- id: mig-auslandsgeboren
+  titel: Anteil der im Ausland geborenen Bevölkerung
+  typ: linien
+  messgroesse: Im Ausland geborene Personen in % der Bevölkerung am 1. Januar
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: migr_pop3ctb
+    filter:
+      geo:
+      - DE
+      - EU27_2020
+      c_birth:
+      - FOR
+      - TOTAL
+      age: TOTAL
+      sex: T
+      unit: NR
+  quote:
+    dim: c_birth
+    zaehler: FOR
+    nenner: TOTAL
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: 'Im Ausland geboren heißt nicht ausländisch: Viele sind eingebürgert, darunter Spätaussiedler. Umgekehrt sind in Deutschland geborene Kinder ausländischer Eltern hier nicht erfasst.'
+- id: mig-asyl-monat
+  nicht_sagt: "Monatszahlen schwanken mit Jahreszeit und Fluchtrouten. Gezählt werden Anträge. Wer Schutz erhält, wie viele Menschen ausreisen oder abgeschoben werden, zeigt die Zahl nicht."
+  titel: Asylerstanträge monatlich
+  typ: linien
+  messgroesse: Erstanträge auf internationalen Schutz je Monat
+  einheit: Personen
+  dezimal: 0
+  zeit: monat
+  achse_null: true
+  quelle:
+    dataset: migr_asyappctzm
+    filter:
+      geo: DE
+      citizen: TOTAL
+      sex: T
+      age: TOTAL
+      applicant: FRST
+      unit: PER
+      sinceTimePeriod: 2019-01
+  reihen:
+    dim: geo
+- id: bev-dichte-kreise
+  titel: Bevölkerungsdichte der Kreise
+  typ: balken
+  karte: true
+  messgroesse: Einwohner je Quadratkilometer nach Kreisen und kreisfreien Städten (NUTS 3)
+  einheit: je km²
+  dezimal: 0
+  quelle:
+    dataset: demo_r_d3dens
+    filter:
+      geo: '@nuts3_de+DE'
+      unit: PER_KM2
+      sinceTimePeriod: '2015'
+  reihen:
+    dim: geo
+    labels:
+      DE: Deutschland
+  referenz: DE
+  hinweise:
+  - 'Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: Kreisfreie Städte sind von Natur aus dichter besiedelt als Landkreise. Die Karte zeigt deshalb vor allem, wo Städte liegen.
+- id: bev-alter-karte
+  titel: Durchschnittsalter in den Kreisen
+  typ: balken
+  karte: true
+  messgroesse: Durchschnittsalter der Bevölkerung am 31.12. nach Kreisen und kreisfreien Städten (NUTS 3)
+  einheit: Jahre
+  dezimal: 1
+  quelle:
+    csv: reg_alter_kreise.csv
+    namen: reg_bip_kreise_namen.csv
+    name: Statistische Ämter des Bundes und der Länder
+    titel: Fortschreibung des Bevölkerungsstandes, Durchschnittsalter der Bevölkerung (Regionaldatenbank Deutschland)
+    tabelle: 12411-07-01-4
+    url: https://www.regionalstatistik.de/genesis/online?operation=table&code=12411-07-01-4
+    stand: Abruf 16.11.2026
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - 'Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: Das Durchschnittsalter hängt stark von Hochschulen und Kasernen ab. Studentenstädte wirken jung, auch wenn das Umland älter ist.
+- id: bev-inkar-prognose
+  vorbehalt: Prognose des Bundesinstituts für Bau-, Stadt- und Raumforschung (BBSR), keine gemessene Entwicklung.
+  titel: Bevölkerung in den Kreisen bis 2045
+  typ: balken
+  karte: true
+  zeit: perioden
+  messgroesse: Erwartete Veränderung der Einwohnerzahl von 2022 bis 2045 (Raumordnungsprognose 2045), nach Kreisen und kreisfreien Städten
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: bev_inkar_prognose_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: BBSR, INKAR
+    titel: Raumordnungsprognose des BBSR, INKAR 2025, Datenlizenz Deutschland – Namensnennung 2.0
+    tabelle: INKAR e_bev2245_rop45
+    url: https://www.inkar.de/
+    stand: INKAR 2025 (Veröffentlichung 15.08.2025)
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - Das BBSR rechnet mit Geburten, Sterbefällen, Zuwanderung aus dem Ausland und den Umzügen zwischen den Kreisen. Es ist eine eigene Prognose und nicht die Vorausberechnung des Statistischen Bundesamts.
+  - 'Gebietsstand 31.12.2023. Hanau gehört zum Main-Kinzig-Kreis. Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: Eine Prognose schreibt fort, was sich zuletzt beobachten ließ, vor allem Geburten, Sterbefälle und Umzüge. Neue Fabriken, neue Bahnlinien oder eine andere Zuwanderung können das Bild ändern.
+kurz: Bevölkerungszahl, Geburten und Lebenserwartung, Alterung, Zuwanderung, Asyl und Einbürgerungen.
+einleitung: 'Am 1. Januar {j:bev-insgesamt:DE} lebten {w:bev-insgesamt:DE:L} Menschen in Deutschland. In jedem Jahr seit der Wiedervereinigung sind mehr Menschen gestorben, als Kinder geboren wurden. Gewachsen ist die Bevölkerung durch Zuwanderung: {w:mig-auslandsgeboren:DE:L} der Einwohner sind im Ausland geboren, im EU-Durchschnitt {w:mig-auslandsgeboren:EU27_2020:L}. {j:mig-einbuergerung:DE} wurden {w:mig-einbuergerung:DE:L} Menschen eingebürgert, so viele wie nie seit Beginn der Reihe.'
+kacheln:
+- label: Einwohner
+  wert: '{w:bev-insgesamt:DE:L}'
+  zusatz: am 1. Januar {j:bev-insgesamt:DE}
+- label: Anteil ab 65 Jahren
+  wert: '{w:bev-65plus:DE:L}'
+  zusatz: '1991: {w:bev-65plus:DE:1991}'
+- label: Im Ausland geboren
+  wert: '{w:mig-auslandsgeboren:DE:L}'
+  zusatz: 'der Bevölkerung, EU-27: {w:mig-auslandsgeboren:EU27_2020:L}'
+- label: Asylerstanträge
+  wert: '{ytd:mig-asyl-monat:DE}'
+  zusatz: 'Januar bis {j:mig-asyl-monat:DE} (Eurostat); Gesamtjahr {j:mig-asyl:DE}: {w:mig-asyl:DE:L}, Höchststand {j:mig-asyl:DE:max}: {w:mig-asyl:DE:max}'
+abschnitte:
+- kapitel: Bevölkerungsentwicklung
+  titel: Bevölkerungszahl
+  grafik: bev-insgesamt
+  text: 'Am 1. Januar {j:bev-insgesamt:DE} hatte Deutschland {w:bev-insgesamt:DE:L} Einwohnerinnen und Einwohner, am 1. Januar 1991 waren es {w:bev-insgesamt:DE:1991}. Den bisher höchsten Stand erreichte die Zahl {j:bev-insgesamt:DE:max} mit {w:bev-insgesamt:DE:max}. Bis 1990 zeigt die Linie das frühere Bundesgebiet ohne die DDR.
+
+
+    Der Knick 2011 geht auf den Zensus 2011 zurück: Die Volkszählung korrigierte die fortgeschriebene Einwohnerzahl um rund 1,5 Millionen nach unten. Auch der Zensus 2022 senkte die Zahl. In der Grafik überlagert sich diese Korrektur mit der hohen Zuwanderung aus der Ukraine, deshalb ist 2023 nur ein leichter Rückgang zu sehen.
+
+    '
+- titel: Wo die Menschen leben
+  grafik: bev-dichte-kreise
+  reiter: Bevölkerungsdichte
+  varianten: [bev-alter-karte]
+  toc: Bevölkerung in den Kreisen
+  text: 'Im Durchschnitt lebten {j:bev-dichte-kreise:DE:S} in Deutschland {z:bev-dichte-kreise:DE:S} Menschen auf einem Quadratkilometer. Am dichtesten besiedelt war {top:bev-dichte-kreise:1:ohne}, am dünnsten {bottom:bev-dichte-kreise:1:ohne}.
+
+    '
+  kapitel: Bevölkerungsentwicklung
+- titel: Wo die Älteren leben
+  grafik: bev-alter-karte
+  reiter: Durchschnittsalter
+  text: '{j:bev-alter-karte:DE:S} betrug das Durchschnittsalter in Deutschland {w:bev-alter-karte:DE:S}. Am ältesten war die Bevölkerung {top:bev-alter-karte:1:in}, am jüngsten {bottom:bev-alter-karte:1:in}.
+
+    '
+  kapitel: Bevölkerungsentwicklung
+- kapitel: Bevölkerungsentwicklung
+  titel: Natürlicher Saldo und Wanderung
+  grafik: bev-komponenten
+  text: 'Der natürliche Saldo (Geburten minus Sterbefälle) lag {j:bev-komponenten:#0} bei {w:bev-komponenten:#0:L}. Der Wanderungssaldo nach UN-Definition betrug {w:bev-komponenten:#1:L} im Jahr {j:bev-komponenten:#1}.
+
+
+    Die höchsten Wanderungssalden fielen in die Jahre 2015 ({w:bev-komponenten:#1:2015}) und 2022 ({w:bev-komponenten:#1:2022}), als viele Schutzsuchende aus Syrien, Afghanistan und dem Irak beziehungsweise aus der Ukraine kamen.
+
+    '
+- kapitel: Bevölkerungsentwicklung
+  titel: Bundesländer
+  grafik: bev-laender
+  text: 'Seit 2000 sind vor allem die Stadtstaaten und der Süden gewachsen: Am stärksten zugelegt haben {top:bev-laender:3:ohne}. In Hamburg leben heute {dabs:bev-laender:DE6:2000:L} mehr Menschen als 2000. Die ostdeutschen Flächenländer haben dagegen Einwohner verloren, Sachsen-Anhalt {dabs:bev-laender:DEE:2000:L}, Thüringen {dabs:bev-laender:DEG:2000:L}.
+
+
+    Die Werte sind als Index dargestellt, damit kleine und große Länder vergleichbar sind. Mit dem Schalter „absolut“ erscheinen die Einwohnerzahlen.
+
+    '
+- kapitel: Bevölkerungsentwicklung
+  titel: Wo die Bevölkerung wächst und schrumpft
+  grafik: bev-inkar-prognose
+  text: 'Bis 2045 bleibt die Einwohnerzahl Deutschlands nach der Prognose des BBSR fast gleich, aber die Menschen verteilen sich anders. Am stärksten wachsen: {top:bev-inkar-prognose:3}. Am stärksten schrumpfen: {bottom:bev-inkar-prognose:3}.'
+- kapitel: Geburten und Lebenserwartung
+  titel: Geburten und Sterbefälle
+  grafik: bev-geburten-sterbefaelle
+  text: '{j:bev-geburten-sterbefaelle:#0} wurden in Deutschland {w:bev-geburten-sterbefaelle:#0:L} Kinder geboren, {w:bev-geburten-sterbefaelle:#1:L} Menschen starben. Im früheren Bundesgebiet gab es die meisten Geburten {j:bev-geburten-sterbefaelle:#0:max} mit {w:bev-geburten-sterbefaelle:#0:max}, auf dem Höhepunkt der Babyboomer-Jahrgänge. Weil die Bevölkerung altert, steigt die Zahl der Sterbefälle seit Jahren.
+
+    '
+- kapitel: Geburten und Lebenserwartung
+  titel: Geburtenziffer
+  grafik: bev-fertilitaet
+  text: 'Die zusammengefasste Geburtenziffer lag {j:bev-fertilitaet:DE} in Deutschland bei {z:bev-fertilitaet:DE:L} Kindern je Frau, im EU-Durchschnitt {j:bev-fertilitaet:EU27_2020} bei {z:bev-fertilitaet:EU27_2020:L}. Damit eine Bevölkerung ohne Zuwanderung stabil bleibt, wären rund 2,1 nötig. Diesen Wert erreicht keines der Vergleichsländer.
+
+
+    In Deutschland lag die Ziffer zuletzt 2016 bei {z:bev-fertilitaet:DE:2016}. Seitdem ist sie gesunken, wie in fast allen Vergleichsländern.
+
+    '
+- kapitel: Geburten und Lebenserwartung
+  titel: Lebenserwartung
+  grafik: bev-lebenserwartung
+  text: 'Ein {j:bev-lebenserwartung:DE} in Deutschland geborenes Kind kann mit {z:bev-lebenserwartung:DE:L} Lebensjahren rechnen, wenn die Sterblichkeit dieses Jahres sein Leben lang gälte. Das liegt {wenn:bev-lebenserwartung:DE:EU27_2020:L:über|unter} dem EU-Durchschnitt von {z:bev-lebenserwartung:EU27_2020:L} Jahren. Unter den {n:bev-lebenserwartung} Vergleichsländern ist die Lebenserwartung nur {unter:bev-lebenserwartung:DE:in} niedriger.
+
+    '
+- kapitel: Alterung
+  titel: Alterung
+  grafik: bev-65plus
+  text: 'Am 1. Januar {j:bev-65plus:DE} waren {w:bev-65plus:DE:L} der Menschen in Deutschland 65 Jahre oder älter, 1991 waren es {w:bev-65plus:DE:1991}. Unter den Vergleichsländern ist der Anteil nur {ueber:bev-65plus:DE:in} höher.
+
+    '
+- kapitel: Alterung
+  titel: Medianalter in der EU
+  grafik: bev-medianalter
+  text: 'Die Hälfte der Menschen in Deutschland ist älter als {w:bev-medianalter:DE:S}, die andere Hälfte jünger. Im EU-Durchschnitt liegt das Medianalter bei {z:bev-medianalter:EU27_2020:S} Jahren. Unter den 27 EU-Staaten hat Italien die älteste Bevölkerung (Medianalter {w:bev-medianalter:IT:S}), Irland die jüngste ({w:bev-medianalter:IE:S}).
+
+    '
+- kapitel: Zuwanderung
+  titel: Im Ausland geborene Bevölkerung
+  grafik: mig-auslandsgeboren-vergleich
+  text: 'Am 1. Januar {j:mig-auslandsgeboren:DE} waren {w:mig-auslandsgeboren:DE:L} der Menschen in Deutschland im Ausland geboren, 2011 waren es {w:mig-auslandsgeboren:DE:2011}. Im EU-Durchschnitt lag der Anteil bei {w:mig-auslandsgeboren:EU27_2020:L}.
+
+
+    Unter den Vergleichsländern ist der Anteil der im Ausland Geborenen {ueber:mig-auslandsgeboren-vergleich:DE:in} höher als in Deutschland. Am niedrigsten ist er {bottom:mig-auslandsgeboren-vergleich:1:in}.'
+- kapitel: Zuwanderung
+  titel: Ausländische Staatsangehörige
+  grafik: mig-staatsangehoerigkeit
+  text: 'Am 1. Januar {j:mig-staatsangehoerigkeit:#0} lebten {summe:mig-staatsangehoerigkeit:L} Menschen mit ausländischer Staatsangehörigkeit in Deutschland. {w:mig-staatsangehoerigkeit:#0:L} davon hatten die Staatsangehörigkeit eines anderen EU-Staates, {w:mig-staatsangehoerigkeit:#1:L} die eines Nicht-EU-Staates.
+
+    '
+- kapitel: Asyl
+  titel: Asylanträge
+  grafik: mig-asyl
+  text: '{j:mig-asyl:DE} stellten {w:mig-asyl:DE:L} Menschen in Deutschland erstmals einen Asylantrag. Den Höchststand gab es {j:mig-asyl:DE:max} mit {w:mig-asyl:DE:max}. Geflüchtete aus der Ukraine erhalten ohne Asylverfahren vorübergehenden Schutz und sind in dieser Zahl nicht enthalten.
+
+
+    Aktuell: Im {j:mig-asyl-monat:DE} stellten {z:mig-asyl-monat:DE:L} Menschen erstmals einen Asylantrag in Deutschland, im Vorjahresmonat {z:mig-asyl-monat:DE:L-12}. Die Ansicht „Monate“ zeigt die letzten fünf Jahre.
+
+
+    Nach der eigenen Statistik des Bundesamts für Migration und Flüchtlinge stellten von Januar bis Oktober 2026 56.942 Menschen einen Erstantrag, im Oktober 4.437 (BAMF, Antrags-, Entscheidungs- und Bestandsstatistik). Das BAMF zählt anders als Eurostat, im August 2026 etwa 3.799 Erstanträge gegenüber 3.135 bei Eurostat. Die Zahlen sind deshalb nicht direkt vergleichbar.
+
+    '
+- kapitel: Asyl
+  titel: Asylanträge je Einwohner in der EU
+  grafik: mig-asyl-eu
+  text: 'Bezogen auf die Einwohnerzahl gingen {j:mig-asyl-eu:DE:S} in Deutschland {z:mig-asyl-eu:DE:S} Erstanträge je 1.000 Einwohner ein, im EU-Durchschnitt {z:mig-asyl-eu:EU27_2020:S}. Am höchsten war der Wert {top:mig-asyl-eu:1:in}. Mit der Periodenauswahl lassen sich frühere Jahre vergleichen, etwa 2016.
+
+    '
+- kapitel: Asyl
+  titel: Schutzquote
+  grafik: mig-schutzquote
+  text: '{j:mig-schutzquote:DE} endeten {w:mig-schutzquote:DE:L} der erstinstanzlichen Asylentscheidungen in Deutschland mit einem Schutzstatus, im EU-Durchschnitt {w:mig-schutzquote:EU27_2020:L}. Die Quote hängt stark von den Herkunftsländern der Antragsteller ab.
+
+    '
+- kapitel: Integration
+  titel: Einbürgerungen
+  grafik: mig-einbuergerung
+  text: '{j:mig-einbuergerung:DE} erhielten {w:mig-einbuergerung:DE:L} Menschen die deutsche Staatsangehörigkeit, 2021 waren es {w:mig-einbuergerung:DE:2021}. Seit Juni 2024 ist eine Einbürgerung in der Regel nach fünf statt acht Jahren möglich.
+
+    '
+- kapitel: Integration
+  titel: Erwerbstätigkeit nach Staatsangehörigkeit
+  grafik: mig-erwerbstaetigkeit
+  text: 'Von den 20- bis 64-Jährigen mit deutscher Staatsangehörigkeit waren {j:mig-erwerbstaetigkeit:NAT} {w:mig-erwerbstaetigkeit:NAT:L} erwerbstätig. Bei Staatsangehörigen anderer EU-Staaten waren es {w:mig-erwerbstaetigkeit:EU27_2020_FOR:L}, bei Staatsangehörigen von Nicht-EU-Staaten {w:mig-erwerbstaetigkeit:NEU27_2020_FOR:L}. 2005 lag der Wert für Nicht-EU-Staatsangehörige bei {w:mig-erwerbstaetigkeit:NEU27_2020_FOR:2005}.
+
+    '

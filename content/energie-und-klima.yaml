@@ -1,0 +1,899 @@
+slug: energie-und-klima
+titel: Energie, Klima und Umwelt
+kurztitel: Energie und Umwelt
+grafiken:
+- id: en-strommix
+  titel: Stromerzeugung nach Energieträgern
+  nicht_sagt: "Die Grafik zeigt, was in Deutschland erzeugt wird. Stromimporte und -exporte fehlen, der Mix des verbrauchten Stroms kann deshalb abweichen."
+  typ: flaeche
+  messgroesse: Bruttostromerzeugung
+  einheit: TWh
+  skala: 0.001
+  dezimal: 0
+  quelle:
+    dataset: nrg_bal_peh
+    filter:
+      geo: DE
+      unit: GWH
+      nrg_bal: GEP
+  reihen:
+    dim: siec
+    gruppen:
+      Braunkohle:
+      - C0220
+      - C0330
+      Steinkohle und Kuppelgase:
+      - C0000X0350-0370
+      - C0350-0370
+      - -C0220
+      - -C0330
+      Erdgas:
+      - G3000
+      Kernenergie:
+      - N900H
+      Wind:
+      - RA300
+      Photovoltaik:
+      - RA420
+      Biomasse:
+      - BIOE
+      Wasserkraft:
+      - RA100
+    rest:
+      code: TOTAL
+      label: Sonstige (Öl, Abfall u. a.)
+  farben_fest: true
+  hinweise:
+  - Bruttostromerzeugung einschließlich Eigenverbrauch der Kraftwerke und Erzeugung der Industrie.
+- id: en-strommix-netto
+  titel: Öffentliche Nettostromerzeugung nach Energieträgern
+  nicht_sagt: "Die Grafik zeigt die Erzeugung der öffentlichen Versorgung. Erzeugung der Industrie für den eigenen Bedarf und Stromimporte fehlen, der Anteil erneuerbarer Energien am Verbrauch kann deshalb abweichen."
+  typ: flaeche
+  messgroesse: Nettostromerzeugung der öffentlichen Stromversorgung (ohne Eigenverbrauch der Kraftwerke, ohne Erzeugung der Industrie für den Eigenbedarf)
+  einheit: TWh
+  dezimal: 0
+  quelle:
+    csv: en_strommix_netto.csv
+    name: Fraunhofer ISE, Energy-Charts
+    titel: Öffentliche Nettostromerzeugung Deutschland
+    tabelle: public_power
+    url: https://api.energy-charts.info/public_power?country=de
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: reihe
+  farben_fest: true
+  hinweise:
+  - 'Eigene Reihe neben der Eurostat-Grafik: Energy-Charts weist die Nettoerzeugung aus, Eurostat die Bruttoerzeugung. Beide Reihen sind deshalb nicht direkt vergleichbar.'
+  - Energy-Charts beziffert den Anteil erneuerbarer Energien an der Erzeugung für 2025 auf 62,0 %. Hier sind Wind, Photovoltaik, Biomasse und Wasserkraft zusammengefasst, Geothermie und der erneuerbare Teil des Abfalls stehen unter Sonstige.
+- id: en-zubau-wind
+  titel: Ausbau der Windenergie gegenüber dem EEG-Ziel
+  typ: linien
+  messgroesse: 'Installierte Leistung der Windenergie in Deutschland zum Jahresende (laufendes Jahr: aktueller Stand)'
+  einheit: GW
+  dezimal: 0
+  quelle:
+    csv: en_zubau.csv
+    name: Fraunhofer ISE, Energy-Charts
+    titel: Installierte Netto-Leistung, Ausbauziele nach EEG 2023
+    tabelle: installed_power
+    url: https://api.energy-charts.info/installed_power?country=de
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: reihe
+    labels:
+      Wind an Land: Wind an Land
+      Wind auf See: Wind auf See
+      EEG-Ziel Wind an Land: EEG-Ziel Wind an Land
+      Ziel Wind auf See: Ziel Wind auf See (30 GW)
+  auswahl:
+  - Wind an Land
+  - Wind auf See
+  - EEG-Ziel Wind an Land
+  - Ziel Wind auf See
+  hinweise:
+  - Das Bundeswirtschaftsministerium nennt als Ziele für 2030 115 GW Windenergie an Land, 215 GW Photovoltaik und mindestens 30 GW Wind auf See. Die Zwischenwerte für 2024, 2026 und 2028 stammen aus Energy-Charts (EEG 2023), das Ministerium nennt dafür keine Zahlen. Der Zielpfad ist zwischen den Stützjahren linear verbunden. Für Wind auf See nennt das Gesetz nur den Wert für 2030 (mindestens 30 GW). Die Linie verbindet den aktuellen Stand geradlinig mit diesem Ziel und ist keine amtliche Zwischenvorgabe.
+  - Die Ziele sind Bruttoleistung am Jahresende. Wenn alte Anlagen vom Netz gehen, wächst die installierte Leistung weniger als der Zubau.
+  - Der Wert des laufenden Jahres ist der Stand zum Abrufdatum und kein Jahresendwert.
+  nicht_sagt: Installierte Leistung ist keine Stromerzeugung. Windkraft und Photovoltaik erreichen im Jahr nur einen Teil ihrer Nennleistung, wetterbedingt und tageszeitabhängig.
+- id: en-zubau-solar
+  titel: Ausbau der Photovoltaik gegenüber dem EEG-Ziel
+  typ: linien
+  messgroesse: 'Installierte Leistung der Photovoltaik (Modulleistung) in Deutschland zum Jahresende (laufendes Jahr: aktueller Stand)'
+  einheit: GW
+  dezimal: 0
+  quelle:
+    csv: en_zubau.csv
+    name: Fraunhofer ISE, Energy-Charts
+    titel: Installierte Netto-Leistung, Ausbauziele nach EEG 2023
+    tabelle: installed_power
+    url: https://api.energy-charts.info/installed_power?country=de
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: reihe
+    labels:
+      Solar (Modulleistung): Photovoltaik (Modulleistung)
+      EEG-Ziel Solar: EEG-Ziel Photovoltaik
+  hinweise:
+  - 'Photovoltaik als Modulleistung (DC). Energy-Charts weist die Wechselstromleistung (AC) separat aus, sie liegt niedriger (Ende 2025: 107,8 statt 118,1 GW).'
+  - Das Bundeswirtschaftsministerium nennt als Ziele für 2030 115 GW Windenergie an Land, 215 GW Photovoltaik und mindestens 30 GW Wind auf See. Die Zwischenwerte für 2024, 2026 und 2028 stammen aus Energy-Charts (EEG 2023), das Ministerium nennt dafür keine Zahlen. Der Zielpfad ist zwischen den Stützjahren linear verbunden.
+  - Die Ziele sind Bruttoleistung am Jahresende. Wenn alte Anlagen vom Netz gehen, wächst die installierte Leistung weniger als der Zubau.
+  - Der Wert des laufenden Jahres ist der Stand zum Abrufdatum und kein Jahresendwert.
+  nicht_sagt: Installierte Leistung ist keine Stromerzeugung. Windkraft und Photovoltaik erreichen im Jahr nur einen Teil ihrer Nennleistung, wetterbedingt und tageszeitabhängig.
+- id: en-erneuerbare
+  titel: Anteil erneuerbarer Energien im Ländervergleich
+  typ: facetten
+  messgroesse: Anteil erneuerbarer Energien am Bruttoendenergieverbrauch (Strom, Wärme, Verkehr)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: nrg_ind_ren
+    filter:
+      geo: '@vergleichsgruppe'
+      nrg_bal: REN
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Der Anteil am gesamten Energieverbrauch ist deutlich niedriger als der Anteil am Strom, weil Wärme und Verkehr noch überwiegend fossil sind.
+- id: en-endenergie
+  titel: Endenergieverbrauch nach Energieträgern
+  nicht_sagt: "Der Verbrauch sagt nichts über Treibhausgase oder Kosten. Das Wetter beeinflusst vor allem die Heizenergie von Jahr zu Jahr."
+  typ: flaeche
+  messgroesse: Endenergieverbrauch in Deutschland, ohne Umwandlungs- und Transportverluste, Strom und Fernwärme als eigene Träger
+  einheit: TWh
+  skala: 0.000277778
+  dezimal: 0
+  quelle:
+    dataset: nrg_bal_c
+    filter:
+      geo: DE
+      nrg_bal: FC_E
+      unit: TJ
+      siec:
+      - TOTAL
+      - O4000XBIO
+      - G3000
+      - C0000X0350-0370
+      - C0350-0370
+      - E7000
+      - H8000
+      - RA000
+  reihen:
+    dim: siec
+    gruppen:
+      Öl und Mineralölerzeugnisse (ohne Biokraftstoffe):
+      - O4000XBIO
+      Erdgas:
+      - G3000
+      Kohle und Kohlegase:
+      - C0000X0350-0370
+      - C0350-0370
+      Strom:
+      - E7000
+      Fernwärme:
+      - H8000
+      Erneuerbare direkt (Biomasse, Biokraftstoffe, Umgebungswärme u. a.):
+      - RA000
+    rest:
+      code: TOTAL
+      label: Sonstige
+  hinweise:
+  - Endenergie ist die Energie, die bei Haushalten, Verkehr, Industrie und Gewerbe ankommt. Sie ist niedriger als der Primärenergieverbrauch, der Umwandlungs- und Transportverluste einschließt.
+  - Strom wird als eine Einheit gezeigt, auch wenn er aus verschiedenen Quellen stammt. Die Zusammensetzung des Stroms zeigt der Strommix.
+  - Erneuerbare sind hier nur die direkt eingesetzten (zum Beispiel Holz im Ofen oder Biokraftstoffe im Tank). Erneuerbarer Strom und Fernwärme stehen unter Strom und Fernwärme.
+- id: en-importabhaengigkeit
+  titel: Abhängigkeit von Energieimporten
+  typ: linien
+  messgroesse: Nettoimporte in % des Bruttoinlandsverbrauchs an Energie
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    dataset: nrg_ind_id
+    filter:
+      geo:
+      - DE
+      - EU27_2020
+      siec: TOTAL
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Die Quote misst, wie viel Energie eingeführt wird, nicht woher. Seit 2022 fließt kein russisches Pipelinegas mehr nach Deutschland, die Abhängigkeit hat sich auf andere Lieferländer verlagert.
+- id: en-thg-index
+  titel: Treibhausgasemissionen gegenüber 1990
+  typ: linien
+  messgroesse: Treibhausgasemissionen ohne Landnutzung (LULUCF) und internationalen Luftverkehr
+  einheit: Index 1990 = 100
+  index_basis: 1990
+  einheit_absolut: Mio. t
+  dezimal_absolut: 0
+  dezimal: 1
+  quelle:
+    dataset: env_air_gge
+    filter:
+      geo:
+      - DE
+      - EU27_2020
+      unit: MIO_T
+      airpol: GHG
+      src_crf: TOTX4_MEMO
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  achse_null: true
+  referenzlinien:
+  - wert: 35
+    text: 'Ziel 2030 Klimaschutzgesetz: −65 %'
+  nicht_sagt: Gezählt werden Emissionen im Inland. Emissionen bei der Herstellung importierter Waren und der internationale Luft- und Seeverkehr fehlen. Ein Teil des Rückgangs nach 1990 geht auf den Umbruch der ostdeutschen Industrie zurück.
+  ergaenzung:
+  - csv: erg_en-thg-index.csv
+    name: Umweltbundesamt
+    titel: 'Treibhausgasemissionen 2025: rund 649 Mio. t CO2-Äquivalente'
+    url: https://www.umweltbundesamt.de/presse/pressemitteilungen/treibhausgasdaten-zeigen-klimaschutz-braucht-neuen
+    stand: 14.03.2026
+    tabelle: Pressemitteilung Nr. 08/2026
+    hinweis: Der Index 2025 ist die UBA-Menge 2025 (648,9 Mio. t) geteilt durch den Eurostat-Wert 1990. Für 2024 stimmen UBA und Eurostat überein (rund 650 Mio. t). Die EU endet bei 2024.
+- id: en-thg-sektoren
+  titel: Treibhausgasemissionen nach Sektoren
+  nicht_sagt: "Gezählt werden Emissionen, die in Deutschland entstehen. Emissionen aus importierten Waren fehlen, ebenso die Aufnahme von CO₂ durch Wälder und Böden (LULUCF)."
+  typ: flaeche
+  messgroesse: Treibhausgasemissionen ohne Landnutzung (LULUCF), CO₂-Äquivalente
+  einheit: Mio. t
+  dezimal: 0
+  quelle:
+    dataset: env_air_gge
+    filter:
+      geo: DE
+      unit: MIO_T
+      airpol: GHG
+      src_crf:
+      - TOTX4_MEMO
+      - CRF1A1
+      - CRF1A2
+      - CRF2
+      - CRF1A3
+      - CRF1A4
+      - CRF3
+      - CRF5
+  reihen:
+    dim: src_crf
+    gruppen:
+      Energiewirtschaft:
+      - CRF1A1
+      Industrie (Verbrennung und Prozesse):
+      - CRF1A2
+      - CRF2
+      Verkehr:
+      - CRF1A3
+      Gebäude, Gewerbe, Haushalte:
+      - CRF1A4
+      Landwirtschaft:
+      - CRF3
+      Abfall:
+      - CRF5
+    rest:
+      code: TOTX4_MEMO
+      label: Sonstige
+  hinweise:
+  - Sektoren nach dem Inventar der UN-Klimarahmenkonvention (CRF). Die Abgrenzung weicht etwas von den Sektoren des Klimaschutzgesetzes ab.
+- id: en-thg-kopf
+  ergaenzung:
+  - csv: erg_en-thg-kopf.csv
+    name: Umweltbundesamt
+    titel: 'Treibhausgasemissionen 2025: 648,9 Mio. t CO2-Äquivalente'
+    url: https://www.umweltbundesamt.de/presse/pressemitteilungen/treibhausgasdaten-zeigen-klimaschutz-braucht-neuen
+    stand: 14.03.2026
+    tabelle: Pressemitteilung Nr. 08/2026
+    hinweis: Der Wert 2025 ist die Menge geteilt durch die Bevölkerung am 1. Januar 2025 (Eurostat demo_gind). Die Vergleichsländer enden bei 2024.
+  titel: Treibhausgasemissionen je Einwohner im Ländervergleich
+  typ: facetten
+  messgroesse: Treibhausgasemissionen ohne LULUCF je Einwohner, CO₂-Äquivalente
+  einheit: t je Einwohner
+  dezimal: 1
+  quelle:
+    dataset: sdg_13_10
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: T_HAB
+      src_crf: TOTX4_MEMO
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - Für den EU-Durchschnitt veröffentlicht Eurostat in dieser Tabelle keinen Wert je Einwohner.
+  achse_null: true
+  nicht_sagt: Gezählt wird, was im Land ausgestoßen wird. Emissionen in importierten Gütern (etwa Elektronik aus China) zählen beim Herstellerland.
+- id: um-abfall
+  titel: Siedlungsabfall je Einwohner
+  nicht_sagt: "Die Menge hängt davon ab, was ein Land als Siedlungsabfall erfasst, zum Beispiel ob Gewerbeabfälle mitzählen. In Urlaubsländern erhöhen Touristen den Wert je Einwohner."
+  typ: facetten
+  messgroesse: Siedlungsabfälle (Haushalte und vergleichbare Abfälle) in Kilogramm je Einwohner und Jahr
+  einheit: kg
+  dezimal: 0
+  achse_null: true
+  start: 2000
+  quelle:
+    dataset: env_wasmun
+    filter:
+      geo: '@vergleichsgruppe'
+      wst_oper: GEN
+      unit: KG_HAB
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: um-recycling
+  titel: Recyclingquote von Siedlungsabfällen
+  nicht_sagt: "Eine hohe Quote heißt nicht, dass wenig Abfall entsteht. Sie sagt auch nichts darüber, ob aus dem Material wieder gleichwertige Produkte werden."
+  typ: facetten
+  messgroesse: Anteil der recycelten oder kompostierten Siedlungsabfälle am Aufkommen
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  start: 2000
+  quelle:
+    dataset: cei_wm011
+    filter:
+      geo: '@vergleichsgruppe'
+      wst_oper: RCY
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  referenzlinien:
+  - wert: 55
+    text: 'EU-Ziel 2025: 55 %'
+  hinweise:
+  - Seit 2020 gilt eine strengere EU-Rechenmethode, die Abfälle erst nach der Sortierung zählt. Werte vor und nach der Umstellung sind nur eingeschränkt vergleichbar.
+  rangliste: um-recycling-eu
+- id: um-abfall-verwertung
+  titel: Was mit dem Siedlungsabfall in Deutschland passiert
+  nicht_sagt: "Die Grafik zeigt Mengen je Behandlungsart. Über die Qualität des Recyclings sagt sie nichts. Verbrennung mit Energiegewinnung zählt nicht als Recycling."
+  typ: flaeche
+  messgroesse: Behandlung der Siedlungsabfälle in Deutschland in Kilogramm je Einwohner
+  einheit: kg
+  dezimal: 0
+  start: 2000
+  quelle:
+    dataset: env_wasmun
+    filter:
+      geo: DE
+      unit: KG_HAB
+      wst_oper:
+      - RCY_M
+      - RCY_C_D
+      - DSP_I_RCV_E
+      - DSP_L_OTH
+  reihen:
+    dim: wst_oper
+    labels:
+      RCY_M: Stoffliches Recycling
+      RCY_C_D: Kompostierung und Vergärung
+      DSP_I_RCV_E: Verbrennung
+      DSP_L_OTH: Deponie
+- id: um-feinstaub
+  titel: Vorzeitige Todesfälle durch Feinstaub
+  typ: facetten
+  messgroesse: Geschätzte vorzeitige Todesfälle durch Feinstaub (PM2,5) je 100.000 Einwohner
+  einheit: je 100.000
+  dezimal: 0
+  achse_null: true
+  quelle:
+    dataset: sdg_11_52
+    filter:
+      geo: '@vergleichsgruppe'
+      airpol: PM2_5
+      effect: PMD
+      unit: RT
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Es handelt sich um eine Modellrechnung der Europäischen Umweltagentur aus gemessenen Konzentrationen und Gesundheitsstudien. Einzelne Todesfälle lassen sich so nicht zuordnen.
+- id: um-oeko
+  titel: Ökologisch bewirtschaftete Fläche
+  nicht_sagt: "Der Flächenanteil sagt nichts über Erträge oder über die Nachfrage nach Bio-Produkten."
+  typ: facetten
+  messgroesse: Anteil der ökologisch bewirtschafteten landwirtschaftlichen Fläche (einschließlich Umstellung)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: sdg_02_40
+    filter:
+      geo: '@vergleichsgruppe'
+      crops: UAAXK0000
+      agprdmet: TOTAL
+      unit: PC_UAA
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  referenzlinien:
+  - wert: 25
+    text: 'EU-Ziel 2030: 25 %'
+- id: um-recycling-eu
+  nicht_sagt: "Die Länder messen Recycling unterschiedlich, manche zählen den Abfall schon beim Sortieren. Die EU hat die Messmethode verschärft, die Länder stellen zu verschiedenen Zeitpunkten um. Wie viel tatsächlich als neues Material zurückkommt, zeigt die Quote nicht."
+  titel: Recyclingquote von Siedlungsabfällen in der EU
+  typ: balken
+  messgroesse: Anteil der recycelten oder kompostierten Siedlungsabfälle am Aufkommen
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    dataset: cei_wm011
+    filter:
+      geo: '@eu27+EU27_2020'
+      wst_oper: RCY
+      unit: PC
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: en-heizung
+  titel: Heizung in neuen Wohngebäuden
+  typ: linien
+  messgroesse: Fertiggestellte Wohngebäude nach hauptsächlich eingesetzter Heizenergie, Anteil in %
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    csv: en_heizung_neubau.csv
+    name: Statistisches Bundesamt
+    titel: Baufertigstellungen nach Heizenergie, Pressemitteilung Nr. N038 vom 10. Juni 2026
+    tabelle: GENESIS 31121
+    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/06/PD26_N038_31_51.html
+    stand: Juni 2026
+  reihen:
+    dim: reihe
+    labels:
+      WP: Wärmepumpe
+      GAS: Erdgas
+      REST: Fernwärme und Sonstiges
+      EE_SONST: Andere erneuerbare (u. a. Holz, Solarthermie)
+      KONV_SONST: Andere konventionelle (u. a. Öl, Strom)
+  hinweise:
+  - „Andere erneuerbare“ ist die Differenz zwischen erneuerbaren Energien insgesamt und Wärmepumpen, „Andere konventionelle“ die Differenz zwischen konventionellen Energien insgesamt und Erdgas. „Fernwärme und Sonstiges“ ist der Rest zu 100 %; 2025 entfielen davon 8,3 Prozentpunkte auf Fernwärme.
+  nicht_sagt: Die Zahlen gelten für Neubauten. Im Bestand heizte laut Zensus 2022 mehr als die Hälfte der Gebäude mit Wohnraum vorwiegend mit Gas.
+- id: en-gasspeicher-jahre
+  titel: Gasvorrat im Jahresvergleich
+  typ: linien
+  messgroesse: Erdgasbestand in Speichern auf deutschem Gebiet am Monatsende, Brennwert, je Jahr
+  einheit: TWh
+  dezimal: 0
+  achse_null: true
+  skala: 0.000277778
+  quelle:
+    dataset: nrg_stk_gasm
+    filter:
+      geo: DE
+      stk_flow: STKCL_NAT
+      siec: G3000
+      unit: TJ_GCV
+      sinceTimePeriod: 2013-01
+  zeit: monat
+  jahresvergleich:
+    von: 2013
+    mittel:
+    - 2013
+    - 2021
+  reihen:
+    dim: geo
+    labels:
+      DE: Gasvorrat
+  referenz: MITTEL
+  auswahl:
+  - '2026'
+  - '2025'
+  - '2022'
+  hinweise:
+  - Umgerechnet von Terajoule in Terawattstunden (1 TWh = 3.600 TJ). Die Statistik weist für Deutschland Speicherbestände ab 2013 aus. Der Durchschnitt 2013–2021 zeigt den Jahreslauf vor der Energiekrise.
+  nicht_sagt: Die Grafik zeigt die Menge, nicht den Füllstand in Prozent. Die Speicherkapazität hat sich im Zeitraum verändert.
+- id: um-flaeche
+  titel: Flächenverbrauch für Siedlung und Verkehr
+  typ: linien
+  messgroesse: Täglicher Anstieg der Siedlungs- und Verkehrsfläche in Hektar, gleitender Durchschnitt über vier Jahre (Jahr = letztes Jahr des Zeitraums)
+  einheit: ha/Tag
+  dezimal: 0
+  achse_null: true
+  quelle:
+    csv: um_flaeche.csv
+    name: Statistisches Bundesamt
+    titel: Anstieg der Siedlungs- und Verkehrsfläche in ha/Tag im gleitenden Vierjahresdurchschnitt
+    url: https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Landwirtschaft-Forstwirtschaft-Fischerei/Flaechennutzung/Tabellen/anstieg-suv2.html
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: reihe
+    labels:
+      SUV: Insgesamt
+      WOHN: Wohnbau und Gewerbe
+      SPORT: Sport und Freizeit
+      VERKEHR: Verkehr
+  auswahl:
+  - SUV
+  - WOHN
+  - SPORT
+  - VERKEHR
+  referenzlinien:
+  - wert: 30
+    text: Ziel 2030 (unter 30 ha)
+  hinweise:
+  - '„Wohnbau und Gewerbe“ umfasst Flächen für Wohnbau, Industrie und Gewerbe sowie öffentliche Einrichtungen, „Sport und Freizeit“ auch Erholungsflächen und Friedhöfe.'
+  - Grundlage sind die Liegenschaftskataster der Länder. Deren Umstellung hat 2016 die Zeitreihen gebrochen, für die Unterarten fehlen deshalb die Werte von 2016 bis 2019.
+  - Ein Hektar sind 10.000 Quadratmeter, ein Fußballfeld misst rund 0,7 Hektar.
+  - 'Ziel der Deutschen Nachhaltigkeitsstrategie: bis 2030 weniger als 30 Hektar am Tag.'
+  nicht_sagt: Siedlungs- und Verkehrsfläche ist nicht gleich versiegelte Fläche. Dazu zählen auch Gärten, Parks, Sportplätze und Friedhöfe.
+- id: kl-temperatur
+  titel: Temperatur in Deutschland seit 1881
+  typ: linien
+  messgroesse: Jahresmittel der Lufttemperatur in Deutschland (Gebietsmittel) und gleitendes Mittel über 30 Jahre
+  einheit: °C
+  dezimal: 1
+  veraenderung: abs
+  quelle:
+    csv: kl_temperatur.csv
+    name: Deutscher Wetterdienst
+    titel: Climate Data Center, Gebietsmittel Deutschland, Lufttemperatur, Jahresmittel
+    url: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/air_temperature_mean/
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: reihe
+    labels:
+      DE: Jahresmittel
+      MITTEL30: Mittel der letzten 30 Jahre
+  referenzlinien:
+  - wert: 8.2
+    text: Mittel 1961–1990 (8,2 °C)
+  hinweise:
+  - Der Deutsche Wetterdienst berechnet das Gebietsmittel aus allen Messstationen auf einem Raster von einem Kilometer. Die Werte vor 1900 beruhen auf deutlich weniger Stationen und sind unsicherer.
+  - Die Weltorganisation für Meteorologie nutzt 1961 bis 1990 als Bezugszeitraum, um langfristige Veränderungen zu messen. Das Mittel 1991 bis 2020 liegt bei 9,3 °C.
+  - Das 30-Jahres-Mittel endet im jeweiligen Jahr, der Wert für 2025 umfasst also 1996 bis 2025.
+  nicht_sagt: Ein einzelnes Jahr ist Wetter, erst die Reihe über Jahrzehnte zeigt das Klima. Das Mittel über ganz Deutschland verdeckt regionale Unterschiede und sagt nichts über einzelne Hitzewellen oder Kälteperioden. Die Ursachen der Erwärmung zeigt die Grafik nicht.
+- id: kl-hitze
+  titel: Heiße Tage in Deutschland
+  typ: linien
+  messgroesse: Zahl der Tage mit einer Höchsttemperatur von mindestens 30 °C, Gebietsmittel Deutschland, und gleitendes Mittel über 30 Jahre
+  einheit: Tage
+  dezimal: 1
+  veraenderung: abs
+  achse_null: true
+  quelle:
+    csv: kl_hitze.csv
+    name: Deutscher Wetterdienst
+    titel: Climate Data Center, Gebietsmittel Deutschland, Heiße Tage (Tmax ≥ 30 °C)
+    url: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/hot_days/
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: reihe
+    labels:
+      HEISS: Heiße Tage
+      MITTEL30: Mittel der letzten 30 Jahre
+  hinweise:
+  - Das Gebietsmittel ist ein Durchschnitt über alle Orte in Deutschland. Im Oberrheingraben gibt es in einem heißen Sommer 30 und mehr heiße Tage, an der Küste und in den Mittelgebirgen nur wenige.
+  - Die Reihe beginnt 1951, das 30-Jahres-Mittel deshalb 1980.
+  nicht_sagt: Die Zahl zählt Tage über 30 Grad, nicht wie heiß sie waren oder wie lange eine Hitzewelle dauerte. Für die Gesundheit zählen auch warme Nächte und die Wohnlage, etwa in dicht bebauten Städten. Beides erfasst das Mittel über ganz Deutschland nicht.
+- id: kl-niederschlag
+  titel: Niederschlag in Deutschland seit 1881
+  typ: linien
+  messgroesse: Jahressumme des Niederschlags in Deutschland (Gebietsmittel) und gleitendes Mittel über 30 Jahre, in Litern je Quadratmeter
+  einheit: l/m²
+  dezimal: 0
+  achse_null: true
+  quelle:
+    csv: kl_niederschlag.csv
+    name: Deutscher Wetterdienst
+    titel: Climate Data Center, Gebietsmittel Deutschland, Niederschlag, Jahressumme
+    url: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/precipitation/
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: reihe
+    labels:
+      DE: Jahressumme
+      MITTEL30: Mittel der letzten 30 Jahre
+  referenzlinien:
+  - wert: 789
+    text: Mittel 1961–1990 (789 l/m²)
+  hinweise:
+  - Ein Millimeter Niederschlag entspricht einem Liter je Quadratmeter.
+  - Die Werte vor 1900 beruhen auf deutlich weniger Stationen und sind unsicherer.
+  nicht_sagt: Die Jahressumme sagt nichts darüber, wann und wie der Regen fällt. Ein Jahr mit normaler Summe kann trockene Sommer und Starkregen enthalten. Für Landwirtschaft und Wälder zählt außerdem die Verdunstung, die mit der Wärme steigt.
+- id: en-zensus-fossil
+  titel: Heizen mit Gas und Öl in den Kreisen
+  typ: balken
+  karte: true
+  zeit: perioden
+  messgroesse: "Anteil der Wohnungen, deren Gebäude überwiegend mit Gas oder Heizöl beheizt wird, nach Kreisen und kreisfreien Städten"
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    csv: zensus_heizung_fossil_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: Statistische Ämter des Bundes und der Länder, Zensus 2022
+    titel: "Wohnungen: Energieträger der Heizung"
+    tabelle: Zensusdatenbank 4000W-1012
+    url: https://ergebnisse.zensus2022.de/datenbank/online/
+    stand: Stichtag 15.05.2022
+  reihen:
+    dim: geo
+  referenz: DE
+  vorbehalt: "Stand Mai 2022. Seither sind Mieten und Preise gestiegen und viele Heizungen getauscht worden, die Karte zeigt eine Momentaufnahme."
+  hinweise:
+  - "Erfasst ist der überwiegende Energieträger der Heizung des Gebäudes."
+  - "Der Zensus 2022 ist eine einmalige Erhebung zum Stichtag 15. Mai 2022, der nächste folgt 2031. Hanau gehört hier noch zum Main-Kinzig-Kreis."
+  - "Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile)."
+  nicht_sagt: "Die Karte zeigt, womit geheizt wird, nicht wie viel Energie verbraucht wird. Ein gut gedämmtes Haus mit Gasheizung kann weniger CO₂ ausstoßen als ein ungedämmtes mit Wärmepumpe und Kohlestrom. Auch Fernwärme kommt oft aus Gas oder Kohle, sie steht hier aber gesondert."
+- id: en-zensus-waermepumpe
+  titel: Wärmepumpen in den Kreisen
+  typ: balken
+  karte: true
+  zeit: perioden
+  messgroesse: "Anteil der Wohnungen, deren Gebäude überwiegend mit Wärmepumpe, Solarthermie oder Geothermie beheizt wird, nach Kreisen und kreisfreien Städten"
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    csv: zensus_heizung_wp_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: Statistische Ämter des Bundes und der Länder, Zensus 2022
+    titel: "Wohnungen: Energieträger der Heizung"
+    tabelle: Zensusdatenbank 4000W-1012
+    url: https://ergebnisse.zensus2022.de/datenbank/online/
+    stand: Stichtag 15.05.2022
+  reihen:
+    dim: geo
+  referenz: DE
+  vorbehalt: "Stand Mai 2022. Seither sind Mieten und Preise gestiegen und viele Heizungen getauscht worden, die Karte zeigt eine Momentaufnahme."
+  hinweise:
+  - "Der Zensus fasst Wärmepumpen, Solarthermie und Geothermie zusammen."
+  - "Der Zensus 2022 ist eine einmalige Erhebung zum Stichtag 15. Mai 2022, der nächste folgt 2031. Hanau gehört hier noch zum Main-Kinzig-Kreis."
+  - "Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile)."
+  nicht_sagt: "Wärmepumpen stehen vor allem in neuen Einfamilienhäusern. Ein hoher Anteil zeigt deshalb oft viel Neubau, nicht unbedingt mehr Umbau im Bestand. Seit 2022 sind viele Wärmepumpen dazugekommen, die die Karte noch nicht zeigt."
+- id: en-zensus-fernwaerme
+  titel: Fernwärme in den Kreisen
+  typ: balken
+  karte: true
+  zeit: perioden
+  messgroesse: "Anteil der Wohnungen, deren Gebäude mit Fernwärme beheizt wird, nach Kreisen und kreisfreien Städten"
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    csv: zensus_heizung_fw_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: Statistische Ämter des Bundes und der Länder, Zensus 2022
+    titel: "Wohnungen: Energieträger der Heizung"
+    tabelle: Zensusdatenbank 4000W-1012
+    url: https://ergebnisse.zensus2022.de/datenbank/online/
+    stand: Stichtag 15.05.2022
+  reihen:
+    dim: geo
+  referenz: DE
+  vorbehalt: "Stand Mai 2022. Seither sind Mieten und Preise gestiegen und viele Heizungen getauscht worden, die Karte zeigt eine Momentaufnahme."
+  hinweise:
+  - "Fernwärme aus verschiedenen Energieträgern, der Zensus unterscheidet nicht, ob sie aus Gas, Kohle, Müll oder erneuerbaren Quellen stammt."
+  - "Der Zensus 2022 ist eine einmalige Erhebung zum Stichtag 15. Mai 2022, der nächste folgt 2031. Hanau gehört hier noch zum Main-Kinzig-Kreis."
+  - "Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile)."
+  nicht_sagt: "Ob Fernwärme klimafreundlich ist, hängt vom Kraftwerk ab, das sie erzeugt. Das erfasst der Zensus nicht. Wo kein Wärmenetz liegt, kommt Fernwärme gar nicht in Frage, ein niedriger Anteil sagt deshalb wenig über den Willen zum Umstieg."
+- id: en-neubau-heizung
+  titel: Heizung im Neubau nach Kreisen
+  typ: balken
+  karte: true
+  zeit: perioden
+  messgroesse: "Anteil der fertiggestellten Wohnungen in neuen Wohngebäuden nach primär verwendeter Heizenergie, nach Kreisen und kreisfreien Städten"
+  einheit: '%'
+  dezimal: 1
+  einheit_absolut: '%'
+  dezimal_absolut: 1
+  werte_labels:
+    titel: Heizung
+    nominal: Wärmepumpe, Geo- und Solarthermie
+    absolut: Gas und Öl
+  quelle:
+    csv: neubau_wp_kreise.csv
+    csv_absolut: neubau_fossil_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: Statistische Ämter des Bundes und der Länder
+    titel: "Baufertigstellungen neuer Wohngebäude und Wohnungen nach primär verwendeter Heizenergie, Regionaldatenbank Deutschland"
+    tabelle: 31121-06-01-4
+    url: https://www.regionalstatistik.de/genesis/online?operation=table&code=31121-06-01-4
+    stand: Abruf 28.12.2026
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - "Gezählt werden Wohnungen in neu errichteten Wohngebäuden, die im jeweiligen Jahr fertig wurden, nach der Energie, mit der die Heizung überwiegend läuft. Wärmepumpen erscheinen in der Statistik als Umweltthermie (Luft, Wasser) oder Geothermie."
+  - "In vielen ländlichen Kreisen werden im Jahr nur einige Hundert Wohnungen fertig. Dort reichen wenige große Projekte mit Fernwärme oder Gas, um den Anteil stark zu verschieben."
+  - "Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile). Zum Vergleich mit dem Bestand: Reiter Wärmepumpen (Zensus 2022)."
+  nicht_sagt: "Die Karte zeigt nur den Neubau, also jedes Jahr weniger als ein Prozent aller Wohnungen. Wie im Bestand geheizt wird, ändert sich dadurch nur langsam. Mehrfamilienhäuser in Städten hängen oft an der Fernwärme, die hier weder als Wärmepumpe noch als Gas und Öl zählt."
+kurz: Strommix, Ausbau von Wind und Solar, Energieverbrauch und Importe, Treibhausgase, Abfall und Recycling, Feinstaub, Ökolandbau.
+einleitung: '{anteil:en-strommix-netto:Wind+Photovoltaik+Biomasse+Wasserkraft:S} der öffentlichen Nettostromerzeugung kamen {j:en-strommix-netto:Wind:S} aus Wind, Sonne, Biomasse und Wasserkraft (Energy-Charts), an der gesamten Bruttostromerzeugung {j:en-strommix:Wind:S} waren es {anteil:en-strommix:Wind+Photovoltaik+Biomasse+Wasserkraft:S}. Am gesamten Energieverbrauch, einschließlich Wärme und Verkehr, lag der Anteil erneuerbarer Energien bei {w:en-erneuerbare:DE:L}. Die Treibhausgasemissionen lagen {j:en-thg-index:DE} {dabs:en-thg-index:DE:1990:L} unter dem Wert von 1990. Beim Recycling von Siedlungsabfall hat Deutschland mit {w:um-recycling:DE:L} den höchsten Wert in der EU.'
+kacheln:
+- label: Erneuerbare am Strom
+  wert: '{anteil:en-strommix-netto:Wind+Photovoltaik+Biomasse+Wasserkraft:S}'
+  zusatz: öffentliche Nettostromerzeugung {j:en-strommix-netto:Wind:S} (Energy-Charts)
+- label: Treibhausgase gegenüber 1990
+  kurz: Treibhausgase seit 1990
+  wert: '{d:en-thg-index:DE:1990:L}'
+  zusatz: '{j:en-thg-index:DE}, Ziel 2030: −65 %'
+- label: Recyclingquote
+  wert: '{w:um-recycling:DE:L}'
+  zusatz: '{j:um-recycling:DE}, EU-27: {w:um-recycling:EU27_2020:L}'
+abschnitte:
+- kapitel: Strom
+  titel: Strommix
+  grafik: en-strommix
+  reiter: Gesamterzeugung
+  varianten: [en-strommix-netto]
+  toc: Strommix
+  text: '{j:en-strommix:Wind:S} stammten {anteil:en-strommix:Wind+Photovoltaik+Biomasse+Wasserkraft:S} der Bruttostromerzeugung aus erneuerbaren Quellen, 1990 waren es {anteil:en-strommix:Wind+Photovoltaik+Biomasse+Wasserkraft:1990}. Wind lieferte {w:en-strommix:Wind:S}, Photovoltaik {w:en-strommix:Photovoltaik:S}. Braunkohle erzeugte {w:en-strommix:Braunkohle:S}, 1990 waren es {w:en-strommix:Braunkohle:1990}.
+
+
+    1990 lieferten Kernkraftwerke {w:en-strommix:Kernenergie:1990}. Die letzten drei Anlagen gingen im April 2023 vom Netz.
+
+    '
+- kapitel: Strom
+  titel: Strommix im Jahr 2025
+  grafik: en-strommix-netto
+  reiter: Öffentliche Nettoerzeugung
+  text: 'Die öffentliche Stromversorgung erzeugte {j:en-strommix-netto:Wind:L} netto {summe:en-strommix-netto:L}. {anteil:en-strommix-netto:Wind+Photovoltaik+Biomasse+Wasserkraft:L} stammten aus Wind, Sonne, Biomasse und Wasserkraft. Wind lieferte {w:en-strommix-netto:Wind:L}, Photovoltaik {w:en-strommix-netto:Photovoltaik:L}, Braunkohle {w:en-strommix-netto:Braunkohle:L}. 2018 kamen aus Braunkohle noch {w:en-strommix-netto:Braunkohle:2018}. Das Ziel des EEG für 2030 liegt bei mindestens 80 % erneuerbarem Strom am Bruttostromverbrauch. Das Bundeswirtschaftsministerium nennt für 2025 einen Anteil von 55,1 %, bezogen auf den Verbrauch und nicht wie hier auf die Nettoerzeugung.
+
+    '
+- kapitel: Ausbau der Erneuerbaren
+  titel: Ausbau der Windenergie
+  grafik: en-zubau-wind
+  reiter: Windenergie
+  varianten: [en-zubau-solar]
+  toc: Ausbau von Wind und Photovoltaik
+  text: 'Ende 2025 waren in Deutschland {w:en-zubau-wind:Wind an Land:2025} Windenergie an Land installiert. Zum Abrufdatum {j:en-zubau-wind:Wind an Land:L} lag der Wert bei {w:en-zubau-wind:Wind an Land:L}, das EEG-Ziel für Ende 2026 beträgt {w:en-zubau-wind:EEG-Ziel Wind an Land:2026}. Wind auf See erreichte {w:en-zubau-wind:Wind auf See:L}, das Ziel für 2030 liegt bei mindestens 30 GW.
+
+    '
+- kapitel: Ausbau der Erneuerbaren
+  titel: Ausbau der Photovoltaik
+  grafik: en-zubau-solar
+  reiter: Photovoltaik
+  text: 'Ende 2025 waren {w:en-zubau-solar:Solar (Modulleistung):2025} Photovoltaik installiert, zum Abrufdatum {j:en-zubau-solar:Solar (Modulleistung):L} waren es {w:en-zubau-solar:Solar (Modulleistung):L}. Das EEG-Ziel für Ende 2026 liegt bei {w:en-zubau-solar:EEG-Ziel Solar:2026}.
+
+    '
+- kapitel: Ausbau der Erneuerbaren
+  titel: Erneuerbare am gesamten Energieverbrauch
+  grafik: en-erneuerbare
+  text: 'Strom ist nur ein Teil des Energieverbrauchs. Rechnet man Wärme und Verkehr hinzu, lag der Anteil erneuerbarer Quellen in Deutschland {j:en-erneuerbare:DE} bei {w:en-erneuerbare:DE:L}, 2004 bei {w:en-erneuerbare:DE:2004}. Den höchsten Anteil unter den Vergleichsländern hat {top:en-erneuerbare:1}, vor allem dank Wasserkraft und Biomasse.
+
+    '
+- kapitel: Verbrauch und Versorgung
+  titel: Wer nutzt welche Energieträger?
+  grafik: en-endenergie
+  text: '{j:en-endenergie:Strom:L} lag der Endenergieverbrauch in Deutschland bei {summe:en-endenergie:L}. Öl und Mineralölerzeugnisse machten {anteil:en-endenergie:Öl und Mineralölerzeugnisse (ohne Biokraftstoffe):L} aus, Erdgas {anteil:en-endenergie:Erdgas:L}, Strom {anteil:en-endenergie:Strom:L}.
+
+    '
+- kapitel: Verbrauch und Versorgung
+  titel: Abhängigkeit von Energieimporten
+  grafik: en-importabhaengigkeit
+  text: '{j:en-importabhaengigkeit:DE} deckte Deutschland {w:en-importabhaengigkeit:DE:L} seines Energiebedarfs durch Nettoimporte, die EU insgesamt {w:en-importabhaengigkeit:EU27_2020:L}. 1990 lag der Wert für Deutschland bei {w:en-importabhaengigkeit:DE:1990}. Den Anstieg treiben vor allem der Rückgang der heimischen Steinkohleförderung und der Ausstieg aus der Kernenergie, deren Brennstoff als heimisch zählt.
+
+    '
+- kapitel: Verbrauch und Versorgung
+  titel: Gasspeicher
+  grafik: en-gasspeicher-jahre
+  text: 'Jede Linie ist ein Jahr, die gestrichelte Linie zeigt den Durchschnitt der Jahre 2013 bis 2021 vor der Energiekrise. Im Oktober lagen damals im Mittel {w:en-gasspeicher-jahre:MITTEL:10} in den Speichern, im Oktober 2025 {w:en-gasspeicher-jahre:2025:10}. Den höchsten Stand des Jahres 2025 erreichte der Vorrat mit {w:en-gasspeicher-jahre:2025:max}. Mit der Auswahl über der Grafik lassen sich weitere Jahre einblenden.
+
+    '
+- kapitel: Verbrauch und Versorgung
+  titel: Heizung im Neubau
+  grafik: en-heizung
+  text: '{j:en-heizung:WP} heizten {w:en-heizung:WP:L} der neu fertiggestellten Wohngebäude hauptsächlich mit einer Wärmepumpe, 2015 waren es {w:en-heizung:WP:2015}. Der Anteil der Gasheizungen sank im selben Zeitraum von {w:en-heizung:GAS:2015} auf {w:en-heizung:GAS:L}. Im Bestand ist Gas weiter die Regel: Laut Zensus 2022 heizten 53,9 % der Gebäude mit Wohnraum vorwiegend mit Gas.
+
+    '
+- kapitel: Verbrauch und Versorgung
+  titel: Heizen in den Kreisen
+  grafik: en-zensus-fossil
+  reiter: Gas und Öl
+  varianten:
+  - en-zensus-waermepumpe
+  - en-zensus-fernwaerme
+  - en-neubau-heizung
+  toc: Womit die Kreise heizen
+  text: 'Im Mai 2022 hing die Wärme in drei von vier Wohnungen an Gas oder Heizöl, genau {w:en-zensus-fossil:DE:L}. Fast vollständig fossil heizten {top:en-zensus-fossil:3:ohne}. Am niedrigsten war der Anteil dort, wo Fernwärme verbreitet ist: {bottom:en-zensus-fossil:3:ohne}.
+
+    '
+- kapitel: Verbrauch und Versorgung
+  titel: Wärmepumpen in den Kreisen
+  grafik: en-zensus-waermepumpe
+  reiter: Wärmepumpen
+  text: 'Wärmepumpen spielten 2022 kaum eine Rolle, sie heizten {w:en-zensus-waermepumpe:DE:L} der Wohnungen. Am weitesten verbreitet waren sie in drei ländlichen Kreisen in Rheinland-Pfalz: {top:en-zensus-waermepumpe:3}.
+
+    '
+- kapitel: Verbrauch und Versorgung
+  titel: Fernwärme in den Kreisen
+  grafik: en-zensus-fernwaerme
+  reiter: Fernwärme
+  text: 'An der Fernwärme hingen {w:en-zensus-fernwaerme:DE:L} der Wohnungen. Einige Städte versorgen den Großteil der Wohnungen über ihr Wärmenetz: {top:en-zensus-fernwaerme:3}.
+
+    '
+- kapitel: Verbrauch und Versorgung
+  titel: Heizung im Neubau
+  grafik: en-neubau-heizung
+  reiter: Neubau (jährlich)
+  text: 'Im Neubau hat die Wärmepumpe Gas und Öl abgelöst. Von den Wohnungen, die {j:en-neubau-heizung:DE} in neuen Wohngebäuden fertig wurden, heizt mehr als jede zweite überwiegend mit Wärmepumpe, Geo- oder Solarthermie, genau {w:en-neubau-heizung:DE:L}. Im Jahr 2016 war es noch knapp jede vierte ({w:en-neubau-heizung:DE:2016}). Gas und Öl kamen zuletzt auf {w:en-neubau-heizung:DE:L:a}, der Schalter „Heizung“ zeigt sie je Kreis.
+
+    '
+- kapitel: Klima
+  titel: Temperatur
+  grafik: kl-temperatur
+  reiter: Temperatur
+  varianten:
+  - kl-hitze
+  - kl-niederschlag
+  toc: Wetter und Klima seit 1881
+  text: 'Das Jahr {j:kl-temperatur:DE} war in Deutschland im Mittel {z:kl-temperatur:DE:L} Grad warm. Das klingt nach wenig, liegt aber knapp zwei Grad über dem Durchschnitt der Jahre 1961 bis 1990. Wie stark sich das Land erwärmt hat, zeigt das Mittel der jeweils letzten 30 Jahre: Es lag um 1990 noch bei {z:kl-temperatur:MITTEL30:1990} Grad, heute bei {z:kl-temperatur:MITTEL30:L} Grad.
+
+    '
+- kapitel: Klima
+  titel: Heiße Tage
+  grafik: kl-hitze
+  reiter: Heiße Tage
+  text: 'Tage mit mehr als 30 Grad sind häufiger geworden. Im Mittel der 30 Jahre bis {j:kl-hitze:MITTEL30} zählte Deutschland {z:kl-hitze:MITTEL30:L} heiße Tage im Jahr, in den 30 Jahren bis 1980 waren es {z:kl-hitze:MITTEL30:1980}. Im Jahr {j:kl-hitze:HEISS} gab es {z:kl-hitze:HEISS:L} heiße Tage.
+
+    '
+- kapitel: Klima
+  titel: Niederschlag
+  grafik: kl-niederschlag
+  reiter: Niederschlag
+  text: 'Beim Regen zeigt die Jahressumme keinen klaren Trend, sie schwankt von Jahr zu Jahr stark. Im Jahr {j:kl-niederschlag:DE} fielen {z:kl-niederschlag:DE:L} Liter je Quadratmeter, im Mittel der letzten 30 Jahre {z:kl-niederschlag:MITTEL30:L} Liter.
+
+    '
+- kapitel: Klima
+  titel: Emissionen gegenüber 1990
+  grafik: en-thg-index
+  text: 'Gegenüber 1990 sanken die Treibhausgasemissionen in Deutschland bis {j:en-thg-index:DE} um {dabs:en-thg-index:DE:1990:L}, in der EU bis {j:en-thg-index:EU27_2020} um {dabs:en-thg-index:EU27_2020:1990:L}. Das Klimaschutzgesetz sieht bis 2030 eine Minderung um 65 % vor, die gestrichelte Linie zeigt dieses Ziel.
+
+    '
+- kapitel: Klima
+  titel: Emissionen nach Sektoren
+  grafik: en-thg-sektoren
+  text: '{j:en-thg-sektoren:#0} stieß Deutschland {summe:en-thg-sektoren:S} CO₂-Äquivalente aus. Die Energiewirtschaft verursachte {w:en-thg-sektoren:#0:S}, 1990 waren es {w:en-thg-sektoren:#0:1990}. Im Verkehr sanken sie im selben Zeitraum um {dabs:en-thg-sektoren:#2:1990:L}.
+
+    '
+- kapitel: Klima
+  titel: Emissionen je Einwohner
+  grafik: en-thg-kopf
+  text: '{j:en-thg-kopf:DE} verursachte Deutschland je Einwohner {z:en-thg-kopf:DE:L} Tonnen CO₂-Äquivalente, 1990 waren es {z:en-thg-kopf:DE:1990}. Unter den Vergleichsländern lagen {ueber:en-thg-kopf:DE} höher.
+
+    '
+- kapitel: Umwelt
+  titel: Abfallaufkommen
+  grafik: um-abfall
+  text: '{j:um-abfall:DE} fielen in Deutschland {z:um-abfall:DE:L} kg Siedlungsabfall je Einwohner an, im EU-Durchschnitt {z:um-abfall:EU27_2020:L} kg. Mehr Abfall je Einwohner gab es unter den Vergleichsländern {ueber:um-abfall:DE:in}.
+
+    '
+- kapitel: Umwelt
+  titel: Recycling
+  grafik: um-recycling
+  text: '{w:um-recycling:DE:L} der Siedlungsabfälle in Deutschland wurden {j:um-recycling:DE} recycelt oder kompostiert, im EU-Durchschnitt {w:um-recycling:EU27_2020:L}. Die EU strebt für 2025 mindestens 55 % an.
+
+
+    Im Vergleich aller 27 EU-Staaten lag Deutschland {j:um-recycling-eu:DE:S} auf Platz {r:um-recycling-eu:DE}. Die Ansicht „Rangliste“ zeigt alle EU-Staaten.'
+- kapitel: Umwelt
+  titel: Verwertung
+  grafik: um-abfall-verwertung
+  text: 'Von den Siedlungsabfällen in Deutschland wurden {j:um-abfall-verwertung:RCY_M} {z:um-abfall-verwertung:RCY_M:L} kg je Einwohner stofflich recycelt und {z:um-abfall-verwertung:DSP_I_RCV_E:L} kg verbrannt. Auf Deponien landeten {z:um-abfall-verwertung:DSP_L_OTH:L} kg, seit 2005 ist die Ablagerung unbehandelter Abfälle verboten.
+
+    '
+- kapitel: Umwelt
+  titel: Feinstaub
+  grafik: um-feinstaub
+  text: 'Nach Schätzung der Europäischen Umweltagentur starben in Deutschland {j:um-feinstaub:DE} {z:um-feinstaub:DE:L} von 100.000 Menschen vorzeitig an den Folgen von Feinstaub, im EU-Durchschnitt {z:um-feinstaub:EU27_2020:L}. 2005 waren es {z:um-feinstaub:DE:2005}.
+
+    '
+- kapitel: Umwelt
+  titel: Ökologische Landwirtschaft
+  grafik: um-oeko
+  text: '{w:um-oeko:DE:L} der landwirtschaftlichen Fläche in Deutschland wurden {j:um-oeko:DE} ökologisch bewirtschaftet. Höher lag der Anteil unter den Vergleichsländern {ueber:um-oeko:DE:in}. Für die EU insgesamt liegen Werte nur bis 2020 vor. Die EU strebt bis 2030 einen Anteil von 25 % an.
+
+    '
+
+- kapitel: Umwelt
+  titel: Flächenverbrauch
+  grafik: um-flaeche
+  text: 'Jeden Tag werden in Deutschland im Schnitt {z:um-flaeche:SUV:L} Hektar Land zu Siedlungs- oder Verkehrsfläche, gemessen über die vier Jahre bis {j:um-flaeche:SUV}. Das sind fast 70 Fußballfelder. Um das Jahr 2000 waren es noch {z:um-flaeche:SUV:2000} Hektar am Tag. Das Ziel für 2030 liegt bei unter 30 Hektar.
+
+    '

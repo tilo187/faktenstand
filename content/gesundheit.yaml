@@ -1,0 +1,297 @@
+slug: gesundheit
+titel: Gesundheit
+kurztitel: Gesundheit
+grafiken:
+- id: ge-ausgaben
+  titel: Gesundheitsausgaben im Ländervergleich
+  nicht_sagt: "Ein höherer Anteil heißt nicht bessere Versorgung. Er hängt auch von der Altersstruktur, den Preisen und der Größe der Wirtschaft ab."
+  typ: facetten
+  messgroesse: Laufende Gesundheitsausgaben aller Finanzierungsträger in % des BIP
+  einheit: '% des BIP'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    dataset: hlth_sha11_hf
+    filter:
+      geo: '@vergleichsgruppe'
+      icha11_hf: TOT_HF
+      unit: PC_GDP
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  hinweise:
+  - Laufende Ausgaben ohne Investitionen, finanziert durch Staat, Sozialversicherung, private Versicherungen und private Haushalte (System of Health Accounts).
+- id: ge-ausgaben-kopf
+  titel: Gesundheitsausgaben je Einwohner in der EU
+  nicht_sagt: "Die Ausgaben je Einwohner sagen nichts über Ergebnisse wie Lebenserwartung oder Wartezeiten. Wer sie bezahlt, also Beiträge, Steuern oder Zuzahlungen, zeigt die Grafik nicht."
+  typ: balken
+  messgroesse: Laufende Gesundheitsausgaben je Einwohner in Kaufkraftstandards
+  einheit: KKS
+  dezimal: 0
+  quelle:
+    dataset: hlth_sha11_hf
+    filter:
+      geo: '@eu27+EU27_2020'
+      icha11_hf: TOT_HF
+      unit: PPS_HAB
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: ge-aerzte
+  titel: Ärztinnen und Ärzte im Ländervergleich
+  nicht_sagt: "Die Zahl sagt nichts über Wartezeiten oder die Verteilung zwischen Stadt und Land. Sie zählt Personen, nicht Arbeitszeit. Teilzeit und Fachrichtung bleiben unberücksichtigt."
+  typ: facetten
+  messgroesse: Praktizierende Ärztinnen und Ärzte je 100.000 Einwohner
+  einheit: je 100.000
+  dezimal: 0
+  achse_null: true
+  quelle:
+    dataset: hlth_rs_prs2
+    filter:
+      geo: '@vergleichsgruppe'
+      wstatus: PRACT
+      med_spec: PHYS
+      unit: P_HTHAB
+  reihen:
+    dim: geo
+- id: ge-pflege
+  titel: Pflegefachkräfte im Ländervergleich
+  nicht_sagt: "Die Zahl berücksichtigt weder den Pflegebedarf der Bevölkerung noch pflegende Angehörige. Die Länder organisieren Pflege unterschiedlich, der Vergleich ist deshalb nur grob."
+  typ: facetten
+  messgroesse: Praktizierende Pflegefachkräfte mit EU-anerkannter Qualifikation je 100.000 Einwohner
+  einheit: je 100.000
+  dezimal: 0
+  achse_null: true
+  quelle:
+    dataset: hlth_rs_prs2
+    filter:
+      geo: '@vergleichsgruppe'
+      wstatus: PRACT
+      med_spec: NRS
+      unit: P_HTHAB
+  reihen:
+    dim: geo
+  hinweise:
+  - Nur Pflegefachkräfte mit einer nach EU-Recht anerkannten Ausbildung. Pflegehilfskräfte sind nicht enthalten. Die Abgrenzung unterscheidet sich zwischen den Ländern.
+- id: ge-betten
+  titel: Krankenhausbetten im Ländervergleich
+  typ: facetten
+  messgroesse: Verfügbare Krankenhausbetten je 100.000 Einwohner
+  einheit: je 100.000
+  dezimal: 0
+  quelle:
+    dataset: hlth_rs_bds1
+    filter:
+      geo: '@vergleichsgruppe'
+      facility: HBEDT
+      hlthcare: TOTAL
+      unit: P_HTHAB
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  achse_null: true
+  nicht_sagt: Viele Betten heißen nicht automatisch bessere Versorgung. Die Zahl hängt auch davon ab, wie viel ein Land ambulant statt stationär behandelt.
+  vorbehalt: Die Länder grenzen Krankenhausbetten unterschiedlich ab, etwa beim Einbezug von Reha- und Langzeitbetten. Das Niveau ist deshalb nur eingeschränkt vergleichbar, die Entwicklung innerhalb eines Landes schon.
+- id: ge-vermeidbar
+  titel: Vermeidbare Sterblichkeit im Ländervergleich
+  typ: facetten
+  messgroesse: Todesfälle unter 75 Jahren, die durch Vorbeugung oder rechtzeitige Behandlung vermeidbar wären, je 100.000 Einwohner, altersstandardisiert
+  einheit: je 100.000
+  dezimal: 0
+  achse_null: true
+  quelle:
+    dataset: hlth_cd_apr
+    filter:
+      geo: '@vergleichsgruppe'
+      mortalit: TOTAL
+      sex: T
+      icd10: TOTAL
+      unit: RT
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Die Kennzahl misst die Wirksamkeit von Vorbeugung und Behandlung zusammen. Ein hoher Wert kann auch an Lebensstil liegen, etwa Rauchen, Alkohol oder Ernährung.
+- id: ge-todesursachen
+  titel: Todesursachen in Deutschland
+  nicht_sagt: "Die Altersstandardisierung rechnet den Effekt der Alterung heraus. Die Zahl der Todesfälle kann steigen, obwohl die Rate sinkt. Die Todesursache folgt der ärztlichen Angabe und kann sich mit Änderungen der Codierung verschieben."
+  typ: linien
+  messgroesse: Sterbefälle je 100.000 Einwohner nach Todesursache, altersstandardisiert
+  einheit: je 100.000
+  dezimal: 0
+  achse_null: true
+  quelle:
+    dataset: hlth_cd_asdr2
+    filter:
+      geo: DE
+      sex: T
+      age: TOTAL
+      unit: RT
+      icd10:
+      - I
+      - C
+      - J
+      - F
+      - V01-Y89
+      - U071
+  reihen:
+    dim: icd10
+    labels:
+      I: Herz-Kreislauf-Erkrankungen
+      C: Krebs
+      J: Atemwegserkrankungen
+      F: Psychische Störungen (u. a. Demenz)
+      V01-Y89: Unfälle, Suizide, Gewalt
+      U071: COVID-19
+  auswahl:
+  - I
+  - C
+  - J
+- id: ge-pflegebeduerftige
+  vorbehalt: "Datenbruch 2017: Seit der Pflegereform gelten fünf Pflegegrade statt drei Pflegestufen. Seither zählen mehr Menschen als pflegebedürftig, vor allem Menschen mit Demenz. Ein Teil des Anstiegs geht darauf zurück."
+  titel: Pflegebedürftige in Deutschland
+  typ: linien
+  messgroesse: Pflegebedürftige im Sinne des Pflegeversicherungsgesetzes (SGB XI), jeweils am Jahresende
+  einheit: Mio.
+  dezimal: 2
+  achse_null: true
+  quelle:
+    csv: ge_pflegebeduerftige.csv
+    name: Statistisches Bundesamt
+    titel: Pflegestatistik
+    tabelle: GENESIS 22400
+    url: https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Gesundheit/Pflege/_inhalt.html
+    stand: Pflegestatistik 2023
+  reihen:
+    dim: reihe
+    labels:
+      PFLEGE: Pflegebedürftige
+  brueche:
+    PFLEGE: 2017
+  bruch_text: neuer Pflegebedürftigkeitsbegriff
+  hinweise:
+  - Die Pflegestatistik erscheint alle zwei Jahre. Seit 2017 gelten fünf Pflegegrade statt drei Pflegestufen. Damit zählen mehr Menschen als pflegebedürftig, vor allem Menschen mit Demenz. Werte vor und nach 2017 sind deshalb nur eingeschränkt vergleichbar.
+  nicht_sagt: Gezählt werden nur Menschen mit Leistungen der Pflegeversicherung. Wer ohne Antrag von Angehörigen gepflegt wird, fehlt.
+- id: ge-inkar-hausarzt
+  titel: Weg zur nächsten Hausarztpraxis
+  typ: balken
+  karte: true
+  messgroesse: Durchschnittliche Entfernung zur nächsten Hausarztpraxis auf Fußwegen, gewichtet nach Einwohnern, nach Kreisen und kreisfreien Städten
+  einheit: km
+  dezimal: 1
+  skala: 0.001
+  quelle:
+    csv: ge_inkar_hausarzt_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: BBSR, INKAR
+    titel: Standorte aus POI Bund (BKG, infas360), Zensus 2022, INKAR 2025, Datenlizenz Deutschland – Namensnennung 2.0
+    tabelle: INKAR m_Q07_HA_DIST
+    url: https://www.inkar.de/
+    stand: INKAR 2025 (Veröffentlichung 15.08.2025)
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - Das BBSR misst von jedem bewohnten Rasterfeld (100 mal 100 Meter) den Fußweg zur nächsten Praxis. Als Hausärzte zählen Fachärzte für Allgemeinmedizin, hausärztliche Internisten und praktische Ärzte.
+  - Für Zeitvergleiche eignen sich die Werte nicht, weil Datengrundlage und Methode wechseln. Gezeigt wird deshalb nur 2023.
+  - 'Gebietsstand 31.12.2023. Hanau gehört zum Main-Kinzig-Kreis. Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: Die Karte zeigt nur den Weg zur nächsten Praxis. Ob diese Praxis neue Patienten aufnimmt oder wie lange man auf einen Termin wartet, sagt sie nicht.
+- id: ge-inkar-pflege
+  vorbehalt: 'Datenbruch 2017: Seit der Pflegereform gelten fünf Pflegegrade statt drei Pflegestufen. Seither zählen mehr Menschen als pflegebedürftig. Ein Teil des Anstiegs geht darauf zurück.'
+  titel: Pflegebedürftige in den Kreisen
+  typ: balken
+  karte: true
+  messgroesse: Pflegebedürftige im Sinne des Pflegeversicherungsgesetzes je 100 Einwohner, nach Kreisen und kreisfreien Städten
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: ge_inkar_pflege_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: BBSR, INKAR
+    titel: Pflegestatistik des Bundes und der Länder, INKAR 2025, Datenlizenz Deutschland – Namensnennung 2.0
+    tabelle: INKAR q_pfl
+    url: https://www.inkar.de/
+    stand: INKAR 2025 (Veröffentlichung 15.08.2025)
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - Die Pflegestatistik erscheint alle zwei Jahre.
+  - 'Gebietsstand 31.12.2023. Hanau gehört zum Main-Kinzig-Kreis. Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: Der Anteil hängt stark davon ab, wie viele alte Menschen in einem Kreis leben. Über die Versorgung mit Heimen und Pflegediensten sagt er nichts. Wer ohne Antrag von Angehörigen gepflegt wird, fehlt.
+kurz: Gesundheitsausgaben, Krankenhausbetten, Ärzte und Pflegekräfte, vermeidbare Sterblichkeit und Todesursachen.
+einleitung: Deutschland gab {j:ge-ausgaben:DE} {w:ge-ausgaben:DE:L} für Gesundheit aus, im EU-Durchschnitt {w:ge-ausgaben:EU27_2020:L}. Bei Krankenhausbetten liegt Deutschland unter den Vergleichsländern an der Spitze. Bei der vermeidbaren Sterblichkeit liegt Deutschland dagegen etwa auf dem EU-Durchschnitt und hinter den meisten westeuropäischen Nachbarn.
+kacheln:
+- label: Gesundheitsausgaben
+  wert: '{w:ge-ausgaben:DE:L}'
+  zusatz: '{j:ge-ausgaben:DE}, EU-27: {w:ge-ausgaben:EU27_2020:L}'
+- label: Krankenhausbetten
+  wert: '{z:ge-betten:DE:L}'
+  einheit: je 100.000 Einw.
+  zusatz: 'je 100.000 Einwohner, EU-27: {z:ge-betten:EU27_2020:L}'
+- label: Ärztinnen und Ärzte
+  wert: '{z:ge-aerzte:DE:L}'
+  einheit: je 100.000 Einw.
+  zusatz: je 100.000 Einwohner, {j:ge-aerzte:DE}
+abschnitte:
+- kapitel: Ausgaben
+  titel: Gesundheitsausgaben
+  grafik: ge-ausgaben
+  text: 'Die laufenden Gesundheitsausgaben aller Träger erreichten {j:ge-ausgaben:DE} in Deutschland {w:ge-ausgaben:DE:L}, im EU-Durchschnitt {w:ge-ausgaben:EU27_2020:L}. Kein Vergleichsland gab anteilig mehr aus.
+
+    '
+- kapitel: Ausgaben
+  titel: Ausgaben je Einwohner
+  grafik: ge-ausgaben-kopf
+  text: 'Je Einwohner und bereinigt um Preisunterschiede lag Deutschland {j:ge-ausgaben-kopf:DE:S} mit {w:ge-ausgaben-kopf:DE:S} auf Platz {r:ge-ausgaben-kopf:DE} der {n:ge-ausgaben-kopf} EU-Staaten.
+
+    '
+- kapitel: Versorgung
+  titel: Ärztinnen und Ärzte
+  grafik: ge-aerzte
+  reiter: Ärztinnen und Ärzte
+  varianten: [ge-pflege, ge-betten]
+  toc: Ärzte, Pflege und Betten
+  text: '{j:ge-aerzte:DE} praktizierten in Deutschland {z:ge-aerzte:DE:L} Ärztinnen und Ärzte je 100.000 Einwohner. Mehr waren es unter den Vergleichsländern {ueber:ge-aerzte:DE:in}.
+
+    '
+- kapitel: Versorgung
+  titel: Der Weg zum Hausarzt
+  grafik: ge-inkar-hausarzt
+  text: 'Im Schnitt ist es knapp ein Kilometer bis zur nächsten Hausarztpraxis. In den Großstädten liegt sie oft um die Ecke, auf dem Land wird aus dem Fußweg eine Autofahrt. Am weitesten ist es hier: {top:ge-inkar-hausarzt:3}.'
+- kapitel: Versorgung
+  titel: Pflegefachkräfte
+  grafik: ge-pflege
+  reiter: Pflegefachkräfte
+  text: 'Je 100.000 Einwohner arbeiteten in Deutschland {j:ge-pflege:DE} {z:ge-pflege:DE:L} Pflegefachkräfte. Kein Vergleichsland kam auf mehr.
+
+    '
+- kapitel: Versorgung
+  titel: Pflegebedürftige
+  grafik: ge-pflegebeduerftige
+  text: 'Ende {j:ge-pflegebeduerftige:PFLEGE} waren in Deutschland {z:ge-pflegebeduerftige:PFLEGE:L} Mio. Menschen pflegebedürftig, 1999 waren es {z:ge-pflegebeduerftige:PFLEGE:1999} Mio. Ein Teil des Anstiegs seit 2017 geht auf den neuen Pflegebedürftigkeitsbegriff zurück. Die meisten Pflegebedürftigen leben zu Hause: 2023 wurden 66,6 % überwiegend von Angehörigen versorgt, 19,3 % mit Hilfe ambulanter Dienste und 14,1 % vollstationär im Heim.
+
+    '
+- kapitel: Versorgung
+  titel: Pflegebedürftige in den Kreisen
+  grafik: ge-inkar-pflege
+  text: '{w:ge-inkar-pflege:DE:L} der Einwohner waren {j:ge-inkar-pflege:DE} pflegebedürftig. Am höchsten war der Anteil hier: {top:ge-inkar-pflege:3}. Am niedrigsten war er hier: {bottom:ge-inkar-pflege:3}.'
+- kapitel: Versorgung
+  titel: Krankenhausbetten
+  grafik: ge-betten
+  reiter: Krankenhausbetten
+  text: 'Auf 100.000 Einwohner kamen in Deutschland {j:ge-betten:DE} {z:ge-betten:DE:L} Krankenhausbetten, im EU-Durchschnitt {z:ge-betten:EU27_2020:L}. 1991 waren es {z:ge-betten:DE:1991}.
+
+    '
+- kapitel: Ergebnisse
+  titel: Vermeidbare Sterblichkeit
+  grafik: ge-vermeidbar
+  text: '{j:ge-vermeidbar:DE} starben in Deutschland {z:ge-vermeidbar:DE:L} von 100.000 Menschen vor dem 75. Lebensjahr an Ursachen, die durch Vorbeugung oder rechtzeitige Behandlung vermeidbar gewesen wären, im EU-Durchschnitt {z:ge-vermeidbar:EU27_2020:L}. Niedriger lag der Wert unter den Vergleichsländern {unter:ge-vermeidbar:DE:in}.
+
+    '
+- kapitel: Ergebnisse
+  titel: Todesursachen
+  grafik: ge-todesursachen
+  text: 'Herz-Kreislauf-Erkrankungen bleiben die häufigste Todesursache: {j:ge-todesursachen:I} starben daran altersstandardisiert {z:ge-todesursachen:I:L} von 100.000 Menschen, an Krebs {z:ge-todesursachen:C:L}. Weitere Ursachen wie COVID-19 lassen sich mit einem Klick auf die grauen Linien hervorheben.
+
+    '

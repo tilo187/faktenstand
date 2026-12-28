@@ -1,0 +1,240 @@
+# Stichworte für die Suche: Alltagsbegriffe, die im Titel nicht vorkommen.
+# Schlüssel = Kennung der Grafik, Wert = Begriffe durch Leerzeichen oder Komma getrennt.
+# Die Suche findet Titel, Stichworte, Messgröße und Erklärtext, Stichworte stehen in der Rangfolge vor dem Text.
+# Pflege: neue Begriffe hier ergänzen, beim nächsten Bau stehen sie im Suchindex.
+
+themen:
+  bevoelkerung: Einwohner Menschen Demografie Zuwanderung Flüchtlinge Ausländer Geburten
+  bildung: Schule Schüler Lehrer Kita Abitur Studium Ausbildung Weiterbildung
+  arbeit-und-einkommen: Job Arbeit Gehalt Lohn Verdienst Erwerbstätige Arbeitslose Frauen Männer Bundesländer Kreise Karte
+  preise: Teuerung Inflation Lebensmittel Benzin Strom Gas Kaufkraft Geld
+  wohnen: Miete Mieten Wohnung Eigentum Immobilien Bauen Hauskauf Wohnungsbau
+  zinsen: Zinsen Kredit Baufinanzierung Sparen EZB Euribor Hypothek
+  gesundheit: Krankenhaus Ärzte Pflege Krankenkasse Gesundheitssystem Sterblichkeit
+  soziales: Armut Rente Pension Bürgergeld Hartz Sozialhilfe Ungleichheit Vermögen Sparquote
+  kriminalitaet: Kriminalität Verbrechen Polizei Straftaten Gewalt Sicherheit Tatverdächtige
+  wirtschaft: Konjunktur Wachstum BIP Industrie Export Rezession Gründer Insolvenzen Forschung
+  staatsfinanzen: Steuern Haushalt Schulden Staatsausgaben Bundeshaushalt Verteidigung Bundeswehr Abgaben
+  energie-und-klima: Strom Klima CO2 Energiewende Solar Wind Heizung Treibhausgase Umwelt Müll
+  mobilitaet: Auto Pkw Elektroauto Verkehr Straße Internet Breitband Glasfaser Laden Ladesäule Bahn Zug ÖPNV Flug Benzinpreis Unfall Handy 5G
+
+grafiken:
+  bi-schueler: Schule Schüler Schülerzahl Lehrer Lehrkräfte Klassen Grundschule Gymnasium
+  bi-schulabschluesse: Schule Abitur Abschluss Hauptschule Realschule Schulabschluss Mittlere Reife Schulabbrecher ohne Abschluss Lehrer
+  wahl-bt-zweitstimmen: Wahl Wahlen Bundestagswahl Wahlergebnis Parteien CDU CSU SPD AfD Grüne FDP Linke BSW Zweitstimmen Stimmen
+  wahl-bt-beteiligung: Wahl Wahlen Wahlbeteiligung Nichtwähler Bundestagswahl Demokratie
+  soz-sv-beitraege: Sozialabgaben Sozialversicherung Beiträge Abzüge Lohnnebenkosten Gesamtbeitrag Arbeitgeberanteil Beitragssatz brutto netto
+  soz-gkv-zusatzbeitrag: Krankenkasse Zusatzbeitrag Krankenkassenbeitrag GKV Krankenversicherung Beitrag Kasse Beitragserhöhung
+  soz-buergergeld-zeit: Bürgergeld Hartz IV Arbeitslosengeld II Grundsicherung Grundsicherungsgeld Bezieher Empfänger Sozialgeld Jobcenter
+  fin-bund-soziales: Bundeshaushalt Haushalt Bund Sozialausgaben Rentenzuschuss Bundeszuschuss Etat Ausgaben Bürgergeld Elterngeld Wohngeld
+  bev-insgesamt: Einwohnerzahl Bevölkerung Menschen in Deutschland wie viele Einwohner
+  bev-dichte-kreise: Karte Landkreise Städte Dichte besiedelt Land Stadt
+  bev-alter-karte: Karte Landkreise Alter Senioren jung alt
+  bev-komponenten: Zuwanderung Wanderung Geburtendefizit Bevölkerungswachstum
+  bev-laender: Länder Bundesland Bayern Sachsen NRW Berlin
+  bev-geburten-sterbefaelle: Geburten Todesfälle Kinder Babys
+  bev-fertilitaet: Kinderzahl Geburtenrate Kinder je Frau Fertilität
+  bev-lebenserwartung: Lebensalter Sterblichkeit wie alt
+  bev-65plus: Senioren Rentner Alterung demografischer Wandel Ältere
+  bev-medianalter: Durchschnittsalter Alter
+  mig-auslandsgeboren-vergleich: Migranten Migration Migrationshintergrund Zuwanderer Ausländer
+  mig-staatsangehoerigkeit: Ausländer Zuwanderer Syrer Ukrainer Türken Nationalität
+  mig-asyl: Flüchtlinge Geflüchtete Asylbewerber Schutzsuchende Migration Asylanträge
+  mig-asyl-eu: Flüchtlinge Geflüchtete Asylbewerber Migration
+  mig-schutzquote: Flüchtlinge Asylbewerber Anerkennung Asylentscheidungen
+  mig-einbuergerung: Staatsbürgerschaft Pass deutscher Pass Einbürgern
+  mig-erwerbstaetigkeit: Arbeit Ausländer Integration Beschäftigung
+  bi-kita: Kindergarten Krippe Betreuung Kinderbetreuung
+  bi-abbrecher: Schulabbrecher Schule ohne Abschluss
+  bi-niedrig: Schulabschluss Hauptschule ohne Abschluss
+  bi-tertiaer: Studium Studenten Akademiker Meister Abschluss Hochschule
+  bi-neet: Jugendarbeitslosigkeit junge Erwachsene Ausbildung
+  bi-weiterbildung: Fortbildung Lernen Erwachsene
+  di-kompetenzen: Digitalisierung Computer Kenntnisse
+  di-offline-alter: Internet Senioren Digitalisierung
+  bi-ausgaben: Schulen Bildung Geld Hochschulen Etat
+  arb-alq-vergleich: Arbeitslosigkeit Arbeitslose Arbeitslosenquote Jobs Arbeitsmarkt
+  arb-stellen: Arbeitslose Stellenangebote Fachkräfte Fachkräftemangel Jobs Bundesagentur
+  arb-g7-alq: Arbeitslosigkeit USA Japan Großbritannien Kanada
+  arb-g7-erwerb: Beschäftigung USA Japan Großbritannien Kanada
+  arb-erwerbstaetigenquote: Beschäftigung Arbeit Beschäftigte Jobs
+  arb-sektoren: Landwirtschaft Industrie Dienstleistungen Branchen Arbeitsplätze
+  arb-mindestlohn: Mindestlohn Lohn Stundenlohn
+  arb-reallohn: Gehalt Löhne Kaufkraft Lohnentwicklung Reallohn Verdienst Inflation
+  arb-verdienst-vergleich: Gehalt Lohn Verdienst Einkommen Durchschnittslohn Durchschnittsgehalt
+  gl-paygap: Gender Pay Gap Lohnlücke Gleichberechtigung Frauen Männer Entgeltlücke Gehaltsunterschied
+  gl-erwerbsluecke: Frauen arbeiten Gleichberechtigung
+  gl-teilzeit: Teilzeit Frauen Männer Arbeitszeit
+  gl-teilzeit-eu: Teilzeit Frauen
+  gl-fuehrung: Chefinnen Führungskräfte Frauenquote Vorstand
+  gl-sorge: Kinderbetreuung Pflege Familie Care-Arbeit
+  arb-alq-laender: Bundesland Länder Osten Westen Arbeitslosigkeit
+  arb-bip-laender: Bundesland Länder Wirtschaftskraft Osten Westen BIP
+  arb-einkommen-laender: Bundesland Länder Einkommen Haushaltseinkommen
+  arb-einkommen-kreise: Landkreise Städte reichste ärmste Kreise Einkommen
+  arb-bip-kreise: Karte Landkreise Wirtschaftskraft BIP
+  arb-einkommen-karte: Karte Landkreise Einkommen Haushaltseinkommen
+  arb-alq-karte: Karte Landkreise Arbeitslosigkeit
+  pr-inflation-vergleich: Teuerung Preise Preissteigerung Inflationsrate Geldentwertung
+  pr-gueter: Lebensmittel Nahrungsmittel Miete Wohnen Verkehr Preise Warenkorb Teuerung Benzin
+  en-preisindex: Ukraine Energiekrise Strom Gas Heizöl Kraftstoffe Benzinpreis Spritpreis Dieselpreis Tanken Benzin Diesel
+  en-strompreis: Stromkosten Strom Haushalte Kilowattstunde Strompreise Steuern
+  en-gaspreis: Gaskosten Heizen Heizkosten Gas Haushalte Gaspreise
+  pr-nettoverdienst: Netto Gehalt Lohn Verdienst Steuern Abgaben
+  pr-nettoverdienst-kks: Netto Gehalt Kaufkraft Lohn
+  pr-preisniveau: Lebenshaltungskosten Teuer billig Preise Europa
+  wohn-hauspreise-vergleich: Immobilienpreise Hauskauf Immobilien Preise Kaufpreise Eigenheim
+  wohn-epx: Immobilienpreise Hauskauf Eigentumswohnung Wohnung kaufen Haus kaufen Neubau Europace EPX aktuell
+  wohn-mieten: Miete Mietpreise Mieten Wohnung Nettokaltmiete Mietbelastung
+  wohn-eigentumsquote-zeit: Eigenheim Wohneigentum Hauseigentümer Eigentümer Mieter Wohnungseigentum
+  wohn-kostenbelastung: Wohnkosten Miete Mietbelastung Nebenkosten Überlastung
+  wohn-kostenbelastung-armut: Wohnkosten Miete Armut Arme
+  wohn-ueberbelegung: Wohnraum Platz enge Wohnungen
+  wohn-bau: Wohnungsbau Neubau Baugenehmigungen Fertigstellungen 400.000 Wohnungen Bauturbo Wohnungsnot
+  wohn-genehm-vergleich: Wohnungsbau Neubau Baugenehmigungen Europa
+  zi-leitzins: EZB Zinsen Leitzins Zinsentscheid Euribor Lagarde Hauptrefinanzierungssatz Einlagensatz
+  zi-rendite: Bundesanleihen Staatsanleihen Anleihen Rendite Bund Zinsen Italien Frankreich
+  zi-pfandbrief: Pfandbrief Refinanzierung Swap Swapsatz Finanzierung Gewerbefinanzierung Marge Festzins Zinsbindung Hypothekenbank Bundesanleihe Zinsstruktur
+  zi-bauzins: Baufinanzierung Hypothek Immobilienkredit Bauzinsen Kredit Hauskauf Zinsbindung
+  zi-baukredite: Immobilienkredit Baufinanzierung Hypothek Kreditvergabe Neugeschäft
+  zi-sparzinsen: Tagesgeld Festgeld Sparbuch Sparen Zinsen Geldanlage Ersparnisse Inflation
+  zi-unternehmen: Firmenkredite Unternehmenskredite Kreditzinsen Mittelstand Investitionskredite
+  ge-ausgaben: Gesundheitssystem Krankenkasse Kosten Gesundheitskosten Gesundheitswesen
+  ge-ausgaben-kopf: Gesundheitssystem Kosten Gesundheitskosten pro Kopf
+  ge-aerzte: Arzt Hausärzte Mediziner Ärztemangel Ärzte
+  ge-pflege: Pflegekräfte Krankenpfleger Pflegenotstand Altenpflege Krankenschwestern Pflegepersonal
+  ge-pflegebeduerftige: Pflegegrad Pflegeversicherung Pflegeheim Pflegefall Altenpflege
+  ge-betten: Krankenhaus Klinik Kliniken Bettenzahl Krankenhäuser
+  ge-vermeidbar: Sterblichkeit Gesundheitssystem Todesfälle Prävention
+  ge-todesursachen: Krebs Herzinfarkt Herz-Kreislauf Sterben Tod Corona Unfälle Suizid
+  arm-vergleich: Armut Arme Armutsrisiko Armutsgrenze arm Armutsquote
+  arm-alter: Altersarmut Kinderarmut Rentner Armut Kinder
+  arm-transfers: Sozialleistungen Sozialstaat Umverteilung Transfers Bürgergeld Wirkung
+  arm-gini: Ungleichheit Verteilung Reichtum Gerechtigkeit Gini Reich Arm
+  arm-s80s20: Ungleichheit Verteilung Reichtum Einkommensverteilung Reich Arm
+  arm-entbehrung: Armut Entbehrung Armut Mangel
+  soz-mindest-laender: Bürgergeld Hartz IV Grundsicherung Sozialhilfe Sozialleistungen Empfänger Bundesländer
+  soz-sparquote: Sparen Ersparnisse Sparverhalten Ersparnis
+  soz-finanzvermoegen: Vermögen Ersparnisse Aktien Geld Rücklagen Sparbuch Vermögensverteilung Reichtum
+  re-ausgaben: Rente Pension Rentenkasse Rentensystem Altersvorsorge Rentenausgaben
+  re-beitragssatz: Rentenbeitrag Rentenversicherung Beiträge Sozialabgaben Rentenkasse Abgaben
+  re-ersatzrate: Rentenniveau Rente Pension Altersrente Rentenhöhe Ruhestand Haltelinie
+  re-erwerb5564: Rente mit 63 Ruhestand Frühverrentung Rentenalter Ältere Arbeit
+  re-lebenserwartung65: Rentenalter Ruhestand Rentenbezug Lebenserwartung Rentner
+  re-altenquotient: Rente Generationenvertrag Rentner Beitragszahler Demografie Alterung
+  re-altenquotient-prognose: Rente Generationenvertrag Demografie Vorausberechnung Zukunft Prognose
+  kr-faelle: Straftaten Kriminalität Verbrechen Polizeiliche Kriminalstatistik PKS Kriminalstatistik
+  kr-aq: Polizei Aufklärung Aufklärungsquote Ermittlungen
+  kr-veraenderung: Diebstahl Raub Betrug Straftatengruppen Körperverletzung Einbruch Messer
+  kr-gewalt: Gewalt Körperverletzung Raub Mord Totschlag Vergewaltigung Messerangriffe
+  kr-tv: Ausländer Tatverdächtige Staatsangehörigkeit Kriminalität Nationalität Deutsche
+  kr-tvbz: Ausländer Tatverdächtige Jugendliche Gewalt Alter Belastungszahl
+  kr-toetung-eu: Mord Totschlag Tötungsdelikte Morde Europa
+  kr-gefangene-eu: Gefängnis Häftlinge Haft Strafvollzug Gefangene
+  wi-wachstum-vergleich: Wirtschaft Konjunktur BIP Rezession Wachstum Stagnation Bruttoinlandsprodukt
+  wi-prognosen: Prognose Wirtschaftsweise Sachverständigenrat Wirtschaftsprognose Konjunkturprognose IWF OECD Herbstprojektion
+  wi-g7-wachstum: USA Japan Großbritannien Kanada Wirtschaft Wachstum Konjunktur
+  wi-bip-kks: Wohlstand Wirtschaftskraft BIP Kaufkraft Wohlstandsniveau Wirtschaftsleistung
+  wi-stimmung: Konjunktur Stimmung ifo Unternehmen Vertrauen Wirtschaftsklima Verbraucher
+  wi-industrie: Industrieproduktion Fabriken Produktion Autoindustrie Deindustrialisierung Maschinenbau
+  wi-export: Exportweltmeister Außenhandel Ausfuhren Handel Zölle Exportüberschuss
+  wi-produktivitaet: Produktivität Arbeitsproduktivität Effizienz Wohlstand
+  wi-investitionen: Investitionsquote Unternehmen Investieren Kapital
+  wi-oeff-investitionen: Staat Infrastruktur Brücken Straßen Sondervermögen Investitionsstau
+  fo-fue: Forschung Entwicklung Innovation Wissenschaft Forschungsausgaben
+  fo-fue-sektoren: Forschung Forscher Unternehmen Hochschulen Wissenschaft
+  fo-patente-zeit: Patente Erfindungen Innovation Patentamt
+  di-ki: Künstliche Intelligenz KI ChatGPT Digitalisierung Unternehmen
+  fo-gruendungen: Start-ups Gründer Selbstständige Unternehmensgründung Existenzgründung
+  fo-gewerbe: Gewerbeanmeldungen Gründungen Gewerbeanzeigen Start-ups Selbstständigkeit Betriebsgründungen
+  fo-ueberleben: Start-ups Gründer Unternehmen überleben
+  wi-insolvenzen: Pleiten Firmenpleiten Unternehmenspleiten Insolvenz Konkurs Zahlungsunfähigkeit
+  fin-sankey: Steuern Haushalt Einnahmen Ausgaben Bundeshaushalt Staatshaushalt Mehrwertsteuer Sozialversicherung Geldfluss
+  fin-abgabenquote: Steuern Abgaben Steuerlast Sozialabgaben Abgabenlast Steuerquote
+  fin-abgabenstruktur: Steuern Einkommensteuer Mehrwertsteuer Umsatzsteuer Sozialbeiträge Steuereinnahmen
+  fin-abgabenkeil: Steuern Lohnsteuer Sozialabgaben Brutto Netto Abgaben Arbeitnehmer
+  fin-ausgaben-aufgaben: Staatsausgaben Soziales Bildung Verteidigung Gesundheit Rente Sozialausgaben Haushalt
+  fin-staatsquote: Staatsausgaben Staatsanteil Ausgaben Staat
+  fin-verteidigung: Bundeswehr Rüstung Militär Nato Verteidigungsetat Rüstungsausgaben Zwei-Prozent-Ziel
+  fin-schuldenquote: Schulden Staatsverschuldung Schuldenbremse Verschuldung Staatsschulden Maastricht
+  fin-g7-schulden: Schulden USA Japan Großbritannien Staatsverschuldung
+  fin-saldo: Defizit Haushaltsdefizit Überschuss Neuverschuldung Schwarze Null Maastricht Haushaltssaldo
+  di-egov: Behörden Online Verwaltung Digitalisierung Amt Onlinezugangsgesetz
+  di-egov-dienste: Behörden Online Verwaltung Digitalisierung Formulare Amt
+  gl-parlament: Bundestag Frauenanteil Politik Abgeordnete Parlament Frauen Wahl
+  en-strommix: Strom Stromerzeugung Kohle Atomkraft Kernenergie Windkraft Solar Gas Erneuerbare Ökostrom
+  en-strommix-netto: Strom Kohle Atomkraft Windkraft Solar Photovoltaik Gas Erneuerbare Ökostrom
+  en-zubau-wind: Windkraft Windräder Windräder Windenergie Windkraftanlagen EEG Ausbau Energiewende Offshore
+  en-zubau-solar: Solar Photovoltaik Solarstrom Solaranlagen PV Dächer EEG Ausbau Energiewende
+  en-erneuerbare: Erneuerbare Ökostrom Energiewende Wind Solar Energie
+  en-endenergie: Energieverbrauch Öl Gas Strom Fernwärme Kohle Energieträger Heizen
+  en-importabhaengigkeit: Importe Gas Öl Russland Abhängigkeit Energiesicherheit Energieimporte
+  en-gasspeicher-jahre: Gas Gasspeicher Füllstand Winter Gasvorrat Versorgungssicherheit Heizen
+  en-heizung: Wärmepumpe Gasheizung Ölheizung Heizungsgesetz Neubau Heizungsarten Heizen
+  en-thg-index: CO2 Klima Klimaschutz Emissionen Klimaziele Treibhausgase Klimaneutral
+  en-thg-sektoren: CO2 Klima Verkehr Industrie Gebäude Landwirtschaft Emissionen Energiewirtschaft
+  en-thg-kopf: CO2 Klima Emissionen Pro-Kopf Ausstoß Klimabilanz
+  um-abfall: Müll Abfall Hausmüll Siedlungsabfall Mülltrennung
+  um-recycling: Müll Recycling Wiederverwertung Mülltrennung Abfall Kreislaufwirtschaft
+  um-abfall-verwertung: Müll Abfall Deponie Verbrennung Recycling Mülltrennung
+  um-feinstaub: Luftverschmutzung Luft Feinstaub Umwelt Gesundheit
+  um-oeko: Bio Biolandbau Ökolandbau Landwirtschaft Bauernhöfe Öko Ackerfläche
+  mo-neuzulassungen: Auto Pkw Verbrenner Elektroauto E-Auto Diesel Benzin Hybrid Neuwagen Autokauf KBA Monat monatlich aktuell KBA
+  mo-bestand: Auto Pkw Autos Elektroautos Verbrenner Diesel Benzin Fahrzeugbestand Flotte
+  mo-eauto-vergleich: Elektroauto E-Auto Elektromobilität Stromer Europa Norwegen Antrieb
+  mo-pkw-dichte: Autos Motorisierung Autodichte Fahrzeuge Pkw pro Einwohner
+  mo-modal: Bahn Zug Auto Bus Fahrrad Flugzeug Verkehrsmittel ÖPNV Personenverkehr
+  mo-verkehrstote: Verkehrsunfälle Unfälle Straßenverkehr Unfalltote Verkehrssicherheit Verkehrstote
+  mo-elektro-karte: Elektroauto E-Auto Elektroautos Kreise Landkreis Karte Stromer Region
+  mo-ladepunkte: Ladesäule Ladesäulen Ladestation Laden Schnelllader Supercharger Wallbox Ladeinfrastruktur E-Auto Elektroauto Ladesäulenregister Bundesnetzagentur
+  mo-eauto-je-lp: Ladesäule Ladesäulen Ladestation Laden E-Auto Elektroauto Ladeinfrastruktur Versorgung
+  mo-ladepunkte-karte: Ladesäule Ladesäulen Ladestation Laden Kreise Landkreis Karte Ladeinfrastruktur
+  mo-oepnv: ÖPNV Nahverkehr Bus Busse Straßenbahn U-Bahn S-Bahn Deutschlandticket 49-Euro-Ticket 9-Euro-Ticket Fahrgäste öffentlicher Verkehr
+  mo-bahn: Bahn Zug Deutsche Bahn DB ICE Regionalzug Fernverkehr Nahverkehr Bahnfahren Personenkilometer
+  mo-db-puenktlichkeit: Bahn Deutsche Bahn DB Pünktlichkeit Verspätung verspätet unpünktlich ICE Zug Züge Fernverkehr Regionalzug
+  mo-bahnanteil: Bahn Zug Schiene Europa Verkehrsmittel Ländervergleich
+  mo-gueter: Güterverkehr Lkw Laster Schiene Güterbahn Binnenschiff Logistik Transport
+  mo-fluggaeste: Flug Fliegen Flughafen Luftverkehr Passagiere Urlaub Lufthansa
+  mo-kraftstoff: Benzinpreis Spritpreis Dieselpreis Tanken Tankstelle Benzin Diesel Sprit Kraftstoff CO2-Preis
+  mo-unfall-monat: Verkehrsunfälle Unfälle Unfalltote Verkehrstote aktuell Straßenverkehr
+  mo-verkehrstote-art: Verkehrsunfälle Fahrrad Radfahrer Pedelec E-Bike Motorrad E-Scooter Fußgänger Unfalltote
+  di-5g: Handy Mobilfunk Netz Funkloch Funklöcher 5G LTE 4G Empfang Netzabdeckung
+  di-gigabit: Glasfaser Breitband Internet Netzausbau Digitalisierung Gigabit
+  di-gigabit-land: Glasfaser Breitband Internet Land ländlicher Raum Netzausbau
+  di-internet: Internetzugang Internet Breitband online
+  arb-krankenstand: krank Krankmeldung Krankschreibung Fehltage Fehlzeiten Arbeitsunfähigkeit AU gelber Schein
+  arb-stunden: Arbeitszeit Stunden Teilzeit Vollzeit Produktivität fleißig
+  bi-pisa: PISA Schulleistung Mathe Mathematik Schüler Schulvergleich OECD
+  bi-pisa-de: PISA Lesen Lesekompetenz Naturwissenschaften Mathe Schulleistung
+  wi-handel: Handel Handelspartner China USA Import Einfuhr Zölle Außenhandel
+  wi-handel-export: Export Ausfuhr USA China Zölle Absatzmarkt Außenhandel
+  um-flaeche: Flächenverbrauch Versiegelung Boden Bauland Flächenfraß Hektar Zersiedelung
+  fin-est-verteilung: Spitzensteuersatz Reiche Steuerlast Millionäre Einkommensteuer Gutverdiener Steuergerechtigkeit
+  kl-temperatur: Klimawandel Erderwärmung Temperatur Wetter warm Hitze DWD Klima
+  kl-hitze: Hitze Hitzetage Sommer heiß Hitzewelle Klimawandel
+  kl-niederschlag: Regen Dürre Trockenheit Niederschlag Wetter Starkregen
+  arb-stunden-vollzeit: Arbeitszeit Vollzeit Wochenstunden 40-Stunden-Woche Teilzeit
+  wohn-zensus-miete: Miete Mietpreis Quadratmeterpreis Zensus Kreise Karte teuer günstig
+  wohn-zensus-leerstand: Leerstand leere Wohnungen Zensus Kreise Karte Wohnungsmangel
+  wohn-zensus-eigentum: Eigentum Eigenheim Wohneigentum Zensus Kreise Karte Mieter
+  en-zensus-fossil: Heizung Gasheizung Ölheizung Heizungsgesetz Zensus Kreise Karte
+  en-zensus-waermepumpe: Wärmepumpe Heizung Heizungsgesetz Zensus Kreise Karte
+  en-zensus-fernwaerme: Fernwärme Wärmenetz Heizung Zensus Kreise Karte
+  en-neubau-heizung: Wärmepumpe Neubau Heizung Heizungsgesetz Gasheizung Kreise Karte
+  wohn-inkar-miete: Angebotsmiete Neuvermietung Miete Inserate Mietpreis BBSR INKAR Kreise Karte
+  arb-inkar-lohn: Lohn Gehalt Verdienst Einkommen Medianlohn Kreise Karte Landkreis Stadt INKAR
+  soz-inkar-kinder: Kinderarmut Kinder Armut Bürgergeld Hartz Grundsicherung SGB II Kreise Karte Landkreis
+  re-rentenniveau: Rentenniveau Rente Haltelinie Sicherungsniveau Standardrente Rentenpaket
+  bi-kita-amtlich: Kita Kindergarten Krippe Tagesmutter Betreuung Betreuungsquote U3 Kinderbetreuung
+  bi-inkar-ohne-abschluss: Schulabbrecher Schulabgänger ohne Abschluss Hauptschulabschluss Kreise Karte Landkreis
+  ge-inkar-hausarzt: Hausarzt Arzt Praxis Entfernung Ärztemangel Land Kreise Karte
+  ge-inkar-pflege: Pflege Pflegebedürftige Pflegegrad Kreise Karte Landkreis
+  fin-inkar-gewerbesteuer: Gewerbesteuer Hebesatz Kommunen Gemeinden Städte Steuern Kreise Karte
+  wahl-inkar-beteiligung: Wahlbeteiligung Nichtwähler Bundestagswahl Kreise Karte
+  wahl-inkar-union: CDU CSU Union Bundestagswahl Wahlergebnis Kreise Karte
+  wahl-inkar-afd: AfD Bundestagswahl Wahlergebnis Kreise Karte
+  wahl-inkar-spd: SPD Bundestagswahl Wahlergebnis Kreise Karte
+  wahl-inkar-gruene: Grüne Bündnis 90 Bundestagswahl Wahlergebnis Kreise Karte
+  wahl-inkar-linke: Linke PDS Bundestagswahl Wahlergebnis Kreise Karte
+  wohn-inkar-bauland: Bauland Grundstück Grundstückspreis Baugrundstück Quadratmeterpreis Kreise Karte
+  bev-inkar-prognose: Prognose Bevölkerungsprognose Schrumpfung Wachstum Einwohner 2045 Kreise Karte

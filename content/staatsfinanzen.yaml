@@ -1,0 +1,862 @@
+slug: staatsfinanzen
+titel: Staat und Finanzen
+kurztitel: Staat
+grafiken:
+- id: wahl-bt-zweitstimmen
+  titel: Ergebnisse der Bundestagswahlen
+  typ: balken
+  messgroesse: Anteil der Zweitstimmen an den gültigen Zweitstimmen
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    csv: wahl_bt_zweitstimmen.csv
+    name: Statistisches Bundesamt
+    titel: Allgemeine Bundestagswahlstatistik, Gültige Zweitstimmen nach Parteien (Endgültiges Ergebnis der Bundeswahlleiterin)
+    tabelle: 14111-0002
+    url: https://www-genesis.destatis.de/datenbank/online/statistic/14111/table/14111-0002
+    stand: Abruf 17.11.2026
+  reihen:
+    dim: reihe
+    labels:
+      CDU: CDU
+      CSU: CSU
+      SPD: SPD
+      AfD: AfD
+      Grüne: Bündnis 90/Die Grünen
+      FDP: FDP
+      Linke: Die Linke
+      BSW: Bündnis Sahra Wagenknecht
+      Sonstige: Sonstige Parteien
+  legende: []
+  hinweise:
+  - CDU und CSU treten getrennt an und sind getrennt ausgewiesen. Die CSU tritt nur in Bayern an.
+  - Die Datenbank des Statistischen Bundesamts enthält die Bundestagswahlen ab 2013. Die Periode lässt sich oben wählen.
+  nicht_sagt: Der Zweitstimmenanteil bestimmt die Sitzverteilung nur für Parteien über der Fünf-Prozent-Hürde (oder mit drei Direktmandaten). Die Sitzanteile weichen deshalb von den Stimmenanteilen ab.
+- id: wahl-bt-beteiligung
+  titel: Wahlbeteiligung bei Bundestagswahlen
+  typ: linien
+  messgroesse: Wählerinnen und Wähler in % der Wahlberechtigten
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: wahl_bt_beteiligung.csv
+    name: Statistisches Bundesamt
+    titel: Allgemeine Bundestagswahlstatistik, Wahlberechtigte, Wähler, Wahlbeteiligung
+    tabelle: 14111-0001
+    url: https://www-genesis.destatis.de/datenbank/online/statistic/14111/table/14111-0001
+    stand: Abruf 17.11.2026
+  reihen:
+    dim: reihe
+    labels:
+      DE: Wahlbeteiligung
+  nicht_sagt: Die Beteiligung bezieht sich auf die Wahlberechtigten, also deutsche Staatsangehörige ab 18 Jahren. Wer in Deutschland lebt, aber nicht wahlberechtigt ist, fehlt im Nenner.
+- id: fin-sankey
+  titel: Woher das Geld des Staates kommt und wohin es geht
+  typ: sankey
+  messgroesse: Einnahmen und Ausgaben des Staates (Bund, Länder, Gemeinden, Sozialversicherung)
+  einheit: Mrd. €
+  dezimal: 0
+  start: 2001
+  quelle:
+    dataset: gov_10a_main
+  hinweise:
+  - 'Gesamtstaat in der Abgrenzung der Volkswirtschaftlichen Gesamtrechnungen: Bund, Länder, Gemeinden und Sozialversicherung, Zahlungen zwischen den Ebenen herausgerechnet. Der Bundeshaushalt allein ist deutlich kleiner.'
+  - Ausgaben nach Aufgabenbereichen (COFOG). Zinsen sind aus der allgemeinen Verwaltung herausgelöst. Ein Klick auf einen Ausgabenbereich zeigt die Unterkategorien der zweiten COFOG-Ebene.
+  - 'Neuverschuldung: Differenz aus Ausgaben und Einnahmen (Finanzierungsdefizit). Liegen die Einnahmen höher, erscheint rechts ein Überschuss.'
+  nicht_sagt: 'Das Diagramm zeigt Geldströme eines Jahres. Es sagt nichts darüber, wer die Lasten trägt: Sozialbeiträge zahlen Arbeitnehmer und Arbeitgeber, die Mehrwertsteuer tragen am Ende die Verbraucher.'
+- id: fin-abgabenquote
+  titel: Steuer- und Abgabenquote im Ländervergleich
+  typ: facetten
+  messgroesse: Steuern und Sozialbeiträge in % des Bruttoinlandsprodukts
+  einheit: '% des BIP'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    dataset: gov_10a_taxag
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: PC_GDP
+      sector: S13_S212
+      na_item: D2_D5_D91_D61_M_D995
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Die Quote misst, wie viel der Staat einnimmt, nicht wie stark ein einzelner Haushalt belastet ist. Länder, die Renten und Gesundheit über Steuern statt Beiträge finanzieren, sind damit gut vergleichbar.
+  rangliste: fin-abgabenquote-eu
+- id: fin-abgabenstruktur
+  titel: Woraus die Einnahmen des Staates bestehen
+  nicht_sagt: "Die Anteile zeigen, was der Staat insgesamt einnimmt, nicht wie sich die Last auf Haushalte und Einkommensgruppen verteilt. Länder finanzieren Rente und Gesundheit unterschiedlich über Steuern oder Beiträge."
+  typ: flaeche
+  messgroesse: Steuern und Sozialbeiträge nach Art, in % des BIP
+  einheit: '% des BIP'
+  dezimal: 1
+  quelle:
+    dataset: gov_10a_taxag
+    filter:
+      geo: DE
+      unit: PC_GDP
+      sector: S13_S212
+      na_item:
+      - D2_D5_D91_D61_M_D995
+      - D2
+      - D5
+      - D61
+  reihen:
+    dim: na_item
+    gruppen:
+      Sozialbeiträge:
+      - D61
+      Steuern auf Einkommen und Vermögen:
+      - D5
+      Produktions- und Importabgaben (u. a. Umsatzsteuer):
+      - D2
+    rest:
+      code: D2_D5_D91_D61_M_D995
+      label: Sonstige (u. a. Erbschaftsteuer)
+  hinweise:
+  - 'Sozialbeiträge: tatsächliche und unterstellte Beiträge zur Sozialversicherung, abzüglich nicht eingezogener Beträge.'
+- id: fin-ausgaben-aufgaben
+  titel: Staatsausgaben nach Aufgabenbereichen
+  typ: facetten
+  messgroesse: Ausgaben des Staates (Bund, Länder, Gemeinden, Sozialversicherung) in % des BIP
+  einheit: '% des BIP'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    dataset: gov_10a_exp
+    filter:
+      geo: DE
+      unit: PC_GDP
+      sector: S13
+      na_item: TE
+      cofog99:
+      - GF01
+      - GF02
+      - GF03
+      - GF04
+      - GF05
+      - GF06
+      - GF07
+      - GF08
+      - GF09
+      - GF10
+  reihen:
+    dim: cofog99
+    labels:
+      GF01: Allgemeine öffentliche Verwaltung (inkl. Zinsen)
+      GF02: Verteidigung
+      GF03: Öffentliche Ordnung und Sicherheit
+      GF04: Wirtschaftliche Angelegenheiten
+      GF05: Umweltschutz
+      GF06: Wohnungswesen und kommunale Einrichtungen
+      GF07: Gesundheitswesen
+      GF08: Freizeit, Sport, Kultur, Religion
+      GF09: Bildungswesen
+      GF10: Soziale Sicherung
+  sortierung: wert
+  nicht_sagt: Soziale Sicherung umfasst vor allem Renten, Arbeitslosen- und Familienleistungen. Gesundheit enthält die Ausgaben der gesetzlichen Krankenversicherung.
+  ergaenzung:
+  - csv: erg_fin-aufgaben.csv
+    name: Statistisches Bundesamt
+    titel: Volkswirtschaftliche Gesamtrechnungen, Ausgaben des Staates nach Aufgabenbereichen (COFOG), in Relation zum BIP (nominal)
+    url: https://www-genesis.destatis.de/datenbank/online/statistic/81000/table/81000-0413
+    stand: Abruf 16.11.2026
+    tabelle: 81000-0413, 82111-0001
+    hinweis: Das Jahr 2025 stammt aus den Volkswirtschaftlichen Gesamtrechnungen des Statistischen Bundesamts. Eurostat veröffentlicht es später. Für 2024 stimmen beide Quellen bis auf 0,1 Prozentpunkte überein.
+- id: fin-staatsquote
+  titel: Staatsausgaben im Ländervergleich
+  typ: facetten
+  messgroesse: Gesamtausgaben des Staates in % des BIP
+  einheit: '% des BIP'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    dataset: gov_10a_main
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: PC_GDP
+      sector: S13
+      na_item: TE
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  nicht_sagt: Die Staatsquote enthält auch Geld, das der Staat weiterleitet, etwa Renten und andere Sozialleistungen. Eine hohe Quote bedeutet deshalb nicht, dass der Staat selbst so viel verbraucht.
+- id: fin-schuldenquote
+  titel: Staatsschulden im Ländervergleich
+  typ: facetten
+  messgroesse: Bruttoschuldenstand des Staates (Maastricht-Abgrenzung) in % des BIP
+  einheit: '% des BIP'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: gov_10dd_edpt1
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: PC_GDP
+      sector: S13
+      na_item: GD
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  referenzlinien:
+  - wert: 60
+    text: 'Referenzwert EU-Vertrag: 60 %'
+  nicht_sagt: Die Quote setzt Schulden ins Verhältnis zur Wirtschaftsleistung. Sie sinkt bei Wachstum und Inflation, auch wenn die Schulden gleich bleiben. Künftige Renten- und Pensionszusagen sind nicht enthalten.
+  monatlich: fin-schulden-quartal
+- id: fin-saldo
+  titel: Finanzierungssaldo des Staates
+  typ: linien
+  messgroesse: Überschuss (+) oder Defizit (−) des Staates in % des BIP
+  einheit: '% des BIP'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: gov_10dd_edpt1
+    filter:
+      geo:
+      - DE
+      - EU27_2020
+      unit: PC_GDP
+      sector: S13
+      na_item: B9
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  referenzlinien:
+  - wert: -3
+    text: 'Referenzwert EU-Vertrag: −3 %'
+  nicht_sagt: 'Das Defizit nach EU-Abgrenzung umfasst Bund, Länder, Gemeinden und Sozialversicherung. Die Schuldenbremse des Grundgesetzes rechnet anders: Sie gilt für Bund und Länder und berücksichtigt die Konjunktur.'
+  monatlich: fin-saldo-quartal
+- id: di-egov
+  titel: Nutzung von Behörden-Websites und -Apps in der EU
+  nicht_sagt: "Die Zahl zeigt, wer online mit Behörden in Kontakt war. Die Qualität der Angebote zeigt sie nicht. Wer im Jahr keinen Behördenkontakt hatte, taucht nicht als Nutzer auf."
+  typ: balken
+  messgroesse: Anteil der 16- bis 74-Jährigen, die in den letzten zwölf Monaten eine Website oder App einer Behörde genutzt haben
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    dataset: isoc_ciegi_ac
+    filter:
+      geo: '@eu27+EU27_2020'
+      indic_is: I_IGOVANYS
+      ind_type: IND_TOTAL
+      unit: PC_IND
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: di-egov-dienste
+  titel: Was Menschen in Deutschland online bei Behörden erledigen
+  nicht_sagt: "Die Linien zeigen, wofür Menschen das Netz genutzt haben, nicht, ob das Angebot vor Ort besteht oder gut funktioniert. Wer im Jahr keinen Anlass hatte, zählt nicht mit."
+  typ: linien
+  messgroesse: Anteil der 16- bis 74-Jährigen in Deutschland, die in den letzten zwölf Monaten online …
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: isoc_ciegi_ac
+    filter:
+      geo: DE
+      ind_type: IND_TOTAL
+      unit: PC_IND
+      indic_is:
+      - I_IGOVANYS
+      - I_IGOV12IF2
+      - I_IGOVAPR
+      - I_IGOV12FM2
+      - I_IGOVODC
+      - I_IGOVBE
+  reihen:
+    dim: indic_is
+    labels:
+      I_IGOVANYS: irgendeine Behörden-Website oder -App genutzt
+      I_IGOV12IF2: Informationen zu Leistungen gesucht
+      I_IGOVAPR: einen Termin gebucht
+      I_IGOV12FM2: Formulare heruntergeladen
+      I_IGOVODC: Urkunden oder Bescheinigungen beantragt
+      I_IGOVBE: Leistungen beantragt
+  auswahl:
+  - I_IGOVANYS
+  - I_IGOVAPR
+  - I_IGOVODC
+- id: gl-parlament
+  titel: Frauenanteil im nationalen Parlament
+  nicht_sagt: "Der Anteil gilt für die Sitze nach der jeweiligen Wahl und ändert sich nur mit Wahlen oder Nachrückern. Über Einfluss in Ausschüssen oder Regierung sagt er nichts."
+  typ: facetten
+  messgroesse: Anteil der Frauen an den Sitzen im nationalen Parlament (in Deutschland Bundestag)
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: sdg_05_50
+    filter:
+      geo: '@vergleichsgruppe'
+      org_inst: PARL_NAT
+      sex: F
+      unit: PC_WMN
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: fin-abgabenquote-eu
+  nicht_sagt: "Die Quote hängt davon ab, wie ein Land seine soziale Sicherung organisiert. Wo Rente oder Krankenversicherung über private Pflichtversicherungen laufen, fehlen diese Beiträge in der Quote, obwohl die Bürger sie zahlen. Was der Staat dafür leistet, zeigt die Quote nicht."
+  titel: Steuer- und Abgabenquote in der EU
+  typ: balken
+  messgroesse: Steuern und Sozialbeiträge in % des BIP
+  einheit: '% des BIP'
+  dezimal: 1
+  quelle:
+    dataset: gov_10a_taxag
+    filter:
+      geo: '@eu27+EU27_2020'
+      unit: PC_GDP
+      sector: S13_S212
+      na_item: D2_D5_D91_D61_M_D995
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: fin-verteidigung
+  titel: Verteidigungsausgaben im Ländervergleich
+  typ: facetten
+  messgroesse: Ausgaben des Staates für Verteidigung (COFOG 02) in % des BIP
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: gov_10a_exp
+    filter:
+      geo: '@vergleichsgruppe'
+      cofog99: GF02
+      na_item: TE
+      sector: S13
+      unit: PC_GDP
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  start: 2000
+  rangliste: fin-verteidigung-eu
+  hinweise:
+  - Verteidigung nach der internationalen Klassifikation der Staatsaufgaben (COFOG), Gesamtstaat. Enthalten sind militärische und zivile Verteidigung, Militärhilfe für das Ausland sowie Forschung und Entwicklung für Verteidigung.
+  nicht_sagt: Das NATO-Ziel von 2 % des BIP misst nach einer eigenen Definition. Die NATO rechnet etwa Militärpensionen mit ein und grenzt Ausgaben anderer Ressorts anders ab. Ihre Quote für Deutschland liegt deshalb über dem Wert in dieser Grafik.
+- id: fin-verteidigung-eu
+  nicht_sagt: "Die EU-Abgrenzung ist enger als die der NATO, die etwa Militärpensionen mitzählt. Die Werte liegen deshalb unter den bekannten NATO-Quoten. Ob das Geld in Ausrüstung, Personal oder Verwaltung fließt, zeigt die Quote nicht."
+  titel: Verteidigungsausgaben in der EU
+  typ: balken
+  messgroesse: Ausgaben des Staates für Verteidigung (COFOG 02) in % des BIP
+  einheit: '%'
+  dezimal: 1
+  quelle:
+    dataset: gov_10a_exp
+    filter:
+      geo: '@eu27+EU27_2020'
+      cofog99: GF02
+      na_item: TE
+      sector: S13
+      unit: PC_GDP
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: fin-schulden-quartal
+  nicht_sagt: "Die Quote setzt Schulden ins Verhältnis zur Wirtschaftsleistung. Sie sinkt bei Wachstum und Inflation, auch wenn die Schulden gleich bleiben. Künftige Renten- und Pensionszusagen sind nicht enthalten."
+  titel: Staatsschulden je Quartal
+  typ: linien
+  messgroesse: Bruttoschuldenstand des Staates (Maastricht-Abgrenzung) in % des BIP, Quartalsende
+  einheit: '% des BIP'
+  dezimal: 1
+  veraenderung: pp
+  zeit: quartal
+  quelle:
+    dataset: gov_10q_ggdebt
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: PC_GDP
+      sector: S13
+      na_item: GD
+      sinceTimePeriod: 2015-Q1
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: fin-saldo-quartal
+  nicht_sagt: "Das Defizit nach EU-Abgrenzung umfasst Bund, Länder, Gemeinden und Sozialversicherung. Die Schuldenbremse des Grundgesetzes rechnet anders. Einzelne Quartale verzerren Einmaleffekte wie Steuerrückzahlungen oder Hilfspakete."
+  titel: Finanzierungssaldo je Quartal
+  typ: linien
+  messgroesse: Überschuss (+) oder Defizit (−) des Staates in % des BIP, saison- und kalenderbereinigt
+  einheit: '% des BIP'
+  dezimal: 1
+  veraenderung: pp
+  zeit: quartal
+  achse_null: true
+  quelle:
+    dataset: gov_10q_ggnfa
+    filter:
+      geo:
+      - DE
+      - EU27_2020
+      unit: PC_GDP
+      sector: S13
+      na_item: B9
+      s_adj: SCA
+      sinceTimePeriod: 2015-Q1
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+- id: fin-abgabenkeil
+  titel: Abgabenlast auf niedrige Löhne
+  typ: facetten
+  messgroesse: Lohnsteuer und Sozialbeiträge von Arbeitnehmer und Arbeitgeber in % der Arbeitskosten, alleinstehende Person ohne Kinder mit 67 % des Durchschnittslohns
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    dataset: earn_nt_taxwedge
+    filter:
+      geo: '@vergleichsgruppe'
+      unit: RT
+  reihen:
+    dim: geo
+  referenz: EU27_2020
+  hinweise:
+  - Modellrechnung von Eurostat und OECD für einen typisierten Fall. Arbeitskosten sind Bruttolohn plus Sozialbeiträge des Arbeitgebers.
+  nicht_sagt: Die Zahl gilt für einen Musterfall. Familien mit Kindern zahlen wegen Kindergeld und Freibeträgen deutlich weniger. Leistungen, die mit den Beiträgen erworben werden, etwa Rentenansprüche, sind nicht gegengerechnet.
+- id: fin-g7-schulden
+  titel: Staatsschulden in den G7-Staaten
+  typ: linien
+  messgroesse: Bruttoverbindlichkeiten des Staates in % des BIP (OECD-Abgrenzung), 2026 bis 2028 Projektion der OECD
+  einheit: '% des BIP'
+  dezimal: 1
+  veraenderung: pp
+  achse_null: true
+  quelle:
+    oecd:
+      flow: OECD.ECO.MAD,DSD_EO@DF_EO,
+      key: USA+JPN+GBR+CAN+DEU+FRA+ITA.GGFLQ.A
+      start: '2000'
+    titel: OECD Economic Outlook, General government gross financial liabilities
+    url: https://data-explorer.oecd.org/
+  reihen:
+    dim: geo
+    labels:
+      DE: Deutschland
+      US: USA
+      JP: Japan
+      UK: Vereinigtes Königreich
+      FR: Frankreich
+      IT: Italien
+      CA: Kanada
+  auswahl:
+  - DE
+  - US
+  - JP
+  hinweise:
+  - Die Werte für 2026 bis 2028 sind Projektionen aus dem OECD Economic Outlook.
+  nicht_sagt: Die OECD zählt alle Verbindlichkeiten des Staates, etwa auch Pensionsverpflichtungen für Beamte in einigen Ländern. Die Werte liegen deshalb über der Schuldenquote nach dem EU-Vertrag in der Grafik oben.
+- id: fin-bund-soziales
+  titel: Sozialausgaben im Bundeshaushalt 2026
+  typ: balken
+  messgroesse: Ausgewählte sozialpolitische Ausgaben des Bundes, Soll 2026, in Milliarden Euro
+  einheit: Mrd. €
+  dezimal: 1
+  zeit: perioden
+  quelle:
+    csv: fin_bund_soziales.csv
+    name: Deutscher Bundestag
+    titel: Haushaltsgesetz 2026, Beschlüsse zu den Einzelplänen 11, 15, 17 und 25 (Textarchiv und hib)
+    url: https://www.bundestag.de/dokumente/textarchiv/2025/kw48-de-arbeit-1126122
+    stand: November 2025
+  reihen:
+    dim: reihe
+    labels:
+      RENTE: Leistungen an die Rentenversicherung (ohne Kindererziehungszeiten)
+      BG: Bürgergeld und Kosten der Unterkunft
+      KEZ: Beiträge für Kindererziehungszeiten
+      GKV: Leistungen an die Krankenversicherung (Gesundheitsfonds)
+      GSA: Grundsicherung im Alter und bei Erwerbsminderung
+      ELG: Elterngeld
+      EIN: Eingliederung in Arbeit
+      KIZ: Kinderzuschlag
+      WOHN: Wohngeld
+  hinweise:
+  - Das sind Soll-Werte aus dem vom Bundestag beschlossenen Haushalt 2026. Er sieht Gesamtausgaben von 524,54 Mrd. Euro vor.
+  - Der Bund zahlt 2026 insgesamt 127,42 Mrd. Euro an die Rentenversicherung, vor allem den allgemeinen Bundeszuschuss (63,95 Mrd.) und den zusätzlichen Bundeszuschuss (33,67 Mrd.). Die Beiträge für Kindererziehungszeiten (19,67 Mrd.) stehen als eigener Balken.
+  - Bürgergeld (Grundsicherungsgeld, 28,05 Mrd.) und Beteiligung des Bundes an Unterkunft und Heizung (13,0 Mrd.) sind zusammengefasst.
+  - Fundstellen beim Bundestag je Einzelplan, Stand der Beschlüsse vom November 2025, Gesamtsumme laut hib 939/2026. Einzelplan 11 (Rente, Bürgergeld, Eingliederung, Grundsicherung im Alter), 15 (Gesundheitsfonds, gesetzlicher Bundeszuschuss nach § 221 SGB V), 17 (Elterngeld, Kinderzuschlag), 25 (Wohngeld).
+  - Die Auswahl ist unvollständig. Das Kindergeld fehlt, weil es als steuerrechtliche Maßnahme die Einnahmen aus der Einkommensteuer mindert. Auch Pensionen und Beihilfe für Bundesbeamte sind nicht enthalten.
+  nicht_sagt: Soll-Zahlen sind Planwerte, keine tatsächlichen Ausgaben. Die Posten decken nicht alle Sozialausgaben ab. Länder, Kommunen und die Sozialversicherungen zahlen weitere Leistungen.
+- id: fin-est-verteilung
+  titel: Wer die Einkommensteuer zahlt
+  typ: balken
+  messgroesse: Anteil an der festgesetzten Einkommensteuer und an den Steuerpflichtigen nach Höhe der Einkünfte (Gesamtbetrag der Einkünfte im Jahr)
+  einheit: '%'
+  dezimal: 1
+  einheit_absolut: '%'
+  dezimal_absolut: 1
+  zeit: perioden
+  sortierung: keine
+  werte_labels:
+    titel: Anteil
+    nominal: an der Einkommensteuer
+    absolut: an den Steuerpflichtigen
+  quelle:
+    csv: fin_est_anteil_steuer.csv
+    csv_absolut: fin_est_anteil_pflichtige.csv
+    name: Statistisches Bundesamt
+    titel: Lohn- und Einkommensteuerstatistik, Steuerpflichtige nach Größenklassen des Gesamtbetrags der Einkünfte
+    url: https://www.destatis.de/DE/Themen/Staat/Steuern/Lohnsteuer-Einkommensteuer/Tabellen/gde.html
+    stand: Juni 2026
+  reihen:
+    dim: reihe
+    labels:
+      U20: unter 20.000 €
+      U40: 20.000 bis 40.000 €
+      U60: 40.000 bis 60.000 €
+      U125: 60.000 bis 125.000 €
+      U250: 125.000 bis 250.000 €
+      U1M: 250.000 bis 1 Mio. €
+      M1: 1 Mio. € und mehr
+  hinweise:
+  - Die Statistik erscheint mit gut drei Jahren Abstand, weil erst alle Steuerbescheide vorliegen müssen.
+  - Zusammen veranlagte Ehepaare zählen als ein Steuerpflichtiger, ihre Einkünfte werden addiert. Enthalten sind auch Arbeitnehmer ohne Steuererklärung, für sie gilt die einbehaltene Lohnsteuer.
+  - Gesamtbetrag der Einkünfte heißt Einkünfte nach Abzug von Werbungskosten und Betriebsausgaben, aber vor Sonderausgaben und Freibeträgen.
+  nicht_sagt: Die Einkommensteuer ist nur ein Teil der Abgaben. Mehrwertsteuer und Sozialbeiträge belasten niedrige und mittlere Einkommen im Verhältnis stärker, sie fehlen hier.
+- id: fin-inkar-gewerbesteuer
+  titel: Gewerbesteuer in den Kreisen
+  typ: balken
+  karte: true
+  messgroesse: Einnahmen aus der Gewerbesteuer (Istaufkommen, brutto) je Einwohner, nach Kreisen und kreisfreien Städten
+  einheit: € je Einwohner
+  dezimal: 0
+  quelle:
+    csv: fin_inkar_gewerbesteuer_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: BBSR, INKAR
+    titel: Realsteuervergleich des Bundes und der Länder, INKAR 2025, Datenlizenz Deutschland – Namensnennung 2.0
+    tabelle: INKAR q_gewst_bev
+    url: https://www.inkar.de/
+    stand: INKAR 2025 (Veröffentlichung 15.08.2025)
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - Jede Gemeinde legt ihren Hebesatz selbst fest. Unterschiede entstehen also durch die Wirtschaftskraft und durch den Steuersatz. Die Beträge sind nominal.
+  - 'Gebietsstand 31.12.2023. Hanau gehört zum Main-Kinzig-Kreis. Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: Die Einnahmen gehören den Gemeinden nicht ganz, einen Teil geben sie als Umlage an Bund und Länder ab. Ein hoher Wert kann an einem einzigen großen Unternehmen hängen und im nächsten Jahr wegbrechen.
+- id: wahl-inkar-beteiligung
+  titel: Wahlbeteiligung in den Kreisen
+  typ: balken
+  karte: true
+  messgroesse: Abgegebene Zweitstimmen (gültig und ungültig) in % der Wahlberechtigten bei Bundestagswahlen, nach Kreisen und kreisfreien Städten
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: wahl_inkar_beteiligung_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: BBSR, INKAR
+    titel: Allgemeine Bundestagswahlstatistik des Bundes und der Länder, INKAR 2025, Datenlizenz Deutschland – Namensnennung 2.0
+    tabelle: INKAR a_wbtlg
+    url: https://www.inkar.de/
+    stand: INKAR 2025 (Veröffentlichung 15.08.2025)
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - 'Gebietsstand 31.12.2023. Hanau gehört zum Main-Kinzig-Kreis. Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: Die Quote zählt nur Wahlberechtigte. Wer keine deutsche Staatsangehörigkeit hat oder jünger als 18 ist, kommt nicht vor. Warum Menschen nicht wählen, zeigt sie nicht.
+- id: wahl-inkar-union
+  titel: Zweitstimmen CDU/CSU in den Kreisen
+  typ: balken
+  karte: true
+  messgroesse: Anteil der Partei (CDU/CSU) an den gültigen Zweitstimmen bei Bundestagswahlen, nach Kreisen und kreisfreien Städten
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: wahl_inkar_union_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: BBSR, INKAR
+    titel: Allgemeine Bundestagswahlstatistik des Bundes und der Länder, INKAR 2025, Datenlizenz Deutschland – Namensnennung 2.0
+    tabelle: INKAR a_CDUCSU
+    url: https://www.inkar.de/
+    stand: INKAR 2025 (Veröffentlichung 15.08.2025)
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - Gezeigt werden die Parteien, die 2025 mit Fraktionen in den Bundestag einzogen, geordnet nach ihrem Ergebnis. CDU und CSU sind zusammengefasst, die CSU tritt nur in Bayern an.
+  - 'Gebietsstand 31.12.2023. Hanau gehört zum Main-Kinzig-Kreis. Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: 'Kreise sind keine Wahlkreise: Über Direktmandate sagt die Karte nichts. Der Anteil zeigt auch nicht, wie viele Menschen eine Partei gewählt haben, denn dünn besiedelte Kreise nehmen auf der Karte viel Platz ein.'
+- id: wahl-inkar-afd
+  titel: Zweitstimmen AfD in den Kreisen
+  typ: balken
+  karte: true
+  messgroesse: Anteil der Partei (AfD) an den gültigen Zweitstimmen bei Bundestagswahlen, nach Kreisen und kreisfreien Städten
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: wahl_inkar_afd_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: BBSR, INKAR
+    titel: Allgemeine Bundestagswahlstatistik des Bundes und der Länder, INKAR 2025, Datenlizenz Deutschland – Namensnennung 2.0
+    tabelle: INKAR a_AFD
+    url: https://www.inkar.de/
+    stand: INKAR 2025 (Veröffentlichung 15.08.2025)
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - INKAR weist die AfD ab der Bundestagswahl 2017 aus.
+  - Gezeigt werden die Parteien, die 2025 mit Fraktionen in den Bundestag einzogen, geordnet nach ihrem Ergebnis. CDU und CSU sind zusammengefasst, die CSU tritt nur in Bayern an.
+  - 'Gebietsstand 31.12.2023. Hanau gehört zum Main-Kinzig-Kreis. Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: 'Kreise sind keine Wahlkreise: Über Direktmandate sagt die Karte nichts. Der Anteil zeigt auch nicht, wie viele Menschen eine Partei gewählt haben, denn dünn besiedelte Kreise nehmen auf der Karte viel Platz ein.'
+- id: wahl-inkar-spd
+  titel: Zweitstimmen SPD in den Kreisen
+  typ: balken
+  karte: true
+  messgroesse: Anteil der Partei (SPD) an den gültigen Zweitstimmen bei Bundestagswahlen, nach Kreisen und kreisfreien Städten
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: wahl_inkar_spd_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: BBSR, INKAR
+    titel: Allgemeine Bundestagswahlstatistik des Bundes und der Länder, INKAR 2025, Datenlizenz Deutschland – Namensnennung 2.0
+    tabelle: INKAR a_SPD
+    url: https://www.inkar.de/
+    stand: INKAR 2025 (Veröffentlichung 15.08.2025)
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - Gezeigt werden die Parteien, die 2025 mit Fraktionen in den Bundestag einzogen, geordnet nach ihrem Ergebnis. CDU und CSU sind zusammengefasst, die CSU tritt nur in Bayern an.
+  - 'Gebietsstand 31.12.2023. Hanau gehört zum Main-Kinzig-Kreis. Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: 'Kreise sind keine Wahlkreise: Über Direktmandate sagt die Karte nichts. Der Anteil zeigt auch nicht, wie viele Menschen eine Partei gewählt haben, denn dünn besiedelte Kreise nehmen auf der Karte viel Platz ein.'
+- id: wahl-inkar-gruene
+  titel: Zweitstimmen Bündnis 90/Die Grünen in den Kreisen
+  typ: balken
+  karte: true
+  messgroesse: Anteil der Partei (Bündnis 90/Die Grünen) an den gültigen Zweitstimmen bei Bundestagswahlen, nach Kreisen und kreisfreien Städten
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: wahl_inkar_gruene_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: BBSR, INKAR
+    titel: Allgemeine Bundestagswahlstatistik des Bundes und der Länder, INKAR 2025, Datenlizenz Deutschland – Namensnennung 2.0
+    tabelle: INKAR a_GRÜNE
+    url: https://www.inkar.de/
+    stand: INKAR 2025 (Veröffentlichung 15.08.2025)
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - Gezeigt werden die Parteien, die 2025 mit Fraktionen in den Bundestag einzogen, geordnet nach ihrem Ergebnis. CDU und CSU sind zusammengefasst, die CSU tritt nur in Bayern an.
+  - 'Gebietsstand 31.12.2023. Hanau gehört zum Main-Kinzig-Kreis. Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: 'Kreise sind keine Wahlkreise: Über Direktmandate sagt die Karte nichts. Der Anteil zeigt auch nicht, wie viele Menschen eine Partei gewählt haben, denn dünn besiedelte Kreise nehmen auf der Karte viel Platz ein.'
+- id: wahl-inkar-linke
+  titel: Zweitstimmen Die Linke in den Kreisen
+  typ: balken
+  karte: true
+  messgroesse: Anteil der Partei (Die Linke) an den gültigen Zweitstimmen bei Bundestagswahlen, nach Kreisen und kreisfreien Städten
+  einheit: '%'
+  dezimal: 1
+  veraenderung: pp
+  quelle:
+    csv: wahl_inkar_linke_kreise.csv
+    namen: zensus_kreise_namen.csv
+    name: BBSR, INKAR
+    titel: Allgemeine Bundestagswahlstatistik des Bundes und der Länder, INKAR 2025, Datenlizenz Deutschland – Namensnennung 2.0
+    tabelle: INKAR a_LINKE
+    url: https://www.inkar.de/
+    stand: INKAR 2025 (Veröffentlichung 15.08.2025)
+  reihen:
+    dim: geo
+  referenz: DE
+  hinweise:
+  - Bis 2005 trat die Partei als PDS beziehungsweise Linkspartei an.
+  - Gezeigt werden die Parteien, die 2025 mit Fraktionen in den Bundestag einzogen, geordnet nach ihrem Ergebnis. CDU und CSU sind zusammengefasst, die CSU tritt nur in Bayern an.
+  - 'Gebietsstand 31.12.2023. Hanau gehört zum Main-Kinzig-Kreis. Kreisumrisse: GISCO/Eurostat, NUTS 2024. Farben in fünf gleich großen Gruppen (Quintile).'
+  nicht_sagt: 'Kreise sind keine Wahlkreise: Über Direktmandate sagt die Karte nichts. Der Anteil zeigt auch nicht, wie viele Menschen eine Partei gewählt haben, denn dünn besiedelte Kreise nehmen auf der Karte viel Platz ein.'
+kurz: Einnahmen und Ausgaben des Staates, Sozialausgaben des Bundes, Verteidigung, Abgabenquote, Schulden und Defizit, digitale Verwaltung, Bundestagswahlen und Wahlbeteiligung, Frauen im Bundestag.
+einleitung: Bund, Länder, Gemeinden und Sozialversicherung nahmen {j:fin-abgabenquote:DE} Steuern und Sozialbeiträge in Höhe von {z:fin-abgabenquote:DE:L} % der Wirtschaftsleistung ein. Die Schulden des Staates lagen bei {w:fin-schuldenquote:DE:L}, im EU-Durchschnitt bei {w:fin-schuldenquote:EU27_2020:L}.
+kacheln:
+- label: Steuer- und Abgabenquote
+  kurz: Steuer-/Abgabenquote
+  wert: '{w:fin-abgabenquote:DE:L}'
+  zusatz: '{j:fin-abgabenquote:DE}, EU-27: {w:fin-abgabenquote:EU27_2020:L}'
+- label: Schuldenquote
+  wert: '{w:fin-schuldenquote:DE:L}'
+  zusatz: '{j:fin-schuldenquote:DE}, EU-27: {w:fin-schuldenquote:EU27_2020:L}'
+- label: Finanzierungssaldo
+  wert: '{w:fin-saldo:DE:L}'
+  zusatz: '{j:fin-saldo:DE}, Referenzwert EU-Vertrag −3 %'
+abschnitte:
+- kapitel: Überblick
+  titel: Woher das Geld kommt und wohin es geht
+  grafik: fin-sankey
+  text: '{j:fin-sankey:Q_SOZ} nahm der Staat in Deutschland {summe_g:fin-sankey:quelle:Q_DEF:L} ein und gab {summe_g:fin-sankey:quelle::L} aus. Die größte Einnahmequelle waren die Sozialbeiträge mit {w:fin-sankey:Q_SOZ:L}, gefolgt von der Lohn- und Einkommensteuer ({w:fin-sankey:Q_EST:L}) und der Mehrwertsteuer ({w:fin-sankey:Q_MWST:L}). Die Lücke von {w:fin-sankey:Q_DEF:L} schloss der Staat mit neuen Schulden.
+
+
+    Auf der Ausgabenseite geht mit {w:fin-sankey:Z_SOZ:L} der größte Teil in die soziale Sicherung, davon {w:fin-sankey:K_GF1002:L} für das Alter, vor allem Renten und Pensionen. Für Krankenhäuser gab der Staat {w:fin-sankey:K_GF0703:L} aus, für Hochschulen {w:fin-sankey:K_GF0904:L}. Für Zinsen auf Staatsschulden zahlte der Staat {w:fin-sankey:Z_ZINS:L}, für Verteidigung {w:fin-sankey:Z_VERT:L}. Ein Klick auf einen Ausgabenbereich zeigt seine Unterkategorien. Mit den Schaltern oben lassen sich die Beträge in % des BIP oder in Euro je Einwohner anzeigen und frühere Jahre auswählen.
+
+    '
+- kapitel: Einnahmen
+  titel: Steuer- und Abgabenquote
+  grafik: fin-abgabenquote
+  text: '{j:fin-abgabenquote:DE} flossen in Deutschland {z:fin-abgabenquote:DE:L} % der Wirtschaftsleistung als Steuern und Sozialbeiträge an den Staat. 1995 waren es {w:fin-abgabenquote:DE:1995}. Unter den Vergleichsländern war die Quote {ueber:fin-abgabenquote:DE:in} höher.
+
+
+    Im Vergleich aller 27 EU-Staaten lag Deutschland {j:fin-abgabenquote-eu:DE:S} auf Platz {r:fin-abgabenquote-eu:DE}. Am höchsten war die Quote {top:fin-abgabenquote-eu:2:in}, am niedrigsten {bottom:fin-abgabenquote-eu:1:in}. Irlands Wert ist niedrig, weil dort große internationale Konzerne das BIP stark erhöhen.
+
+
+    Die Ansicht „Rangliste“ zeigt alle EU-Staaten.'
+- kapitel: Einnahmen
+  titel: Woraus die Einnahmen bestehen
+  grafik: fin-abgabenstruktur
+  text: 'Der größte Block sind die Sozialbeiträge zur Renten-, Kranken-, Pflege- und Arbeitslosenversicherung: {w:fin-abgabenstruktur:#0:L}. Steuern auf Einkommen und Vermögen, vor allem Lohn- und Einkommensteuer sowie Körperschaftsteuer, brachten {w:fin-abgabenstruktur:#1:L}. Produktions- und Importabgaben wie Umsatz-, Energie- und Grundsteuer machten {w:fin-abgabenstruktur:#2:L} aus.
+
+    '
+- kapitel: Einnahmen
+  titel: Abgabenlast auf Arbeit
+  grafik: fin-abgabenkeil
+  text: 'Von den Arbeitskosten einer alleinstehenden Person ohne Kinder, die 67 % des Durchschnittslohns verdient, gingen {j:fin-abgabenkeil:DE} in Deutschland {w:fin-abgabenkeil:DE:L} als Lohnsteuer und Sozialbeiträge an den Staat. Im EU-Durchschnitt waren es {w:fin-abgabenkeil:EU27_2020:L}. Die höchsten Werte unter den Vergleichsländern hatten {top:fin-abgabenkeil:3:ohne:nom}.
+
+    '
+- kapitel: Einnahmen
+  titel: Wer die Einkommensteuer zahlt
+  grafik: fin-est-verteilung
+  text: 'Die Einkommensteuer tragen vor allem die oberen Einkommen. Wer {j:fin-est-verteilung:U250} mehr als 125.000 Euro im Jahr einnahm, gehörte zu den oberen gut fünf Prozent der Steuerpflichtigen. Diese Gruppe zahlte fast die Hälfte der Einkommensteuer. Allein die Einkommensmillionäre, {w:fin-est-verteilung:M1:L:a} der Steuerpflichtigen, brachten {w:fin-est-verteilung:M1:L} des Aufkommens. Der Schalter „Anteil“ zeigt beide Seiten.
+
+    '
+- kapitel: Einnahmen
+  titel: Gewerbesteuer in den Kreisen
+  grafik: fin-inkar-gewerbesteuer
+  text: 'Die Gewerbesteuer gehört zu den wichtigsten Einnahmen der Städte und Gemeinden. {j:fin-inkar-gewerbesteuer:DE} brachte sie im Schnitt {w:fin-inkar-gewerbesteuer:DE:L}. Am meisten nahmen ein: {top:fin-inkar-gewerbesteuer:3}. Am wenigsten: {bottom:fin-inkar-gewerbesteuer:3}.'
+- kapitel: Ausgaben
+  titel: Ausgaben nach Aufgaben
+  grafik: fin-ausgaben-aufgaben
+  text: 'Der größte Ausgabenbereich ist die soziale Sicherung mit {w:fin-ausgaben-aufgaben:GF10:L} ({j:fin-ausgaben-aufgaben:GF10}), vor allem Renten. Es folgen Gesundheit mit {w:fin-ausgaben-aufgaben:GF07:L} und die allgemeine Verwaltung einschließlich Zinsen mit {w:fin-ausgaben-aufgaben:GF01:L}. Für Verteidigung gab der Staat {w:fin-ausgaben-aufgaben:GF02:L} aus, für Bildung {w:fin-ausgaben-aufgaben:GF09:L}.
+
+
+    Die Linienansicht hebt die drei größten Bereiche hervor. In der Ansicht „Kacheln“ bekommt jeder Aufgabenbereich ein eigenes Feld mit gleicher Achse.
+
+    '
+- kapitel: Ausgaben
+  titel: Staatsausgaben im Ländervergleich
+  grafik: fin-staatsquote
+  text: 'Die Ausgaben des Staates entsprachen {j:fin-staatsquote:DE} in Deutschland {w:fin-staatsquote:DE:L}, im EU-Durchschnitt {w:fin-staatsquote:EU27_2020:L}. Den Höchstwert erreichte Deutschland 1995 mit {w:fin-staatsquote:DE:1995}, in diesem Jahr übernahm der Staat die Schulden der Treuhandanstalt.
+
+    '
+- kapitel: Ausgaben
+  titel: Was der Bund für Soziales zahlt
+  grafik: fin-bund-soziales
+  text: 'Größter Posten sind die Leistungen an die Rentenversicherung mit {w:fin-bund-soziales:RENTE:2026}, es folgen Bürgergeld und Kosten der Unterkunft mit {w:fin-bund-soziales:BG:2026}. Die neun abgebildeten Posten summieren sich auf {summe:fin-bund-soziales:2026}. Das sind rund 41 % der geplanten Gesamtausgaben von 524,5 Mrd. Euro.
+
+    '
+- kapitel: Ausgaben
+  titel: Verteidigung
+  grafik: fin-verteidigung
+  text: 'Für Verteidigung gab der Staat in Deutschland {j:fin-verteidigung:DE} {w:fin-verteidigung:DE:L} der Wirtschaftsleistung aus, die EU im Durchschnitt {w:fin-verteidigung:EU27_2020:L}. 2014 waren es in Deutschland {w:fin-verteidigung:DE:2014}. Mehr gaben unter den Vergleichsländern {ueber:fin-verteidigung:DE:in} aus.
+
+
+    Die Ansicht „Rangliste“ zeigt alle EU-Staaten.'
+- kapitel: Schulden
+  titel: Staatsschulden
+  grafik: fin-schuldenquote
+  text: 'Ende {j:fin-schuldenquote:DE} betrugen die Schulden des deutschen Staates {w:fin-schuldenquote:DE:L}. Den höchsten Stand erreichten sie {j:fin-schuldenquote:DE:max} mit {w:fin-schuldenquote:DE:max}, nach der Finanzkrise und der Bankenrettung. Der EU-Vertrag nennt 60 % als Referenzwert. Unter den Vergleichsländern liegen {ueber:fin-schuldenquote:DE} höher.
+
+
+    Aktuell: Im {j:fin-schulden-quartal:DE} lag die Schuldenquote am Quartalsende bei {w:fin-schulden-quartal:DE:L}. Die Ansicht „Quartale“ zeigt die letzten fünf Jahre.
+
+
+    Was neue Schulden den Staat kosten, zeigt die Rendite zehnjähriger Anleihen auf der Seite [Zinsen und Finanzierung](zinsen.html#zi-rendite).
+
+    '
+- titel: Staatsschulden in den G7-Staaten
+  grafik: fin-g7-schulden
+  text: 'Im Vergleich der sieben großen Industriestaaten hat Deutschland die niedrigsten Staatsschulden: {j:fin-g7-schulden:DE:2025} lagen sie nach Abgrenzung der OECD bei {w:fin-g7-schulden:DE:2025}, in den USA bei {w:fin-g7-schulden:US:2025} und in Japan bei {w:fin-g7-schulden:JP:2025}. Für 2028 erwartet die OECD für Deutschland {w:fin-g7-schulden:DE:2028}.
+
+    '
+  kapitel: Schulden
+- kapitel: Schulden
+  titel: Defizit und Überschuss
+  grafik: fin-saldo
+  text: '{j:fin-saldo:DE} gab der Staat in Deutschland {wenn:fin-saldo:DE:0:L:weniger aus, als er einnahm|mehr aus, als er einnahm}: Der Finanzierungssaldo lag bei {w:fin-saldo:DE:L}. Von 2013 bis 2019 erzielte der Staat Überschüsse, am höchsten {j:fin-saldo:DE:max} mit {w:fin-saldo:DE:max}.
+
+
+    Aktuell: Im {j:fin-saldo-quartal:DE} lag der saisonbereinigte Saldo bei {w:fin-saldo-quartal:DE:L}. Quartalswerte schwanken stärker als Jahreswerte.
+
+    '
+- kapitel: Verwaltung digital
+  titel: Behörden online
+  grafik: di-egov
+  text: '{w:di-egov:DE:S} der 16- bis 74-Jährigen in Deutschland nutzten {j:di-egov:DE:S} eine Website oder App einer Behörde, im EU-Durchschnitt {w:di-egov:EU27_2020:S}. Das ist Platz {r:di-egov:DE} der {n:di-egov} EU-Staaten.
+
+    '
+- kapitel: Verwaltung digital
+  titel: Online-Behördengänge
+  grafik: di-egov-dienste
+  text: 'Einen Behördentermin online gebucht hatten {j:di-egov-dienste:I_IGOVAPR} {w:di-egov-dienste:I_IGOVAPR:L} der 16- bis 74-Jährigen, eine Urkunde oder Bescheinigung online beantragt {w:di-egov-dienste:I_IGOVODC:L} und eine Sozialleistung {w:di-egov-dienste:I_IGOVBE:L}.
+
+    '
+- kapitel: Politische Teilhabe
+  titel: Bundestagswahlen
+  grafik: wahl-bt-zweitstimmen
+  text: 'Bei der Bundestagswahl {j:wahl-bt-zweitstimmen:CDU} entfielen die Zweitstimmen so auf die Parteien: {top:wahl-bt-zweitstimmen:9}. CDU und CSU bilden im Bundestag eine gemeinsame Fraktion.
+
+    '
+- kapitel: Politische Teilhabe
+  titel: Wahlbeteiligung
+  grafik: wahl-bt-beteiligung
+  text: 'An der Bundestagswahl {j:wahl-bt-beteiligung:DE} beteiligten sich {w:wahl-bt-beteiligung:DE:L} der Wahlberechtigten, {j:wahl-bt-beteiligung:DE:2021} waren es {w:wahl-bt-beteiligung:DE:2021} und {j:wahl-bt-beteiligung:DE:2013} {w:wahl-bt-beteiligung:DE:2013}.
+
+    '
+- kapitel: Politische Teilhabe
+  titel: Bundestagswahlen in den Kreisen
+  grafik: wahl-inkar-beteiligung
+  reiter: Wahlbeteiligung
+  varianten:
+  - wahl-inkar-union
+  - wahl-inkar-afd
+  - wahl-inkar-spd
+  - wahl-inkar-gruene
+  - wahl-inkar-linke
+  text: 'An der Bundestagswahl {j:wahl-inkar-beteiligung:DE} beteiligten sich bundesweit {w:wahl-inkar-beteiligung:DE:L} der Wahlberechtigten. Am höchsten war die Beteiligung hier: {top:wahl-inkar-beteiligung:3}. Am niedrigsten war sie hier: {bottom:wahl-inkar-beteiligung:3}. Die Reiter zeigen die Zweitstimmen der Parteien.'
+- kapitel: Politische Teilhabe
+  titel: CDU/CSU in den Kreisen
+  grafik: wahl-inkar-union
+  reiter: CDU/CSU
+  text: 'Bei der Bundestagswahl {j:wahl-inkar-union:DE} kamen CDU und CSU zusammen auf {w:wahl-inkar-union:DE:L} der Zweitstimmen. Am höchsten lag der Anteil hier: {top:wahl-inkar-union:3}. Am niedrigsten war er hier: {bottom:wahl-inkar-union:3}.'
+- kapitel: Politische Teilhabe
+  titel: AfD in den Kreisen
+  grafik: wahl-inkar-afd
+  reiter: AfD
+  text: 'Bei der Bundestagswahl {j:wahl-inkar-afd:DE} kam die AfD auf {w:wahl-inkar-afd:DE:L} der Zweitstimmen. Am höchsten lag der Anteil hier: {top:wahl-inkar-afd:3}. Am niedrigsten war er hier: {bottom:wahl-inkar-afd:3}.'
+- kapitel: Politische Teilhabe
+  titel: SPD in den Kreisen
+  grafik: wahl-inkar-spd
+  reiter: SPD
+  text: 'Bei der Bundestagswahl {j:wahl-inkar-spd:DE} kam die SPD auf {w:wahl-inkar-spd:DE:L} der Zweitstimmen. Am höchsten lag der Anteil hier: {top:wahl-inkar-spd:3}. Am niedrigsten war er hier: {bottom:wahl-inkar-spd:3}.'
+- kapitel: Politische Teilhabe
+  titel: Grüne in den Kreisen
+  grafik: wahl-inkar-gruene
+  reiter: Grüne
+  text: 'Bei der Bundestagswahl {j:wahl-inkar-gruene:DE} kamen die Grünen auf {w:wahl-inkar-gruene:DE:L} der Zweitstimmen. Am höchsten lag der Anteil hier: {top:wahl-inkar-gruene:3}. Am niedrigsten war er hier: {bottom:wahl-inkar-gruene:3}.'
+- kapitel: Politische Teilhabe
+  titel: Die Linke in den Kreisen
+  grafik: wahl-inkar-linke
+  reiter: Die Linke
+  text: 'Bei der Bundestagswahl {j:wahl-inkar-linke:DE} kam Die Linke auf {w:wahl-inkar-linke:DE:L} der Zweitstimmen. Am höchsten lag der Anteil hier: {top:wahl-inkar-linke:3}. Am niedrigsten war er hier: {bottom:wahl-inkar-linke:3}.'
+- kapitel: Politische Teilhabe
+  titel: Parlament
+  grafik: gl-parlament
+  text: '{w:gl-parlament:DE:L} der Sitze im Bundestag hatten {j:gl-parlament:DE} Frauen inne, im EU-Durchschnitt der nationalen Parlamente {w:gl-parlament:EU27_2020:L}.
+
+    '
