@@ -35,9 +35,9 @@ zaehlung:
 handwerte:
   - {was: "Rentenbeitragssatz, Vorausberechnung", datei: re_beitragssatz.csv, anlass: "Rentenversicherungsbericht der Bundesregierung (November)", pruefen_bis: 2027-12-15}
   - {was: "BAMF-Asylzahlen im Text (Asyl)", datei: content/bevoelkerung.yaml, anlass: "BAMF Aktuelle Zahlen, monatlich", pruefen_bis: 2027-01-15}
-  - {was: "5G-Flächenversorgung (Mobilfunk-Monitoring)", datei: mo_5g.csv, anlass: "Bundesnetzagentur aktualisiert das Gigabit-Grundbuch (meist Dezember)", pruefen_bis: 2026-12-31}
+  - {was: "5G-Flächenversorgung (Mobilfunk-Monitoring)", datei: mo_5g.csv, anlass: "Bundesnetzagentur aktualisiert das Gigabit-Grundbuch (etwa halbjährlich)", pruefen_bis: 2027-04-30}
   - {was: "EZB-Leitzinsbeschlüsse nach dem letzten Bundesbank-Monat", datei: ezb_leitzins_manuell.csv, anlass: "EZB-Ratssitzung", pruefen_bis: 2027-02-05}
-  - {was: "Mindestsicherung nach Ländern", datei: soz_mindest_laender.csv, anlass: "Statistische Ämter, Herbst", pruefen_bis: 2026-12-31}
+  - {was: "Mindestsicherung nach Ländern", datei: soz_mindest_laender.csv, anlass: "Statistische Ämter, Herbst", pruefen_bis: 2027-10-31}
   - {was: "Beitragssätze der Sozialversicherung", datei: soz_sv_beitraege.csv, anlass: "neue Sätze zum 1. Januar", pruefen_bis: 2027-01-15}
   - {was: "Sozialausgaben des Bundes (Soll)", datei: fin_bund_soziales.csv, anlass: "Bundeshaushalt 2027 beschlossen", pruefen_bis: 2027-01-31}
   - {was: "BIP-Prognosen", datei: wi_prognosen.csv, anlass: "Jahreswirtschaftsbericht (Januar), Gemeinschaftsdiagnose und IWF (April)", pruefen_bis: 2027-01-31}

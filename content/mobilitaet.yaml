@@ -712,10 +712,10 @@ grafiken:
   quelle:
     csv: mo_5g.csv
     name: Bundesnetzagentur
-    titel: Mobilfunk-Monitoring (Pressemitteilungen 09.12.2021, 19.12.2023, 14.03.2024, 13.06.2024, 05.12.2024, 15.12.2025; Mobilfunk-Monitoring Stand Januar 2025)
+    titel: Mobilfunk-Monitoring (Pressemitteilungen 09.12.2021, 19.12.2023, 14.03.2024, 13.06.2024, 05.12.2024, 15.12.2025; Mobilfunk-Monitoring Stand Januar 2025; Gigabit-Grundbuch, Netzabdeckung im Verlauf, Dezember 2025 und Juni 2026)
     tabelle: Mobilfunk-Monitoring
-    url: https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Breitband/Mobilfunk-Monitoring/artikel.html
-    stand: Oktober 2025
+    url: https://gigabitgrundbuch.bund.de/GIGA/DE/MobilfunkMonitoring/start.html
+    stand: Juni 2026
   reihen:
     dim: reihe
     labels:
