@@ -16,7 +16,7 @@ grafiken:
     titel: Hauptrefinanzierungssatz (Bundesbank SU0202), Einlagensatz (EZB, FM.D.U2.EUR.4F.KR.DFR.LEV, Wert am Monatsende)
     tabelle: BBIN1.M.D0.ECB.ECBMIN.EUR.ME
     url: https://www.bundesbank.de/de/statistiken/geld-und-kapitalmaerkte/zinssaetze-und-renditen
-    stand: Oktober 2026
+    stand: Dezember 2026
   - dataset: irt_st_m
     filter:
       geo: EA
@@ -224,7 +224,7 @@ grafiken:
   - 'Gesamtkosten der Kreditaufnahme: gewichteter Durchschnitt über kurz- und langfristige Kredite (Indikator der EZB).'
   nicht_sagt: Die Zahlen zeigen, zu welchen Zinsen Kredite vergeben wurden, nicht, wie viele Unternehmen keinen Kredit bekommen haben.
 kurz: Leitzins der EZB, Euribor, Rendite von Staatsanleihen, Pfandbriefzinsen, Bauzinsen, neue Wohnungsbaukredite, Sparzinsen und Kreditzinsen für Unternehmen.
-einleitung: Die EZB hat ihre Leitzinsen 2026 zweimal angehoben. Der Einlagensatz lag im {j:zi-leitzins:DFR} bei {w:zi-leitzins:DFR:L}, der Dreimonats-Euribor bei {w:zi-leitzins:M3:L}. Zehnjährige Bundesanleihen rentierten mit {w:zi-rendite:DE:L}. Baufinanzierungen mit mehr als zehn Jahren Zinsbindung kosteten im {j:zi-bauzins:P} effektiv {w:zi-bauzins:P:L}.
+einleitung: Die EZB hat ihre Leitzinsen 2026 dreimal angehoben. Der Einlagensatz lag im {j:zi-leitzins:DFR} bei {w:zi-leitzins:DFR:L}, der Dreimonats-Euribor bei {w:zi-leitzins:M3:L}. Zehnjährige Bundesanleihen rentierten mit {w:zi-rendite:DE:L}. Baufinanzierungen mit mehr als zehn Jahren Zinsbindung kosteten im {j:zi-bauzins:P} effektiv {w:zi-bauzins:P:L}.
 kacheln:
 - label: EZB-Einlagensatz
   wert: '{w:zi-leitzins:DFR:L}'
@@ -246,7 +246,7 @@ abschnitte:
   reiter: Leitzins und Euribor
   varianten: [zi-rendite, zi-pfandbrief, zi-bauzins, zi-sparzinsen, zi-unternehmen]
   toc: Zinssätze im Überblick
-  text: 'Der Einlagensatz der EZB, über den sie heute vor allem steuert, lag im {j:zi-leitzins:DFR} bei {w:zi-leitzins:DFR:L}, ein Jahr zuvor bei {w:zi-leitzins:DFR:L-12}. Die EZB hob ihre Leitzinsen im Juni und im September 2026 um jeweils 0,25 Prozentpunkte an und ließ sie am 29. Oktober 2026 unverändert. Der Dreimonats-Euribor, an dem sich variable Kredite orientieren, lag im {j:zi-leitzins:M3} bei {w:zi-leitzins:M3:L}.
+  text: 'Der Einlagensatz der EZB, über den sie heute vor allem steuert, lag im {j:zi-leitzins:DFR} bei {w:zi-leitzins:DFR:L}, ein Jahr zuvor bei {w:zi-leitzins:DFR:L-12}. Die EZB hob ihre Leitzinsen 2026 im Juni, im September und im Dezember um jeweils 0,25 Prozentpunkte an, zuletzt mit Wirkung zum 23. Dezember. Der Dreimonats-Euribor, an dem sich variable Kredite orientieren, lag im {j:zi-leitzins:M3} bei {w:zi-leitzins:M3:L}.
 
     '
 - kapitel: Staatsanleihen

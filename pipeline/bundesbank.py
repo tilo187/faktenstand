@@ -50,7 +50,7 @@ ZINSEN = {  # MFI-Zinsstatistik Neugeschäft, Wohnungsbaukredite an private Haus
 }
 
 def schreibe(name, kopf, daten, ab):
-    monate = sorted(set().union(*[set(d) for d in daten.values()])); monate = [m for m in monate if m >= ab]
+    monate = sorted(set().union(*[set(daten[k]) for k in kopf])); monate = [m for m in monate if m >= ab]
     p = os.path.join(DATEN, name); alt = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
     neu = "jahr;" + ";".join(kopf) + "\n" + "".join(f"{m};" + ";".join(str(daten[k].get(m, "")) for k in kopf) + "\n" for m in monate)
     open(p, "w", encoding="utf-8").write(neu)
@@ -77,15 +77,17 @@ def zinsen():
         d["DFR"] = {}; print("  EZB-Einlagensatz nicht abrufbar:", repr(e)[:120])
     schreibe("bbk_bauzinsen.csv", ["GESAMT", "F", "I", "O", "P"], d, "2003-01")
     schreibe("bbk_baukredite.csv", ["VOL"], d, "2003-01")
-    # Leitzinsbeschlüsse nach dem letzten Bundesbank-Stand: von Hand gepflegt (ezb_leitzins_manuell.csv), Bundesbank hat Vorrang
+    if d["DFR"]:
+        heute = __import__("datetime").date.today().strftime("%Y-%m")
+        d["MRO"] = {m: v for m, v in d["MRO"].items() if m < heute}
+    # Leitzinsbeschlüsse nach dem letzten Bundesbank-Stand: von Hand gepflegt (ezb_leitzins_manuell.csv), Bundesbank und EZB haben Vorrang.
+    # Steht dort der laufende Monat, bleibt er stehen (Beschluss gilt schon, nächste Sitzung erst später)
     import csv
     pm = os.path.join(DATEN, "ezb_leitzins_manuell.csv")
     if os.path.exists(pm):
         for r in csv.DictReader(open(pm, encoding="utf-8"), delimiter=";"):
-            d["MRO"].setdefault(r["jahr"], float(r["MRO"]))
-    if d["DFR"]:
-        heute = __import__("datetime").date.today().strftime("%Y-%m")
-        d["MRO"] = {m: v for m, v in d["MRO"].items() if m < heute}
+            for s in ("MRO", "DFR"):
+                if d["DFR"] and r.get(s): d[s].setdefault(r["jahr"], float(r[s]))
     schreibe("bbk_leitzins.csv", ["MRO", "DFR"], d, "1999-01")
     print("  Stand Bundesbank:", ", ".join(sorted(staende)))
 

@@ -1,5 +1,6 @@
-jahr;MRO;quelle
-2026-07;2.40;EZB-Rat 23.07.2026 ohne Änderung (Anhebung erst im September als zweite des Jahres)
-2026-08;2.40;unverändert
-2026-09;2.65;EZB-Rat 10.09.2026, gültig ab 16.09.2026
-2026-10;2.65;EZB-Rat 29.10.2026 ohne Änderung
+jahr;MRO;DFR;quelle
+2026-07;2.40;2.25;EZB-Rat 23.07.2026 ohne Änderung (Anhebung erst im September als zweite des Jahres)
+2026-08;2.40;2.25;unverändert
+2026-09;2.65;2.50;EZB-Rat 10.09.2026, gültig ab 16.09.2026
+2026-10;2.65;2.50;EZB-Rat 29.10.2026 ohne Änderung
+2026-12;2.90;2.75;EZB-Rat 17.12.2026, gültig ab 23.12.2026
